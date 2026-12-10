@@ -1,4 +1,5 @@
 import axios, { type AxiosError, type InternalAxiosRequestConfig } from "axios";
+import { getStoredLanguage } from "@/shared/i18n";
 import { useSession } from "./session.store";
 
 export type ApiResponse<T> = { success: true; data: T };
@@ -21,6 +22,8 @@ export const api = axios.create({
 api.interceptors.request.use((config) => {
   const { accessToken } = useSession.getState();
   if (accessToken) config.headers.Authorization = `Bearer ${accessToken}`;
+  // бекенд за цим заголовком обирає мову листів (верифікація, скидання пароля)
+  config.headers["Accept-Language"] = getStoredLanguage();
   return config;
 });
 

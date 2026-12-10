@@ -2,8 +2,10 @@ import { Menu } from "@base-ui/react/menu";
 import { useLogout, useMe } from "@/features/auth";
 import { Text } from "@/shared/ui";
 import exitIcon from "@/shared/icons/exit.svg";
+import { useTranslation } from "react-i18next";
 
 function UserInfo() {
+  const { t } = useTranslation();
   const { data: user } = useMe();
   const logout = useLogout();
 
@@ -47,7 +49,7 @@ function UserInfo() {
               className="flex cursor-pointer items-center gap-2 rounded-md text-13 text-rose outline-none transition-opacity data-disabled:cursor-default data-disabled:opacity-50 data-highlighted:opacity-80"
             >
               <img src={exitIcon} alt="" aria-hidden className="shrink-0" />
-              Вийти
+              {t("common.logout")}
             </Menu.Item>
           </Menu.Popup>
         </Menu.Positioner>

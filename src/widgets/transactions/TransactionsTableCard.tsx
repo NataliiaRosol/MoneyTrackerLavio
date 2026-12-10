@@ -4,7 +4,7 @@ import {
   type Transaction,
   type TransactionsPage,
 } from "@/features/transactions";
-import { pluralize } from "@/lib/format";
+import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 import { Card, Pagination, Text } from "@/shared/ui";
 import { TransactionsTable } from "./TransactionsTable";
@@ -23,6 +23,7 @@ function TransactionsTableCard({
   onPageChange,
   isPlaceholderData = false,
 }: TransactionsTableCardProps) {
+  const { t } = useTranslation();
   // транзакцію тримаємо й після закриття, щоб вміст не зник посеред анімації
   const [details, setDetails] = useState<{ open: boolean; transaction: Transaction | null }>({
     open: false,
@@ -51,12 +52,7 @@ function TransactionsTableCard({
 
         <div className="flex items-center justify-between gap-4 border-t border-surface px-6 py-3">
           <Text size="xs" className="text-muted">
-            Показано {data.items.length} із {data.meta.total}{" "}
-            {pluralize(data.meta.total, {
-              one: "транзакції",
-              few: "транзакцій",
-              many: "транзакцій",
-            })}
+            {t("transactions.shownOf", { shown: data.items.length, count: data.meta.total })}
           </Text>
           <Pagination page={page} totalPages={data.meta.totalPages} onPageChange={onPageChange} />
         </div>

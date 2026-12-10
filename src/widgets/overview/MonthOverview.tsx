@@ -1,16 +1,13 @@
+import { useTranslation } from "react-i18next";
 import { useTotalBalance } from "@/features/accounts";
-import { formatMoney, formatMonthYear, formatRates, pluralize } from "@/lib/format";
+import { formatMoney, formatMonthYear, formatRates } from "@/lib/format";
 import arrowIcon from "@/shared/icons/arrow.png";
 import walletIcon from "@/shared/icons/wallet.png";
 import { Badge, Text } from "@/shared/ui";
 import { StatCard } from "./StatCard";
 
-function formatAccountsCount(count: number): string {
-  if (count === 0) return "Жоден рахунок не входить у баланс";
-  return `Лише ${count} ${pluralize(count, { one: "мій рахунок", few: "мої рахунки", many: "моїх рахунків" })}`;
-}
-
 function MonthOverview() {
+  const { t } = useTranslation();
   const { data, isError } = useTotalBalance();
 
   const placeholder = isError ? "—" : "…";
@@ -18,9 +15,9 @@ function MonthOverview() {
     data && amount !== undefined ? formatMoney(amount, data.currency) : placeholder;
 
   const ratesText = data
-    ? `Базова валюта: ${data.currency} · ${formatRates(data.rates)}`
+    ? t("overview.baseCurrency", { currency: data.currency, rates: formatRates(data.rates) })
     : isError
-      ? "Курси НБУ тимчасово недоступні"
+      ? t("overview.ratesUnavailable")
       : "…";
 
   return (
@@ -37,23 +34,26 @@ function MonthOverview() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <StatCard
           accent
-          title="Власний баланс"
+          title={t("overview.ownBalance")}
           icon={<img src={walletIcon} alt="" />}
           amount={money(data?.total)}
-          caption={data ? formatAccountsCount(data.accountsCount) : placeholder}
+          // для 0 i18next бере ключ ownAccountsCount_zero
+          caption={
+            data ? t("overview.ownAccountsCount", { count: data.accountsCount }) : placeholder
+          }
         />
         <StatCard
-          title="Доходи"
+          title={t("overview.income")}
           icon={<img src={arrowIcon} alt="" />}
           amount={money(data?.monthIncome)}
-          caption="у базовій валюті"
+          caption={t("overview.inBaseCurrency")}
         />
         <StatCard
-          title="Витрати"
+          title={t("overview.expenses")}
           // та сама стрілка, розвернута в правий верхній кут
           icon={<img src={arrowIcon} alt="" className="rotate-180" />}
           amount={money(data?.monthExpense)}
-          caption="у базовій валюті"
+          caption={t("overview.inBaseCurrency")}
         />
       </div>
     </section>

@@ -18,14 +18,14 @@ import {
 } from "@/shared/ui";
 import { CURRENCIES } from "./accounts.api";
 import {
-  ACCOUNT_NAME_CONFLICT_MESSAGE,
   ACCOUNT_TYPE_ICON_NAMES,
   accountNameSchema,
-  CURRENCY_ITEMS,
+  getCurrencyItems,
   getAccountTypeByIcon,
 } from "./accounts.constants";
 import { useCreateAccount } from "./accounts.hooks";
 import { AccountIconPicker } from "./AccountIconPicker";
+import { useTranslation } from "react-i18next";
 
 const FORM_ID = "create-account-form";
 
@@ -39,7 +39,7 @@ const accountSchema = z.object({
     .pipe(
       z
         .string()
-        .regex(/^-?\d{1,15}(\.\d{1,2})?$/, "Введіть суму, наприклад 1500,00"),
+        .regex(/^-?\d{1,15}(\.\d{1,2})?$/, "validation.amountFormat"),
     ),
   includeInTotal: z.boolean(),
 });
@@ -65,6 +65,7 @@ type CreateAccountModalProps = {
 };
 
 function CreateAccountModal({ open, onOpenChange }: CreateAccountModalProps) {
+  const { t } = useTranslation();
   const createAccount = useCreateAccount();
 
   const onSubmit = async (values: AccountFormValues) => {
@@ -76,9 +77,9 @@ function CreateAccountModal({ open, onOpenChange }: CreateAccountModalProps) {
     <Modal
       open={open}
       onOpenChange={onOpenChange}
-      title="Новий рахунок"
-      description="Додайте рахунок, щоб вести кошти окремо."
-      confirmText="Створити рахунок"
+      title={t("accounts.create.title")}
+      description={t("accounts.create.description")}
+      confirmText={t("accounts.create.submit")}
       formId={FORM_ID}
       confirmDisabled={createAccount.isPending}
     >
@@ -92,6 +93,7 @@ type CreateAccountFormProps = {
 };
 
 function CreateAccountForm({ onSubmit }: CreateAccountFormProps) {
+  const { t } = useTranslation();
   const form = useForm<AccountFormInput, unknown, AccountFormValues>({
     resolver: zodResolver(accountSchema),
     defaultValues: DEFAULT_VALUES,
@@ -110,8 +112,8 @@ function CreateAccountForm({ onSubmit }: CreateAccountFormProps) {
     try {
       await onSubmit(values);
     } catch (error) {
-      if (getApiErrorCode(error) === "CONFLICT") {
-        form.setError("name", { message: ACCOUNT_NAME_CONFLICT_MESSAGE });
+      if (getApiErrorCode(error) === "ACCOUNT_NAME_TAKEN") {
+        form.setError("name", { message: getErrorMessage(error) });
         return;
       }
       form.setError("root", { message: getErrorMessage(error) });
@@ -122,9 +124,9 @@ function CreateAccountForm({ onSubmit }: CreateAccountFormProps) {
     <Form id={FORM_ID} form={form} onSubmit={handleSubmit} className="gap-5">
       <Field data-invalid={!!errors.name}>
         <Input
-          label="Назва"
+          label={t("accounts.create.name")}
           autoComplete="off"
-          placeholder="Наприклад, Основна картка"
+          placeholder={t("accounts.settings.namePlaceholder")}
           aria-invalid={!!errors.name}
           {...register("name")}
         />
@@ -151,8 +153,8 @@ function CreateAccountForm({ onSubmit }: CreateAccountFormProps) {
           name="currency"
           render={({ field }) => (
             <Select
-              label="Валюта"
-              items={CURRENCY_ITEMS}
+              label={t("accounts.currency")}
+              items={getCurrencyItems(t)}
               name={field.name}
               value={field.value}
               onValueChange={(value) => value && field.onChange(value)}
@@ -163,11 +165,11 @@ function CreateAccountForm({ onSubmit }: CreateAccountFormProps) {
 
       <Field data-invalid={!!errors.initialBalance}>
         <Input
-          label="Початковий залишок"
+          label={t("accounts.create.initialBalance")}
           inputMode="decimal"
           autoComplete="off"
           suffix={currency}
-          hint="Це стартовий залишок, а не дохід."
+          hint={t("accounts.create.initialBalanceHint")}
           aria-invalid={!!errors.initialBalance}
           {...register("initialBalance")}
         />
@@ -191,10 +193,10 @@ function CreateAccountForm({ onSubmit }: CreateAccountFormProps) {
             />
             <FieldContent>
               <FieldLabel htmlFor={includeInTotalId} className="text-ink">
-                Враховувати в загальному балансі
+                {t("accounts.create.includeInTotal")}
               </FieldLabel>
               <FieldDescription className="text-12">
-                Залишок рахунку входить у «Власний баланс».
+                {t("accounts.create.includeInTotalHint")}
               </FieldDescription>
             </FieldContent>
           </Field>

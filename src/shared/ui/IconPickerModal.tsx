@@ -2,6 +2,7 @@ import { createElement, useState } from "react";
 import { cn } from "@/lib/utils";
 import { ICON_NAMES, ICONS, type IconName } from "@/shared/icons";
 import { Modal } from "./Modal";
+import { useTranslation } from "react-i18next";
 
 type IconPickerModalProps = {
   open: boolean;
@@ -11,6 +12,7 @@ type IconPickerModalProps = {
 };
 
 function IconPickerModal({ open, onOpenChange, value, onSelect }: IconPickerModalProps) {
+  const { t } = useTranslation();
   const [draft, setDraft] = useState(value);
   const [prevOpen, setPrevOpen] = useState(open);
 
@@ -28,8 +30,8 @@ function IconPickerModal({ open, onOpenChange, value, onSelect }: IconPickerModa
     <Modal
       open={open}
       onOpenChange={onOpenChange}
-      title="Оберіть іконку"
-      confirmText="Обрати"
+      title={t("iconPicker.title")}
+      confirmText={t("common.select")}
       onConfirm={confirm}
       confirmDisabled={!draft}
     >

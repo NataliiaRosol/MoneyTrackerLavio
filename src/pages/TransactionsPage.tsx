@@ -9,8 +9,10 @@ import {
   useTransactionFilterParams,
   type TransactionFiltersValue,
 } from "@/widgets/transactions";
+import { useTranslation } from "react-i18next";
 
 function TransactionsPage() {
+  const { t } = useTranslation();
   const [filters, setFilters] = useState<TransactionFiltersValue>(EMPTY_TRANSACTION_FILTERS);
   const params = useTransactionFilterParams(filters);
   const [createOpen, setCreateOpen] = useState(false);
@@ -18,9 +20,9 @@ function TransactionsPage() {
   return (
     <div>
       <PageHeader
-        title="Транзакції"
-        subtitle="Усі записи з ваших і доступних вам рахунків в одному місці."
-        actionText="+ Додати транзакцію"
+        title={t("transactions.page.title")}
+        subtitle={t("transactions.page.subtitle")}
+        actionText={t("accounts.details.addTransaction")}
         onAction={() => setCreateOpen(true)}
       />
 

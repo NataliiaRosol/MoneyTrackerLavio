@@ -28,7 +28,7 @@ export function useAccount(id: string) {
     queryKey: [...accountsQueryKey, "detail", id],
     queryFn: () => accountsApi.get(id),
     // чужий чи видалений рахунок не з'явиться від повтору — одразу показуємо «не знайдено»
-    retry: (failureCount, error) => getApiErrorCode(error) !== "NOT_FOUND" && failureCount < 3,
+    retry: (failureCount, error) => getApiErrorCode(error) !== "ACCOUNT_NOT_FOUND" && failureCount < 3,
   });
 }
 

@@ -7,15 +7,16 @@ import { getApiErrorCode, getErrorMessage } from "@/shared/api";
 import { Button, Card, Field, FieldError, Form, Input, Text } from "@/shared/ui";
 import { ConfirmPasswordModal } from "./ConfirmPasswordModal";
 import { useChangeEmail, useUpdateProfile } from "./settings.hooks";
+import { useTranslation } from "react-i18next";
 
 const personalDataSchema = z.object({
   // порожнє імʼя бекенд приймає як null — тоді скрізь показується email
-  name: z.string().trim().max(100, "Не більше 100 символів"),
+  name: z.string().trim().max(100, "validation.max100"),
   email: z
     .string()
     .trim()
-    .min(1, "Введіть email")
-    .pipe(z.email("Некоректний email")),
+    .min(1, "validation.emailRequired")
+    .pipe(z.email("validation.emailInvalid")),
 });
 
 type PersonalDataValues = z.infer<typeof personalDataSchema>;
@@ -29,6 +30,7 @@ type PersonalDataCardProps = {
 };
 
 function PersonalDataCard({ user }: PersonalDataCardProps) {
+  const { t } = useTranslation();
   const updateProfile = useUpdateProfile();
   const changeEmail = useChangeEmail();
   const form = useForm<PersonalDataValues>({
@@ -83,9 +85,9 @@ function PersonalDataCard({ user }: PersonalDataCardProps) {
       setPendingValues(null);
     } catch (error) {
       // зайнятий email — помилка поля, а не пароля: закриваємо модалку і показуємо її біля email
-      if (getApiErrorCode(error) === "CONFLICT") {
+      if (getApiErrorCode(error) === "EMAIL_TAKEN") {
         setPendingValues(null);
-        form.setError("email", { message: "Цей email уже зареєстровано" }, { shouldFocus: true });
+        form.setError("email", { message: getErrorMessage(error) }, { shouldFocus: true });
         return;
       }
       throw error;
@@ -95,13 +97,13 @@ function PersonalDataCard({ user }: PersonalDataCardProps) {
   return (
     <Card>
       <Form form={form} onSubmit={onSubmit} className="gap-5">
-        <h2 className="text-16 font-semibold text-ink">Особисті дані</h2>
+        <h2 className="text-16 font-semibold text-ink">{t("settings.personal.title")}</h2>
 
         <Field data-invalid={!!errors.name}>
           <Input
-            label="Імʼя"
+            label={t("fields.name")}
             autoComplete="name"
-            placeholder="Ваше імʼя"
+            placeholder={t("fields.namePlaceholder")}
             aria-invalid={!!errors.name}
             {...register("name")}
           />
@@ -125,7 +127,7 @@ function PersonalDataCard({ user }: PersonalDataCardProps) {
         <div className="flex items-center justify-end gap-4">
           {saved && !isDirty && (
             <Text role="status" size="xs" color="teal">
-              Зміни збережено
+              {t("accounts.settings.saved")}
             </Text>
           )}
           <Button
@@ -134,7 +136,7 @@ function PersonalDataCard({ user }: PersonalDataCardProps) {
             disabled={!isDirty || isSubmitting || updateProfile.isPending}
             className="h-11 w-48"
           >
-            Зберегти зміни
+            {t("accounts.settings.submit")}
           </Button>
         </div>
       </Form>
@@ -142,9 +144,9 @@ function PersonalDataCard({ user }: PersonalDataCardProps) {
       <ConfirmPasswordModal
         open={pendingValues !== null}
         onOpenChange={(open) => !open && setPendingValues(null)}
-        title="Підтвердіть зміну email"
-        description="Щоб змінити email, введіть поточний пароль. Потім підтвердьте нову адресу за посиланням з листа."
-        confirmText="Змінити email"
+        title={t("settings.personal.confirmTitle")}
+        description={t("settings.personal.confirmDescription")}
+        confirmText={t("settings.personal.confirmSubmit")}
         pending={changeEmail.isPending || updateProfile.isPending}
         onConfirm={onConfirmPassword}
       />

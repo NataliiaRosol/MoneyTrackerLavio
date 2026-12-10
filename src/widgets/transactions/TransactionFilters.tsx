@@ -18,24 +18,27 @@ import {
   isAmountRangeInvalid,
   type TransactionFiltersValue,
 } from "./transactionFilters.model";
+import type { TFunction } from "i18next";
+import { useTranslation } from "react-i18next";
 
 // Select не вміє в null-пункт, тож «усі» позначаємо окремим значенням
 const ALL = "all";
 
-const TYPE_ITEMS = [
-  { value: ALL, label: "Усі типи" },
-  { value: "EXPENSE", label: "Витрати" },
-  { value: "INCOME", label: "Доходи" },
-] satisfies { value: typeof ALL | CategoryType; label: string }[];
+const getTypeItems = (t: TFunction) =>
+  [
+    { value: ALL, label: t("transactions.filters.allTypes") },
+    { value: "EXPENSE", label: t("transactions.filters.expenses") },
+    { value: "INCOME", label: t("transactions.filters.income") },
+  ] satisfies { value: typeof ALL | CategoryType; label: string }[];
 
-function getPeriodPresets(today = new Date()): DateRangePreset[] {
+function getPeriodPresets(t: TFunction, today = new Date()): DateRangePreset[] {
   const lastMonth = subMonths(today, 1);
 
   return [
-    { label: "Цей місяць", range: { from: startOfMonth(today), to: endOfMonth(today) } },
-    { label: "Минулий місяць", range: { from: startOfMonth(lastMonth), to: endOfMonth(lastMonth) } },
-    { label: "Останні 30 днів", range: { from: subDays(today, 29), to: today } },
-    { label: "Цей рік", range: { from: startOfYear(today), to: endOfYear(today) } },
+    { label: t("transactions.filters.thisMonth"), range: { from: startOfMonth(today), to: endOfMonth(today) } },
+    { label: t("transactions.filters.lastMonth"), range: { from: startOfMonth(lastMonth), to: endOfMonth(lastMonth) } },
+    { label: t("transactions.filters.last30Days"), range: { from: subDays(today, 29), to: today } },
+    { label: t("transactions.filters.thisYear"), range: { from: startOfYear(today), to: endOfYear(today) } },
   ];
 }
 
@@ -47,6 +50,7 @@ type TransactionFiltersProps = {
 };
 
 function TransactionFilters({ value, onChange, variant = "full" }: TransactionFiltersProps) {
+  const { t } = useTranslation();
   const isFull = variant === "full";
   // архівні теж: їхні транзакції нікуди не зникають
   const { data: accounts = [] } = useAccounts({ includeArchived: true });
@@ -55,15 +59,15 @@ function TransactionFilters({ value, onChange, variant = "full" }: TransactionFi
   const update = (patch: Partial<TransactionFiltersValue>) => onChange({ ...value, ...patch });
 
   const accountItems = [
-    { value: ALL, label: "Усі рахунки" },
+    { value: ALL, label: t("transactions.filters.allAccounts") },
     ...accounts.map((account) => ({
       value: account.id,
-      label: account.archived ? `${account.name} (в архіві)` : account.name,
+      label: account.archived ? `${account.name}${t("common.archivedSuffix")}` : account.name,
     })),
   ];
 
   const categoryItems = [
-    { value: ALL, label: "Усі категорії" },
+    { value: ALL, label: t("transactions.filters.allCategories") },
     ...categories
       .filter((category) => !value.type || category.type === value.type)
       .map((category) => ({ value: category.id, label: category.name })),
@@ -85,30 +89,30 @@ function TransactionFilters({ value, onChange, variant = "full" }: TransactionFi
   return (
     <Card className="flex flex-col gap-4">
       <div className="flex min-h-5 items-center justify-between gap-4">
-        <h2 className="text-16 font-semibold text-ink">Фільтри</h2>
+        <h2 className="text-16 font-semibold text-ink">{t("transactions.filters.title")}</h2>
         {hasActiveFilters(value) && (
           <Button
             variant="link"
             className="text-12"
             onClick={() => onChange(EMPTY_TRANSACTION_FILTERS)}
           >
-            Скинути фільтри
+            {t("common.resetFilters")}
           </Button>
         )}
       </div>
 
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
         <DateRangePicker
-          label="Період"
-          placeholder="Увесь час"
+          label={t("transactions.filters.period")}
+          placeholder={t("transactions.filters.allTime")}
           value={value.period}
           onChange={(period) => update({ period })}
-          presets={getPeriodPresets()}
+          presets={getPeriodPresets(t)}
         />
 
         {isFull && (
           <Select
-            label="Рахунок"
+            label={t("transactions.details.account")}
             items={accountItems}
             value={value.accountId ?? ALL}
             onValueChange={(id) => update({ accountId: id && id !== ALL ? id : null })}
@@ -116,17 +120,17 @@ function TransactionFilters({ value, onChange, variant = "full" }: TransactionFi
         )}
 
         <SearchSelect
-          label="Категорія"
+          label={t("transactions.details.category")}
           items={categoryItems}
-          searchPlaceholder="Пошук категорії"
-          emptyText="Категорій з такою назвою немає"
+          searchPlaceholder={t("transactions.searchCategory")}
+          emptyText={t("transactions.noCategoryMatch")}
           value={value.categoryId ?? ALL}
           onValueChange={(id) => update({ categoryId: id && id !== ALL ? id : null })}
         />
 
         <Select
-          label="Тип"
-          items={TYPE_ITEMS}
+          label={t("transactions.filters.type")}
+          items={getTypeItems(t)}
           value={value.type ?? ALL}
           onValueChange={(type) => changeType(CATEGORY_TYPES.find((t) => t === type) ?? null)}
         />
@@ -134,9 +138,9 @@ function TransactionFilters({ value, onChange, variant = "full" }: TransactionFi
         {/* у повному варіанті пошук відкриває другий рядок разом із сумами, тож займає дві колонки */}
         <div className={cn(isFull && "md:col-span-2")}>
           <Input
-            label="Пошук"
+            label={t("common.search")}
             type="search"
-            placeholder="За описом транзакції"
+            placeholder={t("transactions.filters.searchPlaceholder")}
             maxLength={100}
             value={value.search}
             onChange={(event) => update({ search: event.target.value })}
@@ -146,7 +150,7 @@ function TransactionFilters({ value, onChange, variant = "full" }: TransactionFi
         {isFull && (
           <>
             <Input
-              label="Сума від"
+              label={t("transactions.filters.amountFrom")}
               inputMode="decimal"
               placeholder="0"
               value={value.minAmount}
@@ -155,9 +159,9 @@ function TransactionFilters({ value, onChange, variant = "full" }: TransactionFi
             />
 
             <Input
-              label="Сума до"
+              label={t("transactions.filters.amountTo")}
               inputMode="decimal"
-              placeholder="Без обмежень"
+              placeholder={t("transactions.filters.noLimit")}
               value={value.maxAmount}
               aria-invalid={amountInvalid || undefined}
               onChange={(event) => changeAmount("maxAmount", event.target.value)}
@@ -168,7 +172,7 @@ function TransactionFilters({ value, onChange, variant = "full" }: TransactionFi
 
       {amountInvalid && (
         <p role="alert" className="text-12 text-rose">
-          Сума «від» не може бути більшою за суму «до», тому фільтр за сумою зараз не діє.
+          {t("transactions.filters.amountRangeInvalid")}
         </p>
       )}
     </Card>

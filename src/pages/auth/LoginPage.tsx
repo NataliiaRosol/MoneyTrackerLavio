@@ -15,14 +15,15 @@ import {
   PasswordInput,
   Text,
 } from "@/shared/ui";
+import { useTranslation } from "react-i18next";
 
 const loginSchema = z.object({
   email: z
     .string()
     .trim()
-    .min(1, "Введіть email")
-    .pipe(z.email("Некоректний email")),
-  password: z.string().min(1, "Введіть пароль"),
+    .min(1, "validation.emailRequired")
+    .pipe(z.email("validation.emailInvalid")),
+  password: z.string().min(1, "validation.passwordRequired"),
   remember: z.boolean(),
 });
 
@@ -31,6 +32,7 @@ type LoginValues = z.infer<typeof loginSchema>;
 const linkClassName = cn(buttonVariants({ variant: "link" }));
 
 function LoginPage() {
+  const { t } = useTranslation();
   const form = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: { email: "", password: "", remember: false },
@@ -46,12 +48,8 @@ function LoginPage() {
     try {
       await login.mutateAsync({ email, password });
     } catch (error) {
-      form.setError("root", {
-        message: getErrorMessage(error, {
-          UNAUTHORIZED: "Невірний email або пароль",
-          FORBIDDEN: "Акаунт заблоковано",
-        }),
-      });
+      // INVALID_CREDENTIALS, USER_BLOCKED та інші — тексти з errors.*
+      form.setError("root", { message: getErrorMessage(error) });
     }
   };
 
@@ -59,17 +57,17 @@ function LoginPage() {
     <div className="flex flex-col">
       <div className="flex flex-col gap-2">
         <Text as="h1" size="xl" weight="semibold" className="text-ink">
-          Раді бачити вас знову
+          {t("auth.login.title")}
         </Text>
         <Text size="sm" className="text-muted">
-          Увійдіть, щоб навести лад у фінансах.
+          {t("auth.login.subtitle")}
         </Text>
       </div>
 
       <Form form={form} onSubmit={onSubmit} className="mt-5.5 gap-5.5">
         <Field data-invalid={!!errors.email}>
           <Input
-            label="Email"
+            label={t("fields.email")}
             type="email"
             autoComplete="email"
             placeholder="name@example.com"
@@ -81,9 +79,9 @@ function LoginPage() {
 
         <Field data-invalid={!!errors.password}>
           <PasswordInput
-            label="Пароль"
+            label={t("fields.password")}
             autoComplete="current-password"
-            placeholder="Введіть пароль"
+            placeholder={t("auth.login.passwordPlaceholder")}
             aria-invalid={!!errors.password}
             {...register("password")}
           />
@@ -103,27 +101,27 @@ function LoginPage() {
                   onCheckedChange={(checked) => field.onChange(checked)}
                   inputRef={field.ref}
                 />
-                <FieldLabel htmlFor="remember">Запам’ятати мене</FieldLabel>
+                <FieldLabel htmlFor="remember">{t("auth.login.remember")}</FieldLabel>
               </Field>
             )}
           /> */}
 
           <Link to="/forgot-password" className={linkClassName}>
-            Забули пароль?
+            {t("auth.login.forgotPassword")}
           </Link>
         </div>
 
         <FieldError errors={[errors.root]} />
 
         <Button type="submit" variant="active" disabled={isSubmitting}>
-          Увійти
+          {t("auth.login.submit")}
         </Button>
       </Form>
 
       <Text size="sm" className="mt-5.5 text-center text-muted">
-        Ще немає акаунту?{" "}
+        {t("auth.login.noAccount")}{" "}
         <Link to="/register" className={linkClassName}>
-          Зареєструватися
+          {t("auth.login.signUp")}
         </Link>
       </Text>
     </div>

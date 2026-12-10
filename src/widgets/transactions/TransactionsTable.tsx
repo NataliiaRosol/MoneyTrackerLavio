@@ -3,6 +3,7 @@ import { CategoryIcon } from "@/features/categories";
 import type { Transaction } from "@/features/transactions";
 import { formatDate, formatMoney } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "react-i18next";
 
 type TransactionsTableProps = {
   transactions: Transaction[];
@@ -15,15 +16,16 @@ const headCellClassName = "px-6 py-3 text-12 font-medium whitespace-nowrap text-
 const cellClassName = "px-6 py-3 text-14";
 
 function TransactionsTable({ transactions, onSelect, className }: TransactionsTableProps) {
+  const { t } = useTranslation();
   return (
     <table className={cn("w-full border-collapse text-left", className)}>
       <thead>
         <tr className="border-b border-surface">
-          <th scope="col" className={headCellClassName}>Дата</th>
-          <th scope="col" className={headCellClassName}>Категорія</th>
-          <th scope="col" className={headCellClassName}>Опис</th>
-          <th scope="col" className={headCellClassName}>Рахунок</th>
-          <th scope="col" className={cn(headCellClassName, "text-right")}>Сума</th>
+          <th scope="col" className={headCellClassName}>{t("transactions.table.date")}</th>
+          <th scope="col" className={headCellClassName}>{t("transactions.table.category")}</th>
+          <th scope="col" className={headCellClassName}>{t("transactions.table.description")}</th>
+          <th scope="col" className={headCellClassName}>{t("transactions.table.account")}</th>
+          <th scope="col" className={cn(headCellClassName, "text-right")}>{t("transactions.table.amount")}</th>
         </tr>
       </thead>
       <tbody>

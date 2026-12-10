@@ -17,12 +17,12 @@ import {
 } from "@/shared/ui";
 import { CURRENCIES, type AccountDetails } from "./accounts.api";
 import {
-  ACCOUNT_NAME_CONFLICT_MESSAGE,
   accountNameSchema,
-  CURRENCY_ITEMS,
-  CURRENCY_LABELS,
+  CURRENCY_LABEL_KEYS,
+  getCurrencyItems,
 } from "./accounts.constants";
 import { useAccount, useUpdateAccount } from "./accounts.hooks";
+import { useTranslation } from "react-i18next";
 
 const settingsSchema = z.object({
   name: accountNameSchema,
@@ -41,8 +41,10 @@ type AccountSettingsCardProps = {
 };
 
 function AccountSettingsCard({ account }: AccountSettingsCardProps) {
+  const { t } = useTranslation();
   const updateAccount = useUpdateAccount();
-  // той самий запит, що й на сторінці: потрібен, щоб перепитати рахунок після 409
+  // той самий запит, що й на сторінці: після ACCOUNT_CURRENCY_LOCKED перепитуємо рахунок,
+  // щоб hasTransactions оновився і поле валюти заблокувалося
   const { refetch: refetchAccount } = useAccount(account.id);
   const form = useForm<AccountSettingsValues>({
     resolver: zodResolver(settingsSchema),
@@ -64,40 +66,34 @@ function AccountSettingsCard({ account }: AccountSettingsCardProps) {
       form.reset(toFormValues(updated));
       setSaved(true);
     } catch (error) {
-      if (getApiErrorCode(error) !== "CONFLICT") {
-        form.setError("root", { message: getErrorMessage(error) });
+      const code = getApiErrorCode(error);
+
+      if (code === "ACCOUNT_NAME_TAKEN") {
+        form.setError("name", { message: getErrorMessage(error) }, { shouldFocus: true });
         return;
       }
 
-      // CONFLICT означає або зайняту назву, або нову валюту для рахунку, де вже є транзакції
-      // (наприклад, їх додали з іншої вкладки). Розрізняємо за свіжими даними рахунку
-      if (values.currency !== account.currency) {
-        const { data: fresh } = await refetchAccount();
-        if (fresh?.hasTransactions) {
-          // поле вже заблоковане, тож повертаємо в ньому поточну валюту
-          form.resetField("currency", { defaultValue: fresh.currency });
-          form.setError("root", {
-            message: "У рахунку вже зʼявилися транзакції, тому валюту змінити не можна.",
-          });
-          return;
-        }
+      // транзакції могли додати з іншої вкладки: повертаємо поточну валюту і блокуємо поле
+      if (code === "ACCOUNT_CURRENCY_LOCKED") {
+        form.resetField("currency", { defaultValue: account.currency });
+        void refetchAccount();
       }
 
-      form.setError("name", { message: ACCOUNT_NAME_CONFLICT_MESSAGE }, { shouldFocus: true });
+      form.setError("root", { message: getErrorMessage(error) });
     }
   };
 
   return (
     <Card>
       <Form form={form} onSubmit={onSubmit} className="gap-5">
-        <h2 className="text-16 font-semibold text-ink">Налаштування рахунку</h2>
+        <h2 className="text-16 font-semibold text-ink">{t("accounts.settings.title")}</h2>
 
         <div className="grid items-start gap-4 md:grid-cols-2">
           <Field data-invalid={!!errors.name}>
             <Input
-              label="Назва рахунку"
+              label={t("accounts.settings.name")}
               autoComplete="off"
-              placeholder="Наприклад, Основна картка"
+              placeholder={t("accounts.settings.namePlaceholder")}
               aria-invalid={!!errors.name}
               {...register("name")}
             />
@@ -108,11 +104,11 @@ function AccountSettingsCard({ account }: AccountSettingsCardProps) {
             // суми транзакцій уже в цій валюті, тож бекенд її не змінить
             <Field>
               <Input
-                label="Валюта · захищено"
-                value={CURRENCY_LABELS[account.currency]}
+                label={t("accounts.settings.currencyLocked")}
+                value={t(CURRENCY_LABEL_KEYS[account.currency])}
                 readOnly
                 suffix={<Lock aria-hidden className="size-4" />}
-                hint="Валюту рахунку з транзакціями змінити не можна."
+                hint={t("accounts.settings.currencyLockedHint")}
                 className="bg-canvas"
               />
             </Field>
@@ -123,8 +119,8 @@ function AccountSettingsCard({ account }: AccountSettingsCardProps) {
                 name="currency"
                 render={({ field }) => (
                   <Select
-                    label="Валюта"
-                    items={CURRENCY_ITEMS}
+                    label={t("accounts.currency")}
+                    items={getCurrencyItems(t)}
                     name={field.name}
                     value={field.value}
                     onValueChange={(value) => value && field.onChange(value)}
@@ -132,7 +128,7 @@ function AccountSettingsCard({ account }: AccountSettingsCardProps) {
                 )}
               />
               <FieldDescription className="text-12">
-                Змінити валюту можна, поки в рахунку немає транзакцій.
+                {t("accounts.settings.currencyHint")}
               </FieldDescription>
             </Field>
           )}
@@ -143,7 +139,7 @@ function AccountSettingsCard({ account }: AccountSettingsCardProps) {
         <div className="flex items-center justify-end gap-4">
           {saved && !isDirty && (
             <Text role="status" size="xs" color="teal">
-              Зміни збережено
+              {t("accounts.settings.saved")}
             </Text>
           )}
           <Button
@@ -152,7 +148,7 @@ function AccountSettingsCard({ account }: AccountSettingsCardProps) {
             disabled={!isDirty || isSubmitting}
             className="h-11 w-48"
           >
-            Зберегти зміни
+            {t("accounts.settings.submit")}
           </Button>
         </div>
       </Form>

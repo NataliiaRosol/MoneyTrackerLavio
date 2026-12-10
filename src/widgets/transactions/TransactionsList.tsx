@@ -1,23 +1,25 @@
 import { Receipt, SearchX } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import {
-  TRANSACTION_SORT_LABELS,
+  TRANSACTION_SORT_LABEL_KEYS,
   TRANSACTION_SORTS,
   useTransactions,
   type ListTransactionsParams,
   type TransactionSort,
 } from "@/features/transactions";
-import { pluralize } from "@/lib/format";
+import { useTranslation } from "react-i18next";
 import { Button, Loader, Select } from "@/shared/ui";
 import { TransactionsEmptyState } from "./TransactionsEmptyState";
 import { TransactionsTableCard } from "./TransactionsTableCard";
+import type { ParseKeys } from "i18next";
 
 const PAGE_SIZE = 20;
 
-const SORT_ITEMS = TRANSACTION_SORTS.map((value) => ({
-  value,
-  label: TRANSACTION_SORT_LABELS[value],
-}));
+const getSortItems = (t: (key: ParseKeys) => string) =>
+  TRANSACTION_SORTS.map((value) => ({
+    value,
+    label: t(TRANSACTION_SORT_LABEL_KEYS[value]),
+  }));
 
 type TransactionsListProps = {
   // фільтри без сортування й пагінації: ними список керує сам
@@ -32,8 +34,9 @@ function TransactionsList({
   filters,
   hasActiveFilters,
   onResetFilters,
-  emptyDescription = "Додайте першу витрату чи дохід, і тут зʼявляться всі транзакції з ваших рахунків.",
+  emptyDescription,
 }: TransactionsListProps) {
+  const { t } = useTranslation();
   const [sort, setSort] = useState<TransactionSort>("date_desc");
   const [page, setPage] = useState(1);
 
@@ -57,17 +60,13 @@ function TransactionsList({
       <div className="flex items-center justify-between gap-4">
         <h2 className="text-16 font-semibold text-ink tabular-nums">
           {data
-            ? `${data.meta.total} ${pluralize(data.meta.total, {
-                one: "транзакція",
-                few: "транзакції",
-                many: "транзакцій",
-              })}`
-            : "Транзакції"}
+            ? t("transactions.count", { count: data.meta.total })
+            : t("transactions.list.title")}
         </h2>
 
         <Select
-          label="Сортування"
-          items={SORT_ITEMS}
+          label={t("transactions.list.sort")}
+          items={getSortItems(t)}
           value={sort}
           onValueChange={(next) => next && changeSort(next)}
           className="w-60"
@@ -88,19 +87,19 @@ function TransactionsList({
         ) : hasActiveFilters ? (
           <TransactionsEmptyState
             icon={SearchX}
-            title="Нічого не знайдено"
-            description="Жодна транзакція не підходить під обрані фільтри. Спробуйте змінити період чи інші умови."
+            title={t("common.nothingFound")}
+            description={t("transactions.list.nothingFoundDescription")}
             action={
               <Button variant="link" className="text-12" onClick={onResetFilters}>
-                Скинути фільтри
+                {t("common.resetFilters")}
               </Button>
             }
           />
         ) : (
           <TransactionsEmptyState
             icon={Receipt}
-            title="Транзакцій ще немає"
-            description={emptyDescription}
+            title={t("transactions.list.emptyTitle")}
+            description={emptyDescription ?? t("transactions.list.emptyDescription")}
           />
         ))}
     </section>

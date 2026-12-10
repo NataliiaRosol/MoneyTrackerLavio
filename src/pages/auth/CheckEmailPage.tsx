@@ -1,10 +1,12 @@
 import { useMe, VerificationActions } from "@/features/auth";
 import { InfoNote, StatusScreen } from "@/shared/ui";
 import mailCheckIcon from "@/shared/icons/mail-check.png";
+import { Trans, useTranslation } from "react-i18next";
 
 // сюди RequireAuth відправляє юзера з непідтвердженою поштою: після реєстрації, логіну чи зміни email.
 // UnverifiedOnly гарантує, що /me уже завантажений
 function CheckEmailPage() {
+  const { t } = useTranslation();
   const { data: user } = useMe();
 
   if (!user) return null;
@@ -13,17 +15,18 @@ function CheckEmailPage() {
     <StatusScreen
       fullScreen={false}
       visual={<img src={mailCheckIcon} alt="" aria-hidden />}
-      title="Перевірте пошту"
+      title={t("auth.checkEmail.title")}
       description={
-        <>
-          Ми надіслали лист із посиланням для підтвердження на{" "}
-          <span className="font-medium text-ink wrap-anywhere">{user.email}</span>.
-        </>
+        <Trans
+          i18nKey="auth.checkEmail.description"
+          values={{ email: user.email }}
+          components={{ email: <span className="font-medium text-ink wrap-anywhere" /> }}
+        />
       }
       actions={<VerificationActions />}
     >
       <InfoNote className="mt-6 w-full text-left">
-        Посилання діє 24 години. Якщо листа немає, перевірте папку «Спам».
+        {t("auth.checkEmail.note")}
       </InfoNote>
     </StatusScreen>
   );

@@ -2,6 +2,7 @@ import { useMemo, type ReactNode } from "react";
 import { Combobox } from "@base-ui/react/combobox";
 import { CheckIcon, ChevronDownIcon, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "react-i18next";
 
 type SearchSelectItem<Value extends string> = { value: Value; label: string };
 
@@ -26,13 +27,15 @@ function SearchSelect<Value extends string>({
   value,
   onValueChange,
   placeholder,
-  searchPlaceholder = "Пошук",
-  emptyText = "Нічого не знайдено",
+  searchPlaceholder: searchPlaceholderProp,
+  emptyText,
   name,
   disabled,
   "aria-invalid": ariaInvalid,
   className,
 }: SearchSelectProps<Value>) {
+  const { t } = useTranslation();
+  const searchPlaceholder = searchPlaceholderProp ?? t("common.search");
   // значенням лишається id, а назва йде на показ і в пошук
   const collection = useMemo(
     () =>
@@ -86,7 +89,7 @@ function SearchSelect<Value extends string>({
             </label>
 
             <Combobox.Empty>
-              <p className="px-3.5 py-3 text-14 text-muted">{emptyText}</p>
+              <p className="px-3.5 py-3 text-14 text-muted">{emptyText ?? t("common.nothingFound")}</p>
             </Combobox.Empty>
 
             <Combobox.List className="min-h-0 flex-1 scroll-py-1 overflow-y-auto overscroll-contain p-1 data-empty:p-0">

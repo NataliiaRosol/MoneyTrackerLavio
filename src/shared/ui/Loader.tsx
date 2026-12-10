@@ -1,6 +1,7 @@
 import { LoaderCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Text } from "./text";
+import { useTranslation } from "react-i18next";
 
 type LoaderProps = {
   // на весь екран з логотипом — коли ще нема жодного лейауту (старт застосунку)
@@ -9,10 +10,11 @@ type LoaderProps = {
 };
 
 function Loader({ fullScreen = false, className }: LoaderProps) {
+  const { t } = useTranslation();
   return (
     <div
       role="status"
-      aria-label="Завантаження"
+      aria-label={t("common.loading")}
       data-slot="loader"
       className={cn(
         "flex w-full items-center justify-center",

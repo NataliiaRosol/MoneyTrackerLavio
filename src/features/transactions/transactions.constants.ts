@@ -1,6 +1,8 @@
 import type { TransactionSort } from "./transactions.api";
+import type { ParseKeys } from "i18next";
 
-export const TRANSACTION_SORT_LABELS: Record<TransactionSort, string> = {
-  date_desc: "Спочатку нові",
-  date_asc: "Спочатку старі",
+// ключі перекладу, текст береться через t() під час рендеру
+export const TRANSACTION_SORT_LABEL_KEYS: Record<TransactionSort, ParseKeys> = {
+  date_desc: "transactions.sort.date_desc",
+  date_asc: "transactions.sort.date_asc",
 };

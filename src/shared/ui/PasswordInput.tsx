@@ -1,10 +1,12 @@
 import { useId, useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { Input, type InputProps } from "./Input";
+import { useTranslation } from "react-i18next";
 
 type PasswordInputProps = Omit<InputProps, "type" | "suffix">;
 
 function PasswordInput({ label, disabled, ...props }: PasswordInputProps) {
+  const { t } = useTranslation();
   const [visible, setVisible] = useState(false);
   const labelId = useId();
   const Icon = visible ? EyeOff : Eye;
@@ -19,7 +21,7 @@ function PasswordInput({ label, disabled, ...props }: PasswordInputProps) {
       suffix={
         <button
           type="button"
-          aria-label={visible ? "Сховати пароль" : "Показати пароль"}
+          aria-label={visible ? t("common.hidePassword") : t("common.showPassword")}
           disabled={disabled}
           // Keep focus (and caret position) in the input when clicking with a mouse.
           onMouseDown={(e) => e.preventDefault()}

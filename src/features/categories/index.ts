@@ -5,7 +5,7 @@ export type {
   CreateCategoryInput,
   UpdateCategoryInput,
 } from "./categories.api";
-export { CATEGORY_TYPE_LABELS } from "./categories.constants";
+export { CATEGORY_TYPE_LABEL_KEYS } from "./categories.constants";
 export {
   categoriesQueryKey,
   useCategories,

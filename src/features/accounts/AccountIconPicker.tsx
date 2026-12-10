@@ -4,7 +4,8 @@ import { cn } from "@/lib/utils";
 import { ICONS, type IconName } from "@/shared/icons";
 import { IconPickerModal } from "@/shared/ui";
 import type { AccountType } from "./accounts.api";
-import { ACCOUNT_TYPE_ICON_NAMES, ACCOUNT_TYPE_LABELS } from "./accounts.constants";
+import { ACCOUNT_TYPE_ICON_NAMES, ACCOUNT_TYPE_LABEL_KEYS } from "./accounts.constants";
+import { useTranslation } from "react-i18next";
 
 const QUICK_TYPES = ["CARD", "CASH", "SAVINGS"] as const satisfies readonly AccountType[];
 
@@ -14,12 +15,13 @@ type AccountIconPickerProps = {
 };
 
 function AccountIconPicker({ value, onChange }: AccountIconPickerProps) {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const isQuick = QUICK_TYPES.some((type) => ACCOUNT_TYPE_ICON_NAMES[type] === value);
 
   return (
     <fieldset className="flex flex-col">
-      <legend className="mb-2 text-xs text-muted">Іконка</legend>
+      <legend className="mb-2 text-xs text-muted">{t("accounts.icon")}</legend>
 
       <div className="grid grid-cols-4 gap-2">
         {QUICK_TYPES.map((type) => {
@@ -28,7 +30,7 @@ function AccountIconPicker({ value, onChange }: AccountIconPickerProps) {
             <IconTile
               key={type}
               icon={ICONS[name]}
-              label={ACCOUNT_TYPE_LABELS[type]}
+              label={t(ACCOUNT_TYPE_LABEL_KEYS[type])}
               aria-pressed={value === name}
               onClick={() => onChange(name)}
             />
@@ -37,7 +39,7 @@ function AccountIconPicker({ value, onChange }: AccountIconPickerProps) {
 
         <IconTile
           icon={isQuick ? LayoutGrid : ICONS[value]}
-          label="Інша"
+          label={t("accounts.otherIcon")}
           aria-pressed={!isQuick}
           aria-haspopup="dialog"
           onClick={() => setOpen(true)}

@@ -1,13 +1,10 @@
-import { CATEGORY_TYPE_LABELS } from "@/features/categories";
+import { CATEGORY_TYPE_LABEL_KEYS } from "@/features/categories";
 import { formatDate, formatMoney } from "@/lib/format";
 import { getErrorMessage } from "@/shared/api";
 import { FieldError, InfoNote, Modal } from "@/shared/ui";
 import type { Transaction } from "./transactions.api";
 import { useDeleteTransaction } from "./transactions.hooks";
-
-const DELETE_ERROR_MESSAGES = {
-  NOT_FOUND: "Транзакцію не знайдено. Можливо, її вже видалили.",
-};
+import { useTranslation } from "react-i18next";
 
 type DeleteTransactionModalProps = {
   open: boolean;
@@ -23,6 +20,7 @@ function DeleteTransactionModal({
   transaction,
   onSuccess,
 }: DeleteTransactionModalProps) {
+  const { t } = useTranslation();
   const deleteTransaction = useDeleteTransaction();
 
   const onConfirm = () => {
@@ -42,22 +40,22 @@ function DeleteTransactionModal({
       // помилку скидаємо, коли модалка вже зникла, інакше вона стрибне по висоті під час анімації
       onOpenChangeComplete={(isOpen) => !isOpen && deleteTransaction.reset()}
       variant="destructive"
-      title="Видалити транзакцію?"
+      title={t("transactions.delete.title")}
       description={
         transaction &&
-        `${CATEGORY_TYPE_LABELS[transaction.category.type]} ${formatMoney(transaction.amount, transaction.account.currency)} · ${transaction.category.name} · ${formatDate(transaction.date)}`
+        `${t(CATEGORY_TYPE_LABEL_KEYS[transaction.category.type])} ${formatMoney(transaction.amount, transaction.account.currency)} · ${transaction.category.name} · ${formatDate(transaction.date)}`
       }
-      confirmText="Видалити"
+      confirmText={t("common.delete")}
       onConfirm={onConfirm}
       confirmDisabled={deleteTransaction.isPending}
     >
       <div className="flex flex-col gap-3">
-        <InfoNote title="Цю дію не можна скасувати" className="bg-cream">
-          Баланс рахунку «{transaction?.account.name}» перерахується без цієї транзакції.
+        <InfoNote title={t("common.irreversible")} className="bg-cream">
+          {t("transactions.delete.warning", { account: transaction?.account.name })}
         </InfoNote>
         {deleteTransaction.error && (
           <FieldError
-            errors={[{ message: getErrorMessage(deleteTransaction.error, DELETE_ERROR_MESSAGES) }]}
+            errors={[{ message: getErrorMessage(deleteTransaction.error) }]}
           />
         )}
       </div>

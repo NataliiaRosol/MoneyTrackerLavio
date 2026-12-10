@@ -8,7 +8,7 @@ import {
   type PropsRange,
   type RootProps,
 } from "react-day-picker";
-import { uk } from "react-day-picker/locale";
+import { useDayPickerLocale } from "@/shared/i18n/useDayPickerLocale";
 import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronUpIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "./button";
@@ -22,13 +22,14 @@ function RangeCalendar({
   components,
   showOutsideDays = true,
   captionLayout = "label",
-  locale = uk,
+  locale,
   ...props
 }: RangeCalendarProps) {
+  const defaultLocale = useDayPickerLocale();
   return (
     <DayPicker
       mode="range"
-      locale={locale}
+      locale={locale ?? defaultLocale}
       showOutsideDays={showOutsideDays}
       captionLayout={captionLayout}
       className={cn(

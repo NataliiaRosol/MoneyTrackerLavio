@@ -1,10 +1,12 @@
 import { useState, type ReactNode } from "react";
-import { format, isSameDay } from "date-fns";
+import { isSameDay } from "date-fns";
 import { CalendarIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "./button";
 import { PopoverField } from "./PopoverField";
 import { RangeCalendar, type DateRange } from "./RangeCalendar";
+import { formatShortDate } from "@/lib/format";
+import { useTranslation } from "react-i18next";
 
 type DateRangePreset = { label: string; range: DateRange };
 
@@ -18,14 +20,12 @@ type DateRangePickerProps = {
   className?: string;
 };
 
-const DISPLAY_FORMAT = "dd.MM.yyyy";
-
 function formatRange(range: DateRange | undefined): string | null {
   if (!range?.from) return null;
 
-  const from = format(range.from, DISPLAY_FORMAT);
+  const from = formatShortDate(range.from);
   if (!range.to || isSameDay(range.from, range.to)) return from;
-  return `${from} – ${format(range.to, DISPLAY_FORMAT)}`;
+  return `${from} – ${formatShortDate(range.to)}`;
 }
 
 // діапазон із різних днів: вибір завершено
@@ -44,10 +44,11 @@ function DateRangePicker({
   label,
   value,
   onChange,
-  placeholder = "Не обрано",
+  placeholder,
   presets = [],
   className,
 }: DateRangePickerProps) {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
 
   const handleSelect = (next: DateRange | undefined, triggerDate: Date) => {
@@ -66,7 +67,7 @@ function DateRangePicker({
     <PopoverField
       label={label}
       valueText={formatRange(value)}
-      placeholder={placeholder}
+      placeholder={placeholder ?? t("common.notSelected")}
       icon={<CalendarIcon />}
       open={open}
       onOpenChange={setOpen}
@@ -99,7 +100,7 @@ function DateRangePicker({
           onClick={() => apply(undefined)}
           className="mt-auto justify-start font-normal text-muted hover:bg-lilac"
         >
-          Очистити
+          {t("common.clear")}
         </Button>
       </div>
 

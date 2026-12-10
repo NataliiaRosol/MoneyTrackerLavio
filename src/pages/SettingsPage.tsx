@@ -1,15 +1,17 @@
 import { useMe } from "@/features/auth";
 import { PasswordCard, PersonalDataCard, PreferencesCard } from "@/features/settings";
 import { Loader, PageHeader } from "@/shared/ui";
+import { useTranslation } from "react-i18next";
 
 function SettingsPage() {
+  const { t } = useTranslation();
   const { data: user, isPending } = useMe();
 
   return (
     <div>
       <PageHeader
-        title="Налаштування профілю"
-        subtitle="Ваш простір, ваші вподобання та безпека."
+        title={t("settings.page.title")}
+        subtitle={t("settings.page.subtitle")}
       />
 
       {isPending && <Loader />}

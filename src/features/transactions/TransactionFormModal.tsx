@@ -6,12 +6,12 @@ import { z } from "zod";
 import { useAccounts, type Account } from "@/features/accounts";
 import { useMe } from "@/features/auth";
 import {
-  CATEGORY_TYPE_LABELS,
+  CATEGORY_TYPE_LABEL_KEYS,
   CATEGORY_TYPES,
   useCategories,
   type Category,
 } from "@/features/categories";
-import { getErrorMessage } from "@/shared/api";
+import { getErrorMessage, type ErrorMessageOverrides } from "@/shared/api";
 import {
   DatePicker,
   Field,
@@ -31,6 +31,9 @@ import type {
   UpdateTransactionInput,
 } from "./transactions.api";
 import { useCreateTransaction, useUpdateTransaction } from "./transactions.hooks";
+import type { ParseKeys } from "i18next";
+import i18n from "@/shared/i18n";
+import { Trans, useTranslation } from "react-i18next";
 
 const FORM_ID = "transaction-form";
 
@@ -42,38 +45,36 @@ const transactionSchema = z.object({
     .pipe(
       z
         .string()
-        .min(1, "Введіть суму")
-        .regex(/^\d{1,15}(\.\d{1,2})?$/, "Введіть суму, наприклад 250,00")
-        .refine((value) => Number(value) > 0, "Сума має бути більшою за 0"),
+        .min(1, "validation.amountRequired")
+        .regex(/^\d{1,15}(\.\d{1,2})?$/, "validation.amountFormatPositive")
+        .refine((value) => Number(value) > 0, "validation.amountPositive"),
     ),
   date: z.date(),
-  accountId: z.string().min(1, "Оберіть рахунок"),
-  categoryId: z.string().min(1, "Оберіть категорію"),
-  description: z.string().trim().max(255, "Не більше 255 символів"),
+  accountId: z.string().min(1, "validation.accountRequired"),
+  categoryId: z.string().min(1, "validation.categoryRequired"),
+  description: z.string().trim().max(255, "validation.max255"),
 });
 
 type TransactionFormInput = z.input<typeof transactionSchema>;
 type TransactionFormValues = z.output<typeof transactionSchema>;
 
-const TYPE_ITEMS = CATEGORY_TYPES.map((type) => ({
-  value: type,
-  label: CATEGORY_TYPE_LABELS[type],
-}));
+const getTypeItems = (t: (key: ParseKeys) => string) =>
+  CATEGORY_TYPES.map((type) => ({
+    value: type,
+    label: t(CATEGORY_TYPE_LABEL_KEYS[type]),
+  }));
 
-const CREATE_ERROR_MESSAGES: Record<string, string> = {
-  NOT_FOUND: "Рахунок або категорію не знайдено. Можливо, їх щойно видалили.",
-  BAD_REQUEST: "До архівного рахунку не можна додати транзакцію.",
+// при редагуванні транзакцію не додають, а переносять на інший рахунок
+const UPDATE_ERROR_MESSAGES: ErrorMessageOverrides = {
+  ACCOUNT_ARCHIVED: "transactions.errors.moveToArchived",
 };
 
-const UPDATE_ERROR_MESSAGES: Record<string, string> = {
-  NOT_FOUND: "Транзакцію, рахунок або категорію не знайдено. Можливо, їх щойно видалили.",
-  BAD_REQUEST: "На архівний рахунок не можна перенести транзакцію.",
-};
-
-// "1250.5" → "1250,50": у тому ж вигляді, у якому суму вводять у поле
+// "1250.5" → "1250,50" (uk) / "1250.50" (en): у тому ж вигляді, у якому суму вводять у поле.
+// Схема приймає обидва роздільники
 function toAmountInput(amount: string): string {
   const [whole, fraction = ""] = amount.split(".");
-  return `${whole},${fraction.replace(/0+$/, "").padEnd(2, "0")}`;
+  const separator = i18n.resolvedLanguage === "uk" ? "," : ".";
+  return `${whole}${separator}${fraction.replace(/0+$/, "").padEnd(2, "0")}`;
 }
 
 function toFormValues(
@@ -148,6 +149,7 @@ function TransactionFormModal({
   defaultAccountId,
   onSuccess,
 }: TransactionFormModalProps) {
+  const { t } = useTranslation();
   const createTransaction = useCreateTransaction();
   const updateTransaction = useUpdateTransaction();
   // архівні теж, бо транзакція, яку редагуємо, може бути саме на такому рахунку
@@ -184,13 +186,13 @@ function TransactionFormModal({
     <Modal
       open={open}
       onOpenChange={onOpenChange}
-      title={transaction ? "Редагувати транзакцію" : "Нова транзакція"}
+      title={transaction ? t("transactions.form.editTitle") : t("transactions.form.createTitle")}
       description={
         transaction
-          ? "Змініть суму, дату, рахунок, категорію чи опис."
-          : "Запишіть витрату чи дохід на один із ваших рахунків."
+          ? t("transactions.form.editDescription")
+          : t("transactions.form.createDescription")
       }
-      confirmText={transaction ? "Зберегти зміни" : "Зберегти"}
+      confirmText={transaction ? t("accounts.settings.submit") : t("transactions.form.save")}
       formId={FORM_ID}
       confirmDisabled={!ready || accounts.length === 0 || isPending}
       className="w-160"
@@ -207,7 +209,7 @@ function TransactionFormModal({
         />
       ) : (
         <Text size="sm" className="text-muted">
-          Завантаження…
+          {t("common.loadingEllipsis")}
         </Text>
       )}
     </Modal>
@@ -229,6 +231,7 @@ function TransactionForm({
   defaultAccountId,
   onSubmit,
 }: TransactionFormProps) {
+  const { t } = useTranslation();
   const form = useForm<TransactionFormInput, unknown, TransactionFormValues>({
     resolver: zodResolver(transactionSchema),
     defaultValues: toFormValues(transaction, accounts, defaultAccountId),
@@ -246,7 +249,7 @@ function TransactionForm({
 
   const accountItems = accounts.map((account) => ({
     value: account.id,
-    label: `${account.name} · ${account.currency}${account.archived ? " (в архіві)" : ""}`,
+    label: `${account.name} · ${account.currency}${account.archived ? t("common.archivedSuffix") : ""}`,
   }));
 
   const categoryItems = categories
@@ -257,8 +260,8 @@ function TransactionForm({
     try {
       await onSubmit(values);
     } catch (error) {
-      const messages = transaction ? UPDATE_ERROR_MESSAGES : CREATE_ERROR_MESSAGES;
-      form.setError("root", { message: getErrorMessage(error, messages) });
+      const overrides = transaction ? UPDATE_ERROR_MESSAGES : {};
+      form.setError("root", { message: getErrorMessage(error, overrides) });
     }
   };
 
@@ -269,8 +272,8 @@ function TransactionForm({
         name="type"
         render={({ field }) => (
           <SegmentedControl
-            aria-label="Тип транзакції"
-            items={TYPE_ITEMS}
+            aria-label={t("transactions.form.type")}
+            items={getTypeItems(t)}
             value={field.value}
             onValueChange={(next) => {
               field.onChange(next);
@@ -285,10 +288,10 @@ function TransactionForm({
       <div className="grid grid-cols-2 items-start gap-4">
         <Field data-invalid={!!errors.amount}>
           <Input
-            label="Сума"
+            label={t("transactions.form.amount")}
             inputMode="decimal"
             autoComplete="off"
-            placeholder="0,00"
+            placeholder={t("transactions.form.amountPlaceholder")}
             suffix={currency}
             aria-invalid={!!errors.amount}
             {...register("amount")}
@@ -301,7 +304,7 @@ function TransactionForm({
             control={control}
             name="date"
             render={({ field }) => (
-              <DatePicker label="Дата" value={field.value} onChange={field.onChange} />
+              <DatePicker label={t("transactions.details.date")} value={field.value} onChange={field.onChange} />
             )}
           />
         </Field>
@@ -312,9 +315,9 @@ function TransactionForm({
             name="accountId"
             render={({ field }) => (
               <Select
-                label="Рахунок"
+                label={t("transactions.details.account")}
                 items={accountItems}
-                placeholder="Оберіть рахунок"
+                placeholder={t("transactions.form.chooseAccount")}
                 name={field.name}
                 value={field.value || null}
                 onValueChange={(value) => value && field.onChange(value)}
@@ -325,7 +328,7 @@ function TransactionForm({
           />
           {accounts.length === 0 ? (
             <FieldDescription className="text-12">
-              Спершу <Link to="/accounts">створіть рахунок</Link>.
+              <Trans i18nKey="transactions.form.noAccounts" components={{ link: <Link to="/accounts" /> }} />
             </FieldDescription>
           ) : (
             <FieldError errors={[errors.accountId]} />
@@ -338,11 +341,11 @@ function TransactionForm({
             name="categoryId"
             render={({ field }) => (
               <SearchSelect
-                label="Категорія"
+                label={t("transactions.details.category")}
                 items={categoryItems}
-                placeholder="Оберіть категорію"
-                searchPlaceholder="Пошук категорії"
-                emptyText="Категорій з такою назвою немає"
+                placeholder={t("transactions.form.chooseCategory")}
+                searchPlaceholder={t("transactions.searchCategory")}
+                emptyText={t("transactions.noCategoryMatch")}
                 name={field.name}
                 value={field.value || null}
                 onValueChange={(value) => value && field.onChange(value)}
@@ -353,7 +356,7 @@ function TransactionForm({
           />
           {categoryItems.length === 0 ? (
             <FieldDescription className="text-12">
-              Категорій цього типу немає. <Link to="/categories">Створіть категорію</Link>.
+              <Trans i18nKey="transactions.form.noCategories" components={{ link: <Link to="/categories" /> }} />
             </FieldDescription>
           ) : (
             <FieldError errors={[errors.categoryId]} />
@@ -363,9 +366,9 @@ function TransactionForm({
 
       <Field data-invalid={!!errors.description}>
         <Input
-          label="Опис"
+          label={t("transactions.details.description")}
           autoComplete="off"
-          placeholder="Необовʼязково, наприклад «Кава з колегами»"
+          placeholder={t("transactions.form.descriptionPlaceholder")}
           maxLength={255}
           aria-invalid={!!errors.description}
           {...register("description")}

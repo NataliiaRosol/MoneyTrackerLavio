@@ -3,6 +3,7 @@ import { TriangleAlert } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button, buttonVariants, StatusScreen } from "@/shared/ui";
 import NotFoundPage from "./NotFoundPage";
+import { useTranslation } from "react-i18next";
 
 const homeLinkClassName = cn(buttonVariants(), "w-auto px-6");
 
@@ -14,6 +15,7 @@ function getErrorText(error: unknown): string {
 
 // errorElement кореневого роуту: сюди падає будь-яка помилка рендеру сторінки
 function ErrorPage() {
+  const { t } = useTranslation();
   const error = useRouteError();
 
   if (isRouteErrorResponse(error) && error.status === 404) {
@@ -30,8 +32,8 @@ function ErrorPage() {
           <TriangleAlert className="size-7" />
         </span>
       }
-      title="Щось пішло не так"
-      description="Сталася неочікувана помилка. Спробуйте оновити сторінку, а якщо не допоможе — поверніться на головну."
+      title={t("errorPage.title")}
+      description={t("errorPage.description")}
       actions={
         <>
           {/* повне перезавантаження скидає і стан, і кеш запитів */}
@@ -40,10 +42,10 @@ function ErrorPage() {
             className="w-auto px-6"
             onClick={() => window.location.reload()}
           >
-            Оновити сторінку
+            {t("errorPage.reload")}
           </Button>
           <Link to="/" replace className={homeLinkClassName}>
-            На головну
+            {t("errorPage.home")}
           </Link>
         </>
       }

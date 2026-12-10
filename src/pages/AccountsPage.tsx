@@ -6,17 +6,19 @@ import {
   useAccounts,
 } from "@/features/accounts";
 import { Loader, PageHeader } from "@/shared/ui";
+import { useTranslation } from "react-i18next";
 
 function AccountsPage() {
+  const { t } = useTranslation();
   const { data: accounts, isPending } = useAccounts();
   const [createOpen, setCreateOpen] = useState(false);
 
   return (
     <div>
       <PageHeader
-        title="Рахунки"
-        subtitle="Окремі простори для ваших коштів і спільних планів."
-        actionText="+ Створити рахунок"
+        title={t("accounts.page.title")}
+        subtitle={t("accounts.page.subtitle")}
+        actionText={t("accounts.page.create")}
         onAction={() => setCreateOpen(true)}
       />
 
@@ -27,9 +29,9 @@ function AccountsPage() {
           <Loader />
         ) : (
           <AccountsSection
-            title="Мої"
+            title={t("accounts.page.mine")}
             accounts={accounts}
-            emptyText="Рахунків поки немає. Створіть перший, щоб почати відстежувати витрати й доходи."
+            emptyText={t("accounts.page.empty")}
           />
         )}
       </div>

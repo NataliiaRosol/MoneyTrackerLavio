@@ -7,7 +7,7 @@ export type {
   TransactionsPage,
   UpdateTransactionInput,
 } from "./transactions.api";
-export { TRANSACTION_SORT_LABELS } from "./transactions.constants";
+export { TRANSACTION_SORT_LABEL_KEYS } from "./transactions.constants";
 export {
   transactionsQueryKey,
   useCreateTransaction,
