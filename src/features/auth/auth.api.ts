@@ -30,7 +30,8 @@ export const authApi = {
       .post<ApiResponse<AuthResponse>>("/auth/register", input)
       .then(({ data }) => data.data),
 
-  me: () => api.get<ApiResponse<User>>("/auth/me").then(({ data }) => data.data),
+  me: () =>
+    api.get<ApiResponse<User>>("/auth/me").then(({ data }) => data.data),
 
   logout: () => api.post("/auth/logout").then(() => undefined),
 

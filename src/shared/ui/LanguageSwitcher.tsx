@@ -8,7 +8,10 @@ const LANGUAGE_NAMES: Record<Language, string> = {
   en: "English",
 };
 
-const ITEMS = LANGUAGES.map((language) => ({ value: language, label: LANGUAGE_NAMES[language] }));
+const ITEMS = LANGUAGES.map((language) => ({
+  value: language,
+  label: LANGUAGE_NAMES[language],
+}));
 
 type LanguageSwitcherProps = {
   className?: string;

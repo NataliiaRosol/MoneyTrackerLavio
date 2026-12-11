@@ -76,7 +76,11 @@ function SearchSelect<Value extends string>({
       </Combobox.Trigger>
 
       <Combobox.Portal>
-        <Combobox.Positioner align="start" sideOffset={8} className="z-50 outline-none">
+        <Combobox.Positioner
+          align="start"
+          sideOffset={8}
+          className="z-50 outline-none"
+        >
           {/* висота обмежена: довгий список прокручується всередині, а не тягнеться на весь екран */}
           <Combobox.Popup className="flex max-h-[min(20rem,var(--available-height))] w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) flex-col overflow-hidden rounded-[10px] border border-surface bg-white shadow-[0_4px_16px_rgb(39_35_57/0.08)] outline-none duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95">
             <label className="flex shrink-0 items-center gap-2 border-b border-surface px-3.5 py-2.5">
@@ -89,7 +93,9 @@ function SearchSelect<Value extends string>({
             </label>
 
             <Combobox.Empty>
-              <p className="px-3.5 py-3 text-14 text-muted">{emptyText ?? t("common.nothingFound")}</p>
+              <p className="px-3.5 py-3 text-14 text-muted">
+                {emptyText ?? t("common.nothingFound")}
+              </p>
             </Combobox.Empty>
 
             <Combobox.List className="min-h-0 flex-1 scroll-py-1 overflow-y-auto overscroll-contain p-1 data-empty:p-0">

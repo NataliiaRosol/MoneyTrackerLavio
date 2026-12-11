@@ -13,7 +13,9 @@ import { useTranslation } from "react-i18next";
 
 function TransactionsPage() {
   const { t } = useTranslation();
-  const [filters, setFilters] = useState<TransactionFiltersValue>(EMPTY_TRANSACTION_FILTERS);
+  const [filters, setFilters] = useState<TransactionFiltersValue>(
+    EMPTY_TRANSACTION_FILTERS,
+  );
   const params = useTransactionFilterParams(filters);
   const [createOpen, setCreateOpen] = useState(false);
 

@@ -129,7 +129,9 @@ function EmailSent({ email }: { email: string }) {
         <Trans
           i18nKey="auth.forgotPassword.sentDescription"
           values={{ email }}
-          components={{ email: <span className="font-medium text-ink wrap-anywhere" /> }}
+          components={{
+            email: <span className="font-medium text-ink wrap-anywhere" />,
+          }}
         />
       }
       actions={
@@ -151,7 +153,13 @@ function EmailSent({ email }: { email: string }) {
               {t("auth.forgotPassword.resend")}
             </Button>
             {resend.isError && (
-              <Text as="span" role="alert" size="xs" color="rose" className="mt-1 block">
+              <Text
+                as="span"
+                role="alert"
+                size="xs"
+                color="rose"
+                className="mt-1 block"
+              >
                 {getErrorMessage(resend.error)}
               </Text>
             )}

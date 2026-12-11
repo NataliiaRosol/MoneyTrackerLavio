@@ -16,7 +16,11 @@ type TransactionDetailsModalProps = {
   transaction: Transaction | null;
 };
 
-function TransactionDetailsModal({ open, onOpenChange, transaction }: TransactionDetailsModalProps) {
+function TransactionDetailsModal({
+  open,
+  onOpenChange,
+  transaction,
+}: TransactionDetailsModalProps) {
   const { t } = useTranslation();
   const [editOpen, setEditOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
@@ -84,7 +88,10 @@ function TransactionDetails({ transaction }: { transaction: Transaction }) {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col items-start gap-3">
-        <Badge variant={isIncome ? "success" : "danger"} className="px-2.5 py-1 text-13">
+        <Badge
+          variant={isIncome ? "success" : "danger"}
+          className="px-2.5 py-1 text-13"
+        >
           {t(CATEGORY_TYPE_LABEL_KEYS[category.type])}
         </Badge>
 
@@ -124,7 +131,11 @@ function TransactionDetails({ transaction }: { transaction: Transaction }) {
 
         <DetailsRow label={t("transactions.details.category")}>
           <div className="flex min-w-0 items-center gap-3">
-            <CategoryIcon icon={category.icon} color={category.color} className="size-8" />
+            <CategoryIcon
+              icon={category.icon}
+              color={category.color}
+              className="size-8"
+            />
             <span className="truncate font-medium" title={category.name}>
               {category.name}
             </span>
@@ -135,11 +146,16 @@ function TransactionDetails({ transaction }: { transaction: Transaction }) {
           <span className="tabular-nums">{formatDate(transaction.date)}</span>
         </DetailsRow>
 
-        <DetailsRow label={t("transactions.details.description")} className="items-start">
+        <DetailsRow
+          label={t("transactions.details.description")}
+          className="items-start"
+        >
           {description ? (
             <p className="break-words whitespace-pre-line">{description}</p>
           ) : (
-            <span className="text-gray">{t("transactions.details.noDescription")}</span>
+            <span className="text-gray">
+              {t("transactions.details.noDescription")}
+            </span>
           )}
         </DetailsRow>
       </dl>

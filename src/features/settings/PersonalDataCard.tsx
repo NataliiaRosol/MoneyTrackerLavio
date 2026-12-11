@@ -4,7 +4,15 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import type { User } from "@/features/auth";
 import { getApiErrorCode, getErrorMessage } from "@/shared/api";
-import { Button, Card, Field, FieldError, Form, Input, Text } from "@/shared/ui";
+import {
+  Button,
+  Card,
+  Field,
+  FieldError,
+  Form,
+  Input,
+  Text,
+} from "@/shared/ui";
 import { ConfirmPasswordModal } from "./ConfirmPasswordModal";
 import { useChangeEmail, useUpdateProfile } from "./settings.hooks";
 import { useTranslation } from "react-i18next";
@@ -42,7 +50,9 @@ function PersonalDataCard({ user }: PersonalDataCardProps) {
     formState: { errors, isDirty, isSubmitting },
   } = form;
   // новий email чекає на підтвердження поточним паролем
-  const [pendingValues, setPendingValues] = useState<PersonalDataValues | null>(null);
+  const [pendingValues, setPendingValues] = useState<PersonalDataValues | null>(
+    null,
+  );
   const [saved, setSaved] = useState(false);
 
   const save = async (values: PersonalDataValues, currentPassword?: string) => {
@@ -51,7 +61,10 @@ function PersonalDataCard({ user }: PersonalDataCardProps) {
 
     // спершу email: він може не пройти (пароль, зайнята адреса), і тоді імʼя теж лишається старим
     if (currentPassword) {
-      updated = await changeEmail.mutateAsync({ email: values.email, currentPassword });
+      updated = await changeEmail.mutateAsync({
+        email: values.email,
+        currentPassword,
+      });
     }
     if (name !== user.name) {
       updated = await updateProfile.mutateAsync({ name });
@@ -87,7 +100,11 @@ function PersonalDataCard({ user }: PersonalDataCardProps) {
       // зайнятий email — помилка поля, а не пароля: закриваємо модалку і показуємо її біля email
       if (getApiErrorCode(error) === "EMAIL_TAKEN") {
         setPendingValues(null);
-        form.setError("email", { message: getErrorMessage(error) }, { shouldFocus: true });
+        form.setError(
+          "email",
+          { message: getErrorMessage(error) },
+          { shouldFocus: true },
+        );
         return;
       }
       throw error;
@@ -97,7 +114,9 @@ function PersonalDataCard({ user }: PersonalDataCardProps) {
   return (
     <Card>
       <Form form={form} onSubmit={onSubmit} className="gap-5">
-        <h2 className="text-16 font-semibold text-ink">{t("settings.personal.title")}</h2>
+        <h2 className="text-16 font-semibold text-ink">
+          {t("settings.personal.title")}
+        </h2>
 
         <Field data-invalid={!!errors.name}>
           <Input

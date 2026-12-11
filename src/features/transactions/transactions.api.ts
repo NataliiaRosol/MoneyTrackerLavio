@@ -1,6 +1,11 @@
 import type { Currency } from "@/features/accounts";
 import type { CategoryType } from "@/features/categories";
-import { api, type ApiResponse, type PaginatedResponse, type PaginationMeta } from "@/shared/api";
+import {
+  api,
+  type ApiResponse,
+  type PaginatedResponse,
+  type PaginationMeta,
+} from "@/shared/api";
 
 export type Transaction = {
   id: string;
@@ -65,7 +70,9 @@ export type CreateTransactionInput = {
 };
 
 // PATCH шле лише змінені поля; порожній опис (null) бекенд прибирає
-export type UpdateTransactionInput = Partial<Omit<CreateTransactionInput, "description">> & {
+export type UpdateTransactionInput = Partial<
+  Omit<CreateTransactionInput, "description">
+> & {
   description?: string | null;
 };
 
@@ -85,7 +92,10 @@ export const transactionsApi = {
           categoryIds: categoryIds?.join(","),
         },
       })
-      .then(({ data }): TransactionsPage => ({ items: data.data, meta: data.meta })),
+      .then(({ data }): TransactionsPage => ({
+        items: data.data,
+        meta: data.meta,
+      })),
 
   create: (input: CreateTransactionInput) =>
     api
@@ -97,5 +107,6 @@ export const transactionsApi = {
       .patch<ApiResponse<Transaction>>(`/transactions/${id}`, input)
       .then(({ data }) => data.data),
 
-  remove: (id: string) => api.delete(`/transactions/${id}`).then(() => undefined),
+  remove: (id: string) =>
+    api.delete(`/transactions/${id}`).then(() => undefined),
 };

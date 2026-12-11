@@ -25,7 +25,10 @@ function TransactionsTableCard({
 }: TransactionsTableCardProps) {
   const { t } = useTranslation();
   // транзакцію тримаємо й після закриття, щоб вміст не зник посеред анімації
-  const [details, setDetails] = useState<{ open: boolean; transaction: Transaction | null }>({
+  const [details, setDetails] = useState<{
+    open: boolean;
+    transaction: Transaction | null;
+  }>({
     open: false,
     transaction: null,
   });
@@ -33,7 +36,8 @@ function TransactionsTableCard({
   // після видалення чи редагування остання сторінка може спорожніти — переходимо на нову останню
   const { totalPages } = data.meta;
   useEffect(() => {
-    if (!isPlaceholderData && totalPages > 0 && page > totalPages) onPageChange(totalPages);
+    if (!isPlaceholderData && totalPages > 0 && page > totalPages)
+      onPageChange(totalPages);
   }, [isPlaceholderData, page, totalPages, onPageChange]);
 
   return (
@@ -42,7 +46,10 @@ function TransactionsTableCard({
         {/* поки вантажиться інша сторінка, показуємо попередню приглушеною */}
         <div
           aria-busy={isPlaceholderData}
-          className={cn("overflow-x-auto transition-opacity", isPlaceholderData && "opacity-60")}
+          className={cn(
+            "overflow-x-auto transition-opacity",
+            isPlaceholderData && "opacity-60",
+          )}
         >
           <TransactionsTable
             transactions={data.items}
@@ -52,9 +59,16 @@ function TransactionsTableCard({
 
         <div className="flex items-center justify-between gap-4 border-t border-surface px-6 py-3">
           <Text size="xs" className="text-muted">
-            {t("transactions.shownOf", { shown: data.items.length, count: data.meta.total })}
+            {t("transactions.shownOf", {
+              shown: data.items.length,
+              count: data.meta.total,
+            })}
           </Text>
-          <Pagination page={page} totalPages={data.meta.totalPages} onPageChange={onPageChange} />
+          <Pagination
+            page={page}
+            totalPages={data.meta.totalPages}
+            onPageChange={onPageChange}
+          />
         </div>
       </Card>
 

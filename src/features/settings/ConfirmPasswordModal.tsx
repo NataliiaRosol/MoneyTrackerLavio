@@ -71,7 +71,11 @@ function ConfirmPasswordForm({ onConfirm }: ConfirmPasswordFormProps) {
       await onConfirm(currentPassword);
     } catch (error) {
       if (getApiErrorCode(error) === "INVALID_PASSWORD") {
-        form.setError("currentPassword", { message: getErrorMessage(error) }, { shouldFocus: true });
+        form.setError(
+          "currentPassword",
+          { message: getErrorMessage(error) },
+          { shouldFocus: true },
+        );
         return;
       }
       // PASSWORD_NOT_SET (акаунт через Google), PASSWORD_UNCHANGED, EMAIL_TAKEN та інші

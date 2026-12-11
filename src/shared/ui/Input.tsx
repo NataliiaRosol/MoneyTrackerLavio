@@ -18,7 +18,9 @@ function Input({
   ...props
 }: InputProps) {
   const hintId = useId();
-  const describedBy = [ariaDescribedBy, hint ? hintId : undefined].filter(Boolean).join(" ");
+  const describedBy = [ariaDescribedBy, hint ? hintId : undefined]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <div data-slot="input-field" className="flex flex-col gap-2">

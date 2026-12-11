@@ -1,5 +1,9 @@
 import { useMe } from "@/features/auth";
-import { PasswordCard, PersonalDataCard, PreferencesCard } from "@/features/settings";
+import {
+  PasswordCard,
+  PersonalDataCard,
+  PreferencesCard,
+} from "@/features/settings";
 import { Loader, PageHeader } from "@/shared/ui";
 import { useTranslation } from "react-i18next";
 
@@ -28,7 +32,7 @@ function SettingsPage() {
         </div>
       )}
     </div>
-  )
+  );
 }
 
-export default SettingsPage
+export default SettingsPage;

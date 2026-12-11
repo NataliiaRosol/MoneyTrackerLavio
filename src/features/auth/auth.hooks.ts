@@ -5,7 +5,9 @@ import { authApi, type AuthResponse } from "./auth.api";
 export const meQueryKey = ["auth", "me"] as const;
 
 export function useMe() {
-  const isAuthenticated = useSession((state) => state.status === "authenticated");
+  const isAuthenticated = useSession(
+    (state) => state.status === "authenticated",
+  );
 
   return useQuery({
     queryKey: meQueryKey,

@@ -11,13 +11,19 @@ type DeleteCategoryModalProps = {
   category: Category | null;
 };
 
-function DeleteCategoryModal({ open, onOpenChange, category }: DeleteCategoryModalProps) {
+function DeleteCategoryModal({
+  open,
+  onOpenChange,
+  category,
+}: DeleteCategoryModalProps) {
   const { t } = useTranslation();
   const deleteCategory = useDeleteCategory();
 
   const onConfirm = () => {
     if (!category) return;
-    deleteCategory.mutate(category.id, { onSuccess: () => onOpenChange(false) });
+    deleteCategory.mutate(category.id, {
+      onSuccess: () => onOpenChange(false),
+    });
   };
 
   return (

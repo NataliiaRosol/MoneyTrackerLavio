@@ -25,7 +25,10 @@ export const CURRENCY_LABEL_KEYS: Record<Currency, ParseKeys> = {
 
 // пункти для Select валюти
 export function getCurrencyItems(t: (key: ParseKeys) => string) {
-  return CURRENCIES.map((currency) => ({ value: currency, label: t(CURRENCY_LABEL_KEYS[currency]) }));
+  return CURRENCIES.map((currency) => ({
+    value: currency,
+    label: t(CURRENCY_LABEL_KEYS[currency]),
+  }));
 }
 
 export const ACCOUNT_TYPE_LABEL_KEYS: Record<AccountType, ParseKeys> = {
@@ -45,7 +48,10 @@ export const ACCOUNT_TYPE_ICON_NAMES: Record<AccountType, IconName> = {
 
 // тип рахунку визначається вибраною іконкою: власна іконка з повного списку — це OTHER
 export function getAccountTypeByIcon(icon: IconName): AccountType {
-  return ACCOUNT_TYPES.find((type) => ACCOUNT_TYPE_ICON_NAMES[type] === icon) ?? "OTHER";
+  return (
+    ACCOUNT_TYPES.find((type) => ACCOUNT_TYPE_ICON_NAMES[type] === icon) ??
+    "OTHER"
+  );
 }
 
 export const ACCOUNT_ROLE_LABEL_KEYS: Record<AccountRole, ParseKeys> = {

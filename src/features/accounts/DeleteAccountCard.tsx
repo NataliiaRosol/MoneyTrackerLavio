@@ -16,18 +16,25 @@ function DeleteAccountCard({ account, onDeleted }: DeleteAccountCardProps) {
   const [open, setOpen] = useState(false);
   const deleteAccount = useDeleteAccount();
 
-  const onConfirm = () => deleteAccount.mutate(account.id, { onSuccess: onDeleted });
+  const onConfirm = () =>
+    deleteAccount.mutate(account.id, { onSuccess: onDeleted });
 
   return (
     <Card className="flex flex-col items-start gap-4">
       <div className="flex flex-col gap-1">
-        <h2 className="text-16 font-semibold text-ink">{t("accounts.delete.title")}</h2>
+        <h2 className="text-16 font-semibold text-ink">
+          {t("accounts.delete.title")}
+        </h2>
         <Text size="xs" className="text-muted">
           {t("accounts.delete.description")}
         </Text>
       </div>
 
-      <Button variant="cancel" className="h-11 w-48" onClick={() => setOpen(true)}>
+      <Button
+        variant="cancel"
+        className="h-11 w-48"
+        onClick={() => setOpen(true)}
+      >
         {t("accounts.delete.button")}
       </Button>
 
@@ -43,7 +50,10 @@ function DeleteAccountCard({ account, onDeleted }: DeleteAccountCardProps) {
         confirmDisabled={deleteAccount.isPending}
       >
         <div className="flex flex-col gap-3">
-          <InfoNote title={t("accounts.delete.irreversible")} className="bg-cream">
+          <InfoNote
+            title={t("accounts.delete.irreversible")}
+            className="bg-cream"
+          >
             {t("accounts.delete.warning")}
           </InfoNote>
           {deleteAccount.error && (

@@ -2,7 +2,12 @@ import { useEffect, useRef } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { TriangleAlert } from "lucide-react";
 import { useMe, useVerifyEmail, VerificationActions } from "@/features/auth";
-import { getApiErrorCode, getErrorMessage, useSession, type ApiErrorCode } from "@/shared/api";
+import {
+  getApiErrorCode,
+  getErrorMessage,
+  useSession,
+  type ApiErrorCode,
+} from "@/shared/api";
 import {
   Button,
   buttonVariants,
@@ -16,7 +21,10 @@ import { Trans, useTranslation } from "react-i18next";
 
 // бекенд віддає одну помилку на «немає / прострочене / вже використане», щоб не підказувати, що саме не так
 // VALIDATION_ERROR — токен з посилання зіпсований і не пройшов схему бекенду
-const INVALID_LINK_CODES: ApiErrorCode[] = ["INVALID_VERIFICATION_LINK", "VALIDATION_ERROR"];
+const INVALID_LINK_CODES: ApiErrorCode[] = [
+  "INVALID_VERIFICATION_LINK",
+  "VALIDATION_ERROR",
+];
 
 const loginLinkClassName = buttonVariants({ variant: "active" });
 
@@ -101,7 +109,13 @@ function LinkExpired({ email }: EmailProps) {
 }
 
 // мережа або 5xx: посилання, найімовірніше, ще живе — не кажемо, що воно не діє
-function VerificationFailed({ error, onRetry }: { error: unknown; onRetry: () => void }) {
+function VerificationFailed({
+  error,
+  onRetry,
+}: {
+  error: unknown;
+  onRetry: () => void;
+}) {
   const { t } = useTranslation();
   return (
     <StatusScreen
@@ -155,7 +169,9 @@ function VerifyEmailPage() {
   }
 
   if (token && error && !INVALID_LINK_CODES.includes(getApiErrorCode(error))) {
-    return <VerificationFailed error={error} onRetry={() => verifyEmail(token)} />;
+    return (
+      <VerificationFailed error={error} onRetry={() => verifyEmail(token)} />
+    );
   }
 
   return <LinkExpired email={user?.email} />;

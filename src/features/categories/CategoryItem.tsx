@@ -20,7 +20,13 @@ function CategoryItem({ category, onEdit, onDelete }: CategoryItemProps) {
 
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         {/* title — щоб обрізану назву можна було прочитати при наведенні */}
-        <Text size="sm" weight="medium" color="ink" className="truncate" title={category.name}>
+        <Text
+          size="sm"
+          weight="medium"
+          color="ink"
+          className="truncate"
+          title={category.name}
+        >
           {category.name}
         </Text>
         <div className="flex items-center gap-2">

@@ -4,7 +4,11 @@ import { Link, useSearchParams } from "react-router-dom";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useResetPassword } from "@/features/auth";
-import { getApiErrorCode, getErrorMessage, type ApiErrorCode } from "@/shared/api";
+import {
+  getApiErrorCode,
+  getErrorMessage,
+  type ApiErrorCode,
+} from "@/shared/api";
 import {
   Button,
   buttonVariants,
@@ -42,7 +46,10 @@ type ResetPasswordValues = z.infer<typeof resetPasswordSchema>;
 // бекенд віддає одну помилку на «немає / прострочене / вже використане»;
 // пароль уже перевірений на клієнті, тож VALIDATION_ERROR — це теж зіпсований токен
 // VALIDATION_ERROR — токен з посилання зіпсований і не пройшов схему бекенду
-const INVALID_LINK_CODES: ApiErrorCode[] = ["INVALID_RESET_LINK", "VALIDATION_ERROR"];
+const INVALID_LINK_CODES: ApiErrorCode[] = [
+  "INVALID_RESET_LINK",
+  "VALIDATION_ERROR",
+];
 
 const activeLinkClassName = buttonVariants({ variant: "active" });
 const defaultLinkClassName = buttonVariants();
@@ -119,7 +126,9 @@ function ResetPasswordForm({
             <Trans
               i18nKey="auth.resetPassword.subtitleFor"
               values={{ email }}
-              components={{ email: <span className="font-medium text-ink wrap-anywhere" /> }}
+              components={{
+                email: <span className="font-medium text-ink wrap-anywhere" />,
+              }}
             />
           ) : (
             t("auth.resetPassword.subtitle")

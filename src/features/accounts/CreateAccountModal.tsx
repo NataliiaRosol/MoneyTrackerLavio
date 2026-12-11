@@ -37,9 +37,7 @@ const accountSchema = z.object({
     .string()
     .transform((value) => value.replace(/\s/g, "").replace(",", ".") || "0")
     .pipe(
-      z
-        .string()
-        .regex(/^-?\d{1,15}(\.\d{1,2})?$/, "validation.amountFormat"),
+      z.string().regex(/^-?\d{1,15}(\.\d{1,2})?$/, "validation.amountFormat"),
     ),
   includeInTotal: z.boolean(),
 });
@@ -69,7 +67,10 @@ function CreateAccountModal({ open, onOpenChange }: CreateAccountModalProps) {
   const createAccount = useCreateAccount();
 
   const onSubmit = async (values: AccountFormValues) => {
-    await createAccount.mutateAsync({ ...values, type: getAccountTypeByIcon(values.icon) });
+    await createAccount.mutateAsync({
+      ...values,
+      type: getAccountTypeByIcon(values.icon),
+    });
     onOpenChange(false);
   };
 
@@ -141,7 +142,8 @@ function CreateAccountForm({ onSubmit }: CreateAccountFormProps) {
             value={field.value}
             onChange={(icon) => {
               field.onChange(icon);
-              if (!includeInTotalTouched) setValue("includeInTotal", includeInTotalByIcon(icon));
+              if (!includeInTotalTouched)
+                setValue("includeInTotal", includeInTotalByIcon(icon));
             }}
           />
         )}

@@ -49,7 +49,12 @@ function formatDate(date: string): string {
 }
 
 const shortDateFormat = byLocale(
-  (locale) => new Intl.DateTimeFormat(locale, { day: "2-digit", month: "2-digit", year: "numeric" }),
+  (locale) =>
+    new Intl.DateTimeFormat(locale, {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+    }),
 );
 
 // дата, вибрана в календарі (локальна, не UTC): «06.11.2026» / «06/11/2026»

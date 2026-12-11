@@ -1,4 +1,4 @@
-import { createCn } from "cn/config"
+import { createCn } from "cn/config";
 
 const cn = createCn({
   extend: {
@@ -6,6 +6,6 @@ const cn = createCn({
       "font-size": [{ text: ["12", "13", "14", "16", "22", "28", "30", "44"] }],
     },
   },
-})
+});
 
-export { cn }
+export { cn };

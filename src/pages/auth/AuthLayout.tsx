@@ -15,7 +15,8 @@ function AuthLayout() {
         <div className="mt-10 flex flex-col gap-4">
           <Text as="h1" size="display" weight="semibold" className="text-ink">
             {t("auth.layout.titleLine1")}
-            <br />{t("auth.layout.titleLine2")}
+            <br />
+            {t("auth.layout.titleLine2")}
           </Text>
           <Text size="base" className="text-muted">
             {t("auth.layout.subtitle")}
@@ -31,7 +32,8 @@ function AuthLayout() {
             {t("auth.layout.privateNote")}
           </Text>
           <Text size="xs" className="leading-7 text-muted">
-            © {new Date().getFullYear()} Lavio · {t("auth.layout.privacyPolicy")}
+            © {new Date().getFullYear()} Lavio ·{" "}
+            {t("auth.layout.privacyPolicy")}
           </Text>
         </div>
       </aside>

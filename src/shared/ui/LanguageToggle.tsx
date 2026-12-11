@@ -44,7 +44,11 @@ function LanguageToggle({ className }: LanguageToggleProps) {
               /
             </span>
           )}
-          <span className={language === current ? "font-semibold text-ink" : "text-muted"}>
+          <span
+            className={
+              language === current ? "font-semibold text-ink" : "text-muted"
+            }
+          >
             {SHORT_LABELS[language]}
           </span>
         </span>

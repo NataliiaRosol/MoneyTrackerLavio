@@ -1,6 +1,17 @@
-import { endOfMonth, endOfYear, startOfMonth, startOfYear, subDays, subMonths } from "date-fns";
+import {
+  endOfMonth,
+  endOfYear,
+  startOfMonth,
+  startOfYear,
+  subDays,
+  subMonths,
+} from "date-fns";
 import { useAccounts } from "@/features/accounts";
-import { CATEGORY_TYPES, useCategories, type CategoryType } from "@/features/categories";
+import {
+  CATEGORY_TYPES,
+  useCategories,
+  type CategoryType,
+} from "@/features/categories";
 import { cn } from "@/lib/utils";
 import {
   Button,
@@ -35,10 +46,22 @@ function getPeriodPresets(t: TFunction, today = new Date()): DateRangePreset[] {
   const lastMonth = subMonths(today, 1);
 
   return [
-    { label: t("transactions.filters.thisMonth"), range: { from: startOfMonth(today), to: endOfMonth(today) } },
-    { label: t("transactions.filters.lastMonth"), range: { from: startOfMonth(lastMonth), to: endOfMonth(lastMonth) } },
-    { label: t("transactions.filters.last30Days"), range: { from: subDays(today, 29), to: today } },
-    { label: t("transactions.filters.thisYear"), range: { from: startOfYear(today), to: endOfYear(today) } },
+    {
+      label: t("transactions.filters.thisMonth"),
+      range: { from: startOfMonth(today), to: endOfMonth(today) },
+    },
+    {
+      label: t("transactions.filters.lastMonth"),
+      range: { from: startOfMonth(lastMonth), to: endOfMonth(lastMonth) },
+    },
+    {
+      label: t("transactions.filters.last30Days"),
+      range: { from: subDays(today, 29), to: today },
+    },
+    {
+      label: t("transactions.filters.thisYear"),
+      range: { from: startOfYear(today), to: endOfYear(today) },
+    },
   ];
 }
 
@@ -49,20 +72,27 @@ type TransactionFiltersProps = {
   variant?: "full" | "account";
 };
 
-function TransactionFilters({ value, onChange, variant = "full" }: TransactionFiltersProps) {
+function TransactionFilters({
+  value,
+  onChange,
+  variant = "full",
+}: TransactionFiltersProps) {
   const { t } = useTranslation();
   const isFull = variant === "full";
   // архівні теж: їхні транзакції нікуди не зникають
   const { data: accounts = [] } = useAccounts({ includeArchived: true });
   const { data: categories = [] } = useCategories();
 
-  const update = (patch: Partial<TransactionFiltersValue>) => onChange({ ...value, ...patch });
+  const update = (patch: Partial<TransactionFiltersValue>) =>
+    onChange({ ...value, ...patch });
 
   const accountItems = [
     { value: ALL, label: t("transactions.filters.allAccounts") },
     ...accounts.map((account) => ({
       value: account.id,
-      label: account.archived ? `${account.name}${t("common.archivedSuffix")}` : account.name,
+      label: account.archived
+        ? `${account.name}${t("common.archivedSuffix")}`
+        : account.name,
     })),
   ];
 
@@ -89,7 +119,9 @@ function TransactionFilters({ value, onChange, variant = "full" }: TransactionFi
   return (
     <Card className="flex flex-col gap-4">
       <div className="flex min-h-5 items-center justify-between gap-4">
-        <h2 className="text-16 font-semibold text-ink">{t("transactions.filters.title")}</h2>
+        <h2 className="text-16 font-semibold text-ink">
+          {t("transactions.filters.title")}
+        </h2>
         {hasActiveFilters(value) && (
           <Button
             variant="link"
@@ -115,7 +147,9 @@ function TransactionFilters({ value, onChange, variant = "full" }: TransactionFi
             label={t("transactions.details.account")}
             items={accountItems}
             value={value.accountId ?? ALL}
-            onValueChange={(id) => update({ accountId: id && id !== ALL ? id : null })}
+            onValueChange={(id) =>
+              update({ accountId: id && id !== ALL ? id : null })
+            }
           />
         )}
 
@@ -125,14 +159,18 @@ function TransactionFilters({ value, onChange, variant = "full" }: TransactionFi
           searchPlaceholder={t("transactions.searchCategory")}
           emptyText={t("transactions.noCategoryMatch")}
           value={value.categoryId ?? ALL}
-          onValueChange={(id) => update({ categoryId: id && id !== ALL ? id : null })}
+          onValueChange={(id) =>
+            update({ categoryId: id && id !== ALL ? id : null })
+          }
         />
 
         <Select
           label={t("transactions.filters.type")}
           items={getTypeItems(t)}
           value={value.type ?? ALL}
-          onValueChange={(type) => changeType(CATEGORY_TYPES.find((t) => t === type) ?? null)}
+          onValueChange={(type) =>
+            changeType(CATEGORY_TYPES.find((t) => t === type) ?? null)
+          }
         />
 
         {/* у повному варіанті пошук відкриває другий рядок разом із сумами, тож займає дві колонки */}
@@ -155,7 +193,9 @@ function TransactionFilters({ value, onChange, variant = "full" }: TransactionFi
               placeholder="0"
               value={value.minAmount}
               aria-invalid={amountInvalid || undefined}
-              onChange={(event) => changeAmount("minAmount", event.target.value)}
+              onChange={(event) =>
+                changeAmount("minAmount", event.target.value)
+              }
             />
 
             <Input
@@ -164,7 +204,9 @@ function TransactionFilters({ value, onChange, variant = "full" }: TransactionFi
               placeholder={t("transactions.filters.noLimit")}
               value={value.maxAmount}
               aria-invalid={amountInvalid || undefined}
-              onChange={(event) => changeAmount("maxAmount", event.target.value)}
+              onChange={(event) =>
+                changeAmount("maxAmount", event.target.value)
+              }
             />
           </>
         )}

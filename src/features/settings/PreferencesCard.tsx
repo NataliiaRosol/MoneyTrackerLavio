@@ -35,7 +35,9 @@ function PreferencesCard({ user }: PreferencesCardProps) {
 
   // бекенд дозволяє лише власні неархівні рахунки
   const accounts = allAccounts?.filter(
-    (account) => account.isMine && (!account.archived || account.id === user.defaultAccountId),
+    (account) =>
+      account.isMine &&
+      (!account.archived || account.id === user.defaultAccountId),
   );
   const items = [
     { value: NO_ACCOUNT, label: t("common.notSelected") },
@@ -62,7 +64,9 @@ function PreferencesCard({ user }: PreferencesCardProps) {
 
   return (
     <Card className="flex flex-col gap-5">
-      <h2 className="text-16 font-semibold text-ink">{t("settings.preferences.title")}</h2>
+      <h2 className="text-16 font-semibold text-ink">
+        {t("settings.preferences.title")}
+      </h2>
 
       {/* мова застосовується одразу, без кнопки «Зберегти»: вона не на бекенді, а в цьому браузері */}
       <Field>
@@ -70,7 +74,9 @@ function PreferencesCard({ user }: PreferencesCardProps) {
           {t("language.label")}
         </Text>
         <LanguageSwitcher />
-        <FieldDescription className="text-12">{t("language.hint")}</FieldDescription>
+        <FieldDescription className="text-12">
+          {t("language.hint")}
+        </FieldDescription>
       </Field>
 
       <Field data-invalid={!!error}>

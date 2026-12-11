@@ -1,4 +1,4 @@
-import { cva } from "class-variance-authority"
+import { cva } from "class-variance-authority";
 
 // прозора рамка в базі, щоб обидва варіанти мали однакову висоту
 const badgeVariants = cva(
@@ -16,6 +16,6 @@ const badgeVariants = cva(
       variant: "default",
     },
   },
-)
+);
 
-export { badgeVariants }
+export { badgeVariants };

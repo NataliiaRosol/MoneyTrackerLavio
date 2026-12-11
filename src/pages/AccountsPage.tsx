@@ -38,7 +38,7 @@ function AccountsPage() {
 
       <CreateAccountModal open={createOpen} onOpenChange={setCreateOpen} />
     </div>
-  )
+  );
 }
 
-export default AccountsPage
+export default AccountsPage;

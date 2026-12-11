@@ -48,7 +48,12 @@ function TransactionsList({
     setPage(1);
   }
 
-  const { data, isPending, isPlaceholderData } = useTransactions({ ...filters, sort, page, limit: PAGE_SIZE });
+  const { data, isPending, isPlaceholderData } = useTransactions({
+    ...filters,
+    sort,
+    page,
+    limit: PAGE_SIZE,
+  });
 
   const changeSort = (next: TransactionSort) => {
     setSort(next);
@@ -90,7 +95,11 @@ function TransactionsList({
             title={t("common.nothingFound")}
             description={t("transactions.list.nothingFoundDescription")}
             action={
-              <Button variant="link" className="text-12" onClick={onResetFilters}>
+              <Button
+                variant="link"
+                className="text-12"
+                onClick={onResetFilters}
+              >
                 {t("common.resetFilters")}
               </Button>
             }
@@ -99,7 +108,9 @@ function TransactionsList({
           <TransactionsEmptyState
             icon={Receipt}
             title={t("transactions.list.emptyTitle")}
-            description={emptyDescription ?? t("transactions.list.emptyDescription")}
+            description={
+              emptyDescription ?? t("transactions.list.emptyDescription")
+            }
           />
         ))}
     </section>

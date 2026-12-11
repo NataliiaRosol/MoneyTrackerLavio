@@ -9,6 +9,6 @@ export {
   FieldSeparator,
   FieldSet,
   FieldTitle,
-} from "./Field"
-export type { FieldProps } from "./Field"
-export { fieldVariants } from "./field.variants"
+} from "./Field";
+export type { FieldProps } from "./Field";
+export { fieldVariants } from "./field.variants";

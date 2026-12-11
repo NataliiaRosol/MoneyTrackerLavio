@@ -8,11 +8,16 @@ function OwnBalanceNote() {
   const { data, isError } = useTotalBalance();
 
   // 503 — бекенд не дістав курсів НБУ і не має збережених
-  const total = data ? formatMoney(data.total, data.currency) : isError ? t("accounts.ownBalance.unavailable") : "…";
+  const total = data
+    ? formatMoney(data.total, data.currency)
+    : isError
+      ? t("accounts.ownBalance.unavailable")
+      : "…";
 
   return (
     <InfoNote title={t("accounts.ownBalance.title", { total })}>
-      <span className="block">{t("accounts.ownBalance.description")}{" "}
+      <span className="block">
+        {t("accounts.ownBalance.description")}{" "}
         {data && `${formatRates(data.rates)}`}
       </span>
     </InfoNote>

@@ -12,10 +12,15 @@ function MonthOverview() {
 
   const placeholder = isError ? "—" : "…";
   const money = (amount: string | undefined) =>
-    data && amount !== undefined ? formatMoney(amount, data.currency) : placeholder;
+    data && amount !== undefined
+      ? formatMoney(amount, data.currency)
+      : placeholder;
 
   const ratesText = data
-    ? t("overview.baseCurrency", { currency: data.currency, rates: formatRates(data.rates) })
+    ? t("overview.baseCurrency", {
+        currency: data.currency,
+        rates: formatRates(data.rates),
+      })
     : isError
       ? t("overview.ratesUnavailable")
       : "…";
@@ -39,7 +44,9 @@ function MonthOverview() {
           amount={money(data?.total)}
           // для 0 i18next бере ключ ownAccountsCount_zero
           caption={
-            data ? t("overview.ownAccountsCount", { count: data.accountsCount }) : placeholder
+            data
+              ? t("overview.ownAccountsCount", { count: data.accountsCount })
+              : placeholder
           }
         />
         <StatCard

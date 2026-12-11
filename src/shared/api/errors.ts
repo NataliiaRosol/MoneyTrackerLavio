@@ -19,7 +19,10 @@ export type ErrorMessageOverrides = Partial<Record<ApiErrorCode, ParseKeys>>;
 
 // message з бекенду англійською й для розробників, тож текст беремо з перекладів за кодом:
 // спершу ключ із overrides, далі errors.<CODE>, а для коду без перекладу — errors.UNKNOWN
-export function getErrorMessage(error: unknown, overrides: ErrorMessageOverrides = {}): string {
+export function getErrorMessage(
+  error: unknown,
+  overrides: ErrorMessageOverrides = {},
+): string {
   const code = getApiErrorCode(error);
   const key = overrides[code] ?? `errors.${code}`;
   return i18n.exists(key) ? i18n.t(key as ParseKeys) : i18n.t("errors.UNKNOWN");

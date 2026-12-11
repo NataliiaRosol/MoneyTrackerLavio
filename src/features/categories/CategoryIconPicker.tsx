@@ -24,7 +24,9 @@ function CategoryIconPicker({ value, onChange }: CategoryIconPickerProps) {
         className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-[10px] border border-surface px-3.5 pt-2.5 pb-4.75 text-left transition-colors outline-none focus-visible:border-violet"
       >
         <span className="flex min-w-0 flex-col">
-          <span className="mb-1 text-xs text-muted">{t("categories.icon")}</span>
+          <span className="mb-1 text-xs text-muted">
+            {t("categories.icon")}
+          </span>
           {value ? (
             <CategoryIcon
               icon={value}
@@ -38,7 +40,12 @@ function CategoryIconPicker({ value, onChange }: CategoryIconPickerProps) {
         <ChevronRightIcon className="size-4 shrink-0 text-muted" />
       </button>
 
-      <IconPickerModal open={open} onOpenChange={setOpen} value={value} onSelect={onChange} />
+      <IconPickerModal
+        open={open}
+        onOpenChange={setOpen}
+        value={value}
+        onSelect={onChange}
+      />
     </>
   );
 }

@@ -28,7 +28,8 @@ export function useAccount(id: string) {
     queryKey: [...accountsQueryKey, "detail", id],
     queryFn: () => accountsApi.get(id),
     // чужий чи видалений рахунок не з'явиться від повтору — одразу показуємо «не знайдено»
-    retry: (failureCount, error) => getApiErrorCode(error) !== "ACCOUNT_NOT_FOUND" && failureCount < 3,
+    retry: (failureCount, error) =>
+      getApiErrorCode(error) !== "ACCOUNT_NOT_FOUND" && failureCount < 3,
   });
 }
 
@@ -60,7 +61,8 @@ export function useDeleteAccount() {
         queryClient.invalidateQueries({
           queryKey: accountsQueryKey,
           // сам видалений рахунок не перезапитуємо: його сторінка встигла б показати «не знайдено» до переходу
-          predicate: ({ queryKey }) => !(queryKey[1] === "detail" && queryKey[2] === id),
+          predicate: ({ queryKey }) =>
+            !(queryKey[1] === "detail" && queryKey[2] === id),
         }),
         // бекенд обнуляє рахунок за замовчуванням, якщо видалили саме його
         queryClient.invalidateQueries({ queryKey: meQueryKey }),

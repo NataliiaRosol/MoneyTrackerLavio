@@ -33,10 +33,11 @@ const categorySchema = z.object({
 
 type CategoryFormValues = z.infer<typeof categorySchema>;
 
-const getTypeItems = (t: (key: ParseKeys) => string) => CATEGORY_TYPES.map((type) => ({
-  value: type,
-  label: t(CATEGORY_TYPE_LABEL_KEYS[type]),
-}));
+const getTypeItems = (t: (key: ParseKeys) => string) =>
+  CATEGORY_TYPES.map((type) => ({
+    value: type,
+    label: t(CATEGORY_TYPE_LABEL_KEYS[type]),
+  }));
 
 function toFormValues(category: Category | null): CategoryFormValues {
   return {
@@ -54,7 +55,11 @@ type CategoryFormModalProps = {
   category: Category | null;
 };
 
-function CategoryFormModal({ open, onOpenChange, category }: CategoryFormModalProps) {
+function CategoryFormModal({
+  open,
+  onOpenChange,
+  category,
+}: CategoryFormModalProps) {
   const { t } = useTranslation();
   const createCategory = useCreateCategory();
   const updateCategory = useUpdateCategory();
@@ -73,14 +78,24 @@ function CategoryFormModal({ open, onOpenChange, category }: CategoryFormModalPr
     <Modal
       open={open}
       onOpenChange={onOpenChange}
-      title={category ? t("categories.form.editTitle") : t("categories.form.createTitle")}
+      title={
+        category
+          ? t("categories.form.editTitle")
+          : t("categories.form.createTitle")
+      }
       description={t("categories.form.description")}
-      confirmText={category ? t("accounts.settings.submit") : t("categories.form.create")}
+      confirmText={
+        category ? t("accounts.settings.submit") : t("categories.form.create")
+      }
       formId={FORM_ID}
       confirmDisabled={createCategory.isPending || updateCategory.isPending}
     >
       {/* вміст модалки розмонтовується після закриття, тож кожне відкриття стартує з defaultValues */}
-      <CategoryForm key={category?.id ?? "new"} category={category} onSubmit={onSubmit} />
+      <CategoryForm
+        key={category?.id ?? "new"}
+        category={category}
+        onSubmit={onSubmit}
+      />
     </Modal>
   );
 }

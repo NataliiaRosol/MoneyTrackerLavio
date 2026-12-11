@@ -22,7 +22,9 @@ function AccountOverview({ account }: AccountOverviewProps) {
         title={t("overview.currentBalance")}
         icon={<img src={walletIcon} alt="" />}
         amount={money(account.balance)}
-        caption={t("overview.initialBalance", { amount: money(account.initialBalance) })}
+        caption={t("overview.initialBalance", {
+          amount: money(account.initialBalance),
+        })}
       />
       <StatCard
         title={t("overview.expensesIn", { month })}

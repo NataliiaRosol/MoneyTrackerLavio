@@ -3,7 +3,10 @@ import { Toggle } from "@base-ui/react/toggle";
 import { ToggleGroup } from "@base-ui/react/toggle-group";
 import { cn } from "@/lib/utils";
 
-type SegmentedControlItem<Value extends string> = { value: Value; label: ReactNode };
+type SegmentedControlItem<Value extends string> = {
+  value: Value;
+  label: ReactNode;
+};
 
 type SegmentedControlProps<Value extends string> = {
   items: readonly SegmentedControlItem<Value>[];

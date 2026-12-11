@@ -3,6 +3,7 @@
 A web app for tracking income and expenses: accounts (including shared ones), categories, transactions and a monthly overview of your finances.
 
 > **Status:** in development, not deployed yet.
+
 <!-- After deployment replace with: **Live demo:** https://your-domain.com -->
 
 ![Home page](src/assets/main.png)
@@ -44,8 +45,8 @@ The app will be available at http://localhost:5173.
 
 ### Environment Variables
 
-| Variable       | Description              | Example                     |
-| -------------- | ------------------------ | --------------------------- |
+| Variable       | Description                 | Example                     |
+| -------------- | --------------------------- | --------------------------- |
 | `VITE_API_URL` | Base URL of the backend API | `http://localhost:3000/api` |
 
 ## Scripts

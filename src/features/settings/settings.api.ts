@@ -10,7 +10,10 @@ export type SetDefaultAccountInput = { accountId: string | null };
 // email і пароль бекенд міняє лише з поточним паролем
 export type ChangeEmailInput = { email: string; currentPassword: string };
 
-export type ChangePasswordInput = { currentPassword: string; newPassword: string };
+export type ChangePasswordInput = {
+  currentPassword: string;
+  newPassword: string;
+};
 
 export const settingsApi = {
   updateProfile: (input: UpdateProfileInput) =>

@@ -4,10 +4,17 @@ import { cn } from "@/lib/utils";
 import { ICONS, type IconName } from "@/shared/icons";
 import { IconPickerModal } from "@/shared/ui";
 import type { AccountType } from "./accounts.api";
-import { ACCOUNT_TYPE_ICON_NAMES, ACCOUNT_TYPE_LABEL_KEYS } from "./accounts.constants";
+import {
+  ACCOUNT_TYPE_ICON_NAMES,
+  ACCOUNT_TYPE_LABEL_KEYS,
+} from "./accounts.constants";
 import { useTranslation } from "react-i18next";
 
-const QUICK_TYPES = ["CARD", "CASH", "SAVINGS"] as const satisfies readonly AccountType[];
+const QUICK_TYPES = [
+  "CARD",
+  "CASH",
+  "SAVINGS",
+] as const satisfies readonly AccountType[];
 
 type AccountIconPickerProps = {
   value: IconName;
@@ -17,7 +24,9 @@ type AccountIconPickerProps = {
 function AccountIconPicker({ value, onChange }: AccountIconPickerProps) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
-  const isQuick = QUICK_TYPES.some((type) => ACCOUNT_TYPE_ICON_NAMES[type] === value);
+  const isQuick = QUICK_TYPES.some(
+    (type) => ACCOUNT_TYPE_ICON_NAMES[type] === value,
+  );
 
   return (
     <fieldset className="flex flex-col">
@@ -46,7 +55,12 @@ function AccountIconPicker({ value, onChange }: AccountIconPickerProps) {
         />
       </div>
 
-      <IconPickerModal open={open} onOpenChange={setOpen} value={value} onSelect={onChange} />
+      <IconPickerModal
+        open={open}
+        onOpenChange={setOpen}
+        value={value}
+        onSelect={onChange}
+      />
     </fieldset>
   );
 }

@@ -31,7 +31,10 @@ const settingsSchema = z.object({
 
 type AccountSettingsValues = z.infer<typeof settingsSchema>;
 
-const toFormValues = ({ name, currency }: AccountDetails): AccountSettingsValues => ({
+const toFormValues = ({
+  name,
+  currency,
+}: AccountDetails): AccountSettingsValues => ({
   name,
   currency,
 });
@@ -62,14 +65,21 @@ function AccountSettingsCard({ account }: AccountSettingsCardProps) {
 
     try {
       // шлемо обидва поля: незмінену валюту бекенд приймає й для рахунку з транзакціями
-      const updated = await updateAccount.mutateAsync({ id: account.id, ...values });
+      const updated = await updateAccount.mutateAsync({
+        id: account.id,
+        ...values,
+      });
       form.reset(toFormValues(updated));
       setSaved(true);
     } catch (error) {
       const code = getApiErrorCode(error);
 
       if (code === "ACCOUNT_NAME_TAKEN") {
-        form.setError("name", { message: getErrorMessage(error) }, { shouldFocus: true });
+        form.setError(
+          "name",
+          { message: getErrorMessage(error) },
+          { shouldFocus: true },
+        );
         return;
       }
 
@@ -86,7 +96,9 @@ function AccountSettingsCard({ account }: AccountSettingsCardProps) {
   return (
     <Card>
       <Form form={form} onSubmit={onSubmit} className="gap-5">
-        <h2 className="text-16 font-semibold text-ink">{t("accounts.settings.title")}</h2>
+        <h2 className="text-16 font-semibold text-ink">
+          {t("accounts.settings.title")}
+        </h2>
 
         <div className="grid items-start gap-4 md:grid-cols-2">
           <Field data-invalid={!!errors.name}>

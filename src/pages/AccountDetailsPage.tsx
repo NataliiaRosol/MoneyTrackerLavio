@@ -63,7 +63,10 @@ function AccountDetailsView({ accountId }: { accountId: string }) {
   return (
     <div>
       <div className="mx-10 mt-10">
-        <Link to="/accounts" className={cn(buttonVariants({ variant: "link" }))}>
+        <Link
+          to="/accounts"
+          className={cn(buttonVariants({ variant: "link" }))}
+        >
           {t("accounts.details.allAccounts")}
         </Link>
       </div>
@@ -86,9 +89,15 @@ function AccountDetailsView({ accountId }: { accountId: string }) {
 
           <Tabs defaultValue="transactions" className="mx-10 mb-10 gap-7.5">
             <TabsList className="border-b border-surface">
-              <TabsTrigger value="transactions">{t("accounts.details.tabTransactions")}</TabsTrigger>
-              <TabsTrigger value="access">{t("accounts.details.tabAccess")}</TabsTrigger>
-              <TabsTrigger value="settings">{t("accounts.details.tabSettings")}</TabsTrigger>
+              <TabsTrigger value="transactions">
+                {t("accounts.details.tabTransactions")}
+              </TabsTrigger>
+              <TabsTrigger value="access">
+                {t("accounts.details.tabAccess")}
+              </TabsTrigger>
+              <TabsTrigger value="settings">
+                {t("accounts.details.tabSettings")}
+              </TabsTrigger>
             </TabsList>
 
             {/* не розмонтовуємо, щоб сортування й сторінка таблиці не скидалися при перемиканні вкладок */}
@@ -126,7 +135,9 @@ function AccountDetailsView({ accountId }: { accountId: string }) {
 
 function AccountTransactions({ account }: { account: AccountDetails }) {
   const { t } = useTranslation();
-  const [filters, setFilters] = useState<TransactionFiltersValue>(EMPTY_TRANSACTION_FILTERS);
+  const [filters, setFilters] = useState<TransactionFiltersValue>(
+    EMPTY_TRANSACTION_FILTERS,
+  );
   const params = useTransactionFilterParams(filters);
 
   return (
@@ -137,7 +148,11 @@ function AccountTransactions({ account }: { account: AccountDetails }) {
 
       <AccountOverview account={account} />
 
-      <TransactionFilters variant="account" value={filters} onChange={setFilters} />
+      <TransactionFilters
+        variant="account"
+        value={filters}
+        onChange={setFilters}
+      />
 
       <TransactionsList
         filters={{ ...params, accountIds: [account.id] }}
@@ -167,7 +182,9 @@ function AccountError({ error }: { error: Error }) {
   return (
     <Card className="mx-10 mt-4 mb-10 flex flex-col gap-1">
       <Text size="sm" weight="semibold" color="ink">
-        {notFound ? t("accounts.details.notFoundTitle") : t("accounts.details.loadFailed")}
+        {notFound
+          ? t("accounts.details.notFoundTitle")
+          : t("accounts.details.loadFailed")}
       </Text>
       <Text size="xs" className="text-muted">
         {notFound

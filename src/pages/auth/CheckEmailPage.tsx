@@ -20,7 +20,9 @@ function CheckEmailPage() {
         <Trans
           i18nKey="auth.checkEmail.description"
           values={{ email: user.email }}
-          components={{ email: <span className="font-medium text-ink wrap-anywhere" /> }}
+          components={{
+            email: <span className="font-medium text-ink wrap-anywhere" />,
+          }}
         />
       }
       actions={<VerificationActions />}

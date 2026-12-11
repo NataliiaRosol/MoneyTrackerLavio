@@ -12,25 +12,44 @@ type TransactionsTableProps = {
   className?: string;
 };
 
-const headCellClassName = "px-6 py-3 text-12 font-medium whitespace-nowrap text-muted";
+const headCellClassName =
+  "px-6 py-3 text-12 font-medium whitespace-nowrap text-muted";
 const cellClassName = "px-6 py-3 text-14";
 
-function TransactionsTable({ transactions, onSelect, className }: TransactionsTableProps) {
+function TransactionsTable({
+  transactions,
+  onSelect,
+  className,
+}: TransactionsTableProps) {
   const { t } = useTranslation();
   return (
     <table className={cn("w-full border-collapse text-left", className)}>
       <thead>
         <tr className="border-b border-surface">
-          <th scope="col" className={headCellClassName}>{t("transactions.table.date")}</th>
-          <th scope="col" className={headCellClassName}>{t("transactions.table.category")}</th>
-          <th scope="col" className={headCellClassName}>{t("transactions.table.description")}</th>
-          <th scope="col" className={headCellClassName}>{t("transactions.table.account")}</th>
-          <th scope="col" className={cn(headCellClassName, "text-right")}>{t("transactions.table.amount")}</th>
+          <th scope="col" className={headCellClassName}>
+            {t("transactions.table.date")}
+          </th>
+          <th scope="col" className={headCellClassName}>
+            {t("transactions.table.category")}
+          </th>
+          <th scope="col" className={headCellClassName}>
+            {t("transactions.table.description")}
+          </th>
+          <th scope="col" className={headCellClassName}>
+            {t("transactions.table.account")}
+          </th>
+          <th scope="col" className={cn(headCellClassName, "text-right")}>
+            {t("transactions.table.amount")}
+          </th>
         </tr>
       </thead>
       <tbody>
         {transactions.map((transaction) => (
-          <TransactionRow key={transaction.id} transaction={transaction} onSelect={onSelect} />
+          <TransactionRow
+            key={transaction.id}
+            transaction={transaction}
+            onSelect={onSelect}
+          />
         ))}
       </tbody>
     </table>
@@ -67,14 +86,26 @@ function TransactionRow({ transaction, onSelect }: TransactionRowProps) {
           "cursor-pointer transition-colors outline-none hover:bg-surface/40 focus-visible:bg-surface/40 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset",
       )}
     >
-      <td className={cn(cellClassName, "whitespace-nowrap text-muted tabular-nums")}>
+      <td
+        className={cn(
+          cellClassName,
+          "whitespace-nowrap text-muted tabular-nums",
+        )}
+      >
         {formatDate(transaction.date)}
       </td>
 
       <td className={cellClassName}>
         <div className="flex items-center gap-3">
-          <CategoryIcon icon={category.icon} color={category.color} className="size-8" />
-          <span className="max-w-48 truncate font-medium text-ink" title={category.name}>
+          <CategoryIcon
+            icon={category.icon}
+            color={category.color}
+            className="size-8"
+          />
+          <span
+            className="max-w-48 truncate font-medium text-ink"
+            title={category.name}
+          >
             {category.name}
           </span>
         </div>

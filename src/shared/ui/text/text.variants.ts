@@ -1,4 +1,4 @@
-import { cva } from "class-variance-authority"
+import { cva } from "class-variance-authority";
 
 const textVariants = cva("", {
   variants: {
@@ -33,6 +33,6 @@ const textVariants = cva("", {
     size: "base",
     weight: "regular",
   },
-})
+});
 
-export { textVariants }
+export { textVariants };

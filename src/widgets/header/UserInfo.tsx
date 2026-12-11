@@ -29,11 +29,21 @@ function UserInfo() {
       </Menu.Trigger>
 
       <Menu.Portal>
-        <Menu.Positioner side="bottom" align="end" sideOffset={12} className="z-50">
+        <Menu.Positioner
+          side="bottom"
+          align="end"
+          sideOffset={12}
+          className="z-50"
+        >
           <Menu.Popup className="flex w-60 origin-(--transform-origin) flex-col gap-3.75 rounded-2xl border border-surface bg-white p-5 shadow-[0_4px_16px_rgb(39_35_57/0.08)] outline-none duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95">
             {/* без імені в name вже лежить email — не дублюємо його */}
             {user.name && (
-              <Text size="sm" weight="semibold" color="ink" className="truncate">
+              <Text
+                size="sm"
+                weight="semibold"
+                color="ink"
+                className="truncate"
+              >
                 {user.name}
               </Text>
             )}

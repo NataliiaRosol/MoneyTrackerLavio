@@ -35,7 +35,12 @@ function isFullRange(range: DateRange | undefined): boolean {
 
 function isSameRange(a: DateRange | undefined, b: DateRange): boolean {
   return (
-    !!a?.from && !!a.to && !!b.from && !!b.to && isSameDay(a.from, b.from) && isSameDay(a.to, b.to)
+    !!a?.from &&
+    !!a.to &&
+    !!b.from &&
+    !!b.to &&
+    isSameDay(a.from, b.from) &&
+    isSameDay(a.to, b.to)
   );
 }
 
@@ -53,7 +58,9 @@ function DateRangePicker({
 
   const handleSelect = (next: DateRange | undefined, triggerDate: Date) => {
     // діапазон уже обрано — новий клік починає вибір заново, а не зсуває один із країв
-    const range = isFullRange(value) ? { from: triggerDate, to: triggerDate } : next;
+    const range = isFullRange(value)
+      ? { from: triggerDate, to: triggerDate }
+      : next;
     onChange(range);
     if (isFullRange(range)) setOpen(false);
   };

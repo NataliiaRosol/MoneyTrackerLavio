@@ -30,7 +30,11 @@ function AccountsSection({ title, accounts, emptyText }: AccountsSectionProps) {
             {t("accounts.count", { count: accounts.length })}
           </Text>
           {hasMore && (
-            <Button variant="link" className="text-12" onClick={() => setExpanded((prev) => !prev)}>
+            <Button
+              variant="link"
+              className="text-12"
+              onClick={() => setExpanded((prev) => !prev)}
+            >
               {expanded ? t("accounts.collapse") : t("accounts.showAll")}
             </Button>
           )}

@@ -58,7 +58,10 @@ function PasswordCard() {
   const onConfirmPassword = async (currentPassword: string) => {
     if (!pendingPassword) return;
 
-    await changePassword.mutateAsync({ currentPassword, newPassword: pendingPassword });
+    await changePassword.mutateAsync({
+      currentPassword,
+      newPassword: pendingPassword,
+    });
     setPendingPassword(null);
     form.reset();
     setSaved(true);
@@ -67,7 +70,9 @@ function PasswordCard() {
   return (
     <Card>
       <Form form={form} onSubmit={onSubmit} className="gap-5">
-        <h2 className="text-16 font-semibold text-ink">{t("settings.password.title")}</h2>
+        <h2 className="text-16 font-semibold text-ink">
+          {t("settings.password.title")}
+        </h2>
 
         <div className="flex flex-col gap-2">
           <div className="grid gap-4 sm:grid-cols-2">

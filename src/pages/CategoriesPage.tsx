@@ -18,15 +18,25 @@ function CategoriesPage() {
   const { t } = useTranslation();
   const { data: categories, isPending } = useCategories();
   const [search, setSearch] = useState("");
-  const [formModal, setFormModal] = useState<CategoryModalState>({ open: false, category: null });
-  const [deleteModal, setDeleteModal] = useState<CategoryModalState>({ open: false, category: null });
+  const [formModal, setFormModal] = useState<CategoryModalState>({
+    open: false,
+    category: null,
+  });
+  const [deleteModal, setDeleteModal] = useState<CategoryModalState>({
+    open: false,
+    category: null,
+  });
 
   const openCreate = () => setFormModal({ open: true, category: null });
-  const openEdit = (category: Category) => setFormModal({ open: true, category });
-  const onFormOpenChange = (open: boolean) => setFormModal((prev) => ({ ...prev, open }));
+  const openEdit = (category: Category) =>
+    setFormModal({ open: true, category });
+  const onFormOpenChange = (open: boolean) =>
+    setFormModal((prev) => ({ ...prev, open }));
 
-  const openDelete = (category: Category) => setDeleteModal({ open: true, category });
-  const onDeleteOpenChange = (open: boolean) => setDeleteModal((prev) => ({ ...prev, open }));
+  const openDelete = (category: Category) =>
+    setDeleteModal({ open: true, category });
+  const onDeleteOpenChange = (open: boolean) =>
+    setDeleteModal((prev) => ({ ...prev, open }));
 
   // категорії приходять одним списком, тож шукаємо на клієнті
   const query = normalize(search);
@@ -86,7 +96,7 @@ function CategoriesPage() {
         category={deleteModal.category}
       />
     </div>
-  )
+  );
 }
 
-export default CategoriesPage
+export default CategoriesPage;

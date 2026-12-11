@@ -10,12 +10,18 @@ function useSetMe() {
 
 export function useUpdateProfile() {
   const setMe = useSetMe();
-  return useMutation({ mutationFn: settingsApi.updateProfile, onSuccess: setMe });
+  return useMutation({
+    mutationFn: settingsApi.updateProfile,
+    onSuccess: setMe,
+  });
 }
 
 export function useSetDefaultAccount() {
   const setMe = useSetMe();
-  return useMutation({ mutationFn: settingsApi.setDefaultAccount, onSuccess: setMe });
+  return useMutation({
+    mutationFn: settingsApi.setDefaultAccount,
+    onSuccess: setMe,
+  });
 }
 
 export function useChangeEmail() {

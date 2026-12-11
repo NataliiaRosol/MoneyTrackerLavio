@@ -51,7 +51,9 @@ function DeleteTransactionModal({
     >
       <div className="flex flex-col gap-3">
         <InfoNote title={t("common.irreversible")} className="bg-cream">
-          {t("transactions.delete.warning", { account: transaction?.account.name })}
+          {t("transactions.delete.warning", {
+            account: transaction?.account.name,
+          })}
         </InfoNote>
         {deleteTransaction.error && (
           <FieldError

@@ -10,7 +10,12 @@ type PaginationProps = {
   className?: string;
 };
 
-function Pagination({ page, totalPages, onPageChange, className }: PaginationProps) {
+function Pagination({
+  page,
+  totalPages,
+  onPageChange,
+  className,
+}: PaginationProps) {
   const { t } = useTranslation();
   return (
     <nav
@@ -29,7 +34,9 @@ function Pagination({ page, totalPages, onPageChange, className }: PaginationPro
         <ChevronLeft className="size-4" />
       </Button>
 
-      <span className="text-12 font-medium text-ink tabular-nums">{t("pagination.page", { page })}</span>
+      <span className="text-12 font-medium text-ink tabular-nums">
+        {t("pagination.page", { page })}
+      </span>
 
       <Button
         variant="ghost"

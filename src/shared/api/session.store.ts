@@ -13,6 +13,7 @@ type SessionState = {
 export const useSession = create<SessionState>()((set) => ({
   accessToken: null,
   status: "pending",
-  setAccessToken: (accessToken) => set({ accessToken, status: "authenticated" }),
+  setAccessToken: (accessToken) =>
+    set({ accessToken, status: "authenticated" }),
   clear: () => set({ accessToken: null, status: "guest" }),
 }));

@@ -21,7 +21,9 @@ function PasswordInput({ label, disabled, ...props }: PasswordInputProps) {
       suffix={
         <button
           type="button"
-          aria-label={visible ? t("common.hidePassword") : t("common.showPassword")}
+          aria-label={
+            visible ? t("common.hidePassword") : t("common.showPassword")
+          }
           disabled={disabled}
           // Keep focus (and caret position) in the input when clicking with a mouse.
           onMouseDown={(e) => e.preventDefault()}

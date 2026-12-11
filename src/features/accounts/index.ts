@@ -1,4 +1,9 @@
-export { ACCOUNT_ROLES, ACCOUNT_TYPES, CURRENCIES, accountsApi } from "./accounts.api";
+export {
+  ACCOUNT_ROLES,
+  ACCOUNT_TYPES,
+  CURRENCIES,
+  accountsApi,
+} from "./accounts.api";
 export type {
   Account,
   AccountDetails,

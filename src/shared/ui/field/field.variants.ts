@@ -1,4 +1,4 @@
-import { cva } from "class-variance-authority"
+import { cva } from "class-variance-authority";
 
 const fieldVariants = cva(
   "group/field flex w-full gap-2 data-[invalid=true]:text-rose",
@@ -16,6 +16,6 @@ const fieldVariants = cva(
       orientation: "vertical",
     },
   },
-)
+);
 
-export { fieldVariants }
+export { fieldVariants };

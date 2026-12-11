@@ -3,26 +3,26 @@ import {
   createRoutesFromElements,
   Route,
   RouterProvider,
-} from 'react-router-dom'
-import { GuestOnly, RequireAuth, UnverifiedOnly } from './features/auth'
-import AuthLayout from './pages/auth/AuthLayout'
-import LoginPage from './pages/auth/LoginPage'
-import RegisterPage from './pages/auth/RegisterPage'
-import CheckEmailPage from './pages/auth/CheckEmailPage'
-import VerifyEmailPage from './pages/auth/VerifyEmailPage'
-import ForgotPasswordPage from './pages/auth/ForgotPasswordPage'
-import ResetPasswordPage from './pages/auth/ResetPasswordPage'
-import InvitePage from './pages/auth/InvitePage'
-import AppLayout from './pages/AppLayout'
-import AccountsPage from './pages/AccountsPage'
-import AccountDetailsPage from './pages/AccountDetailsPage'
-import TransactionsPage from './pages/TransactionsPage'
-import CategoriesPage from './pages/CategoriesPage'
-import InvitationsPage from './pages/InvitationsPage'
-import SettingsPage from './pages/SettingsPage'
-import HomePage from './pages/HomePage'
-import NotFoundPage from './pages/NotFoundPage'
-import ErrorPage from './pages/ErrorPage'
+} from "react-router-dom";
+import { GuestOnly, RequireAuth, UnverifiedOnly } from "./features/auth";
+import AuthLayout from "./pages/auth/AuthLayout";
+import LoginPage from "./pages/auth/LoginPage";
+import RegisterPage from "./pages/auth/RegisterPage";
+import CheckEmailPage from "./pages/auth/CheckEmailPage";
+import VerifyEmailPage from "./pages/auth/VerifyEmailPage";
+import ForgotPasswordPage from "./pages/auth/ForgotPasswordPage";
+import ResetPasswordPage from "./pages/auth/ResetPasswordPage";
+import InvitePage from "./pages/auth/InvitePage";
+import AppLayout from "./pages/AppLayout";
+import AccountsPage from "./pages/AccountsPage";
+import AccountDetailsPage from "./pages/AccountDetailsPage";
+import TransactionsPage from "./pages/TransactionsPage";
+import CategoriesPage from "./pages/CategoriesPage";
+import InvitationsPage from "./pages/InvitationsPage";
+import SettingsPage from "./pages/SettingsPage";
+import HomePage from "./pages/HomePage";
+import NotFoundPage from "./pages/NotFoundPage";
+import ErrorPage from "./pages/ErrorPage";
 
 // data router замість <BrowserRouter>: тільки в ньому працює errorElement
 const router = createBrowserRouter(
@@ -58,10 +58,10 @@ const router = createBrowserRouter(
       <Route path="*" element={<NotFoundPage />} />
     </Route>,
   ),
-)
+);
 
 function App() {
-  return <RouterProvider router={router} />
+  return <RouterProvider router={router} />;
 }
 
-export default App
+export default App;

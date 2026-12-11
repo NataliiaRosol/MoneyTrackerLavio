@@ -16,7 +16,10 @@ function Breadcrumbs() {
 
   const crumbs: Crumb[] = [{ label: t("breadcrumbs.root") }];
   if (section) {
-    crumbs.push({ label: t(section.labelKey), to: current ? section.to : undefined });
+    crumbs.push({
+      label: t(section.labelKey),
+      to: current ? section.to : undefined,
+    });
   }
   if (current) crumbs.push({ label: current });
 

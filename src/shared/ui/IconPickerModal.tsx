@@ -11,7 +11,12 @@ type IconPickerModalProps = {
   onSelect: (value: IconName) => void;
 };
 
-function IconPickerModal({ open, onOpenChange, value, onSelect }: IconPickerModalProps) {
+function IconPickerModal({
+  open,
+  onOpenChange,
+  value,
+  onSelect,
+}: IconPickerModalProps) {
   const { t } = useTranslation();
   const [draft, setDraft] = useState(value);
   const [prevOpen, setPrevOpen] = useState(open);
@@ -46,7 +51,8 @@ function IconPickerModal({ open, onOpenChange, value, onSelect }: IconPickerModa
             onClick={() => setDraft(name)}
             className={cn(
               "flex aspect-square cursor-pointer items-center justify-center rounded-[10px] border border-surface text-ink transition-colors outline-none hover:bg-surface/40 focus-visible:ring-3 focus-visible:ring-ring/50",
-              draft === name && "border-violet bg-lilac text-violet hover:bg-lilac",
+              draft === name &&
+                "border-violet bg-lilac text-violet hover:bg-lilac",
             )}
           >
             {createElement(ICONS[name], { className: "size-5" })}
