@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { buttonVariants, StatusScreen, Text } from "@/shared/ui";
+import { useTranslation } from "react-i18next";
 
 const homeLinkClassName = cn(
   buttonVariants({ variant: "active" }),
@@ -8,6 +9,7 @@ const homeLinkClassName = cn(
 );
 
 function NotFoundPage() {
+  const { t } = useTranslation();
   return (
     <StatusScreen
       visual={
@@ -15,12 +17,12 @@ function NotFoundPage() {
           404
         </Text>
       }
-      title="Сторінку не знайдено"
-      description="Можливо, її було переміщено або посилання містить помилку."
+      title={t("notFound.title")}
+      description={t("notFound.description")}
       actions={
         // для гостя RequireAuth на "/" сам перекине на /login
         <Link to="/" replace className={homeLinkClassName}>
-          На головну
+          {t("errorPage.home")}
         </Link>
       }
     />

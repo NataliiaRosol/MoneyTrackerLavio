@@ -1,12 +1,12 @@
 import { Link, matchPath, useLocation } from "react-router-dom";
 import { NAV_ITEMS } from "@/shared/config";
 import { useBreadcrumbStore } from "./breadcrumb.store";
-
-const ROOT_LABEL = "Мій простір";
+import { useTranslation } from "react-i18next";
 
 type Crumb = { label: string; to?: string };
 
 function Breadcrumbs() {
+  const { t } = useTranslation();
   const { pathname } = useLocation();
   const current = useBreadcrumbStore((state) => state.current);
 
@@ -14,14 +14,17 @@ function Breadcrumbs() {
     matchPath({ path: to, end: to === "/" }, pathname),
   );
 
-  const crumbs: Crumb[] = [{ label: ROOT_LABEL }];
+  const crumbs: Crumb[] = [{ label: t("breadcrumbs.root") }];
   if (section) {
-    crumbs.push({ label: section.label, to: current ? section.to : undefined });
+    crumbs.push({
+      label: t(section.labelKey),
+      to: current ? section.to : undefined,
+    });
   }
   if (current) crumbs.push({ label: current });
 
   return (
-    <nav aria-label="Хлібні крихти">
+    <nav aria-label={t("breadcrumbs.label")}>
       <ol className="flex flex-wrap items-center gap-1 text-12 text-muted">
         {crumbs.map(({ label, to }, index) => (
           <li key={index} className="flex items-center gap-1">

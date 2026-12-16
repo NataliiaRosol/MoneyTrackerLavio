@@ -8,12 +8,18 @@ import {
   type PropsRange,
   type RootProps,
 } from "react-day-picker";
-import { uk } from "react-day-picker/locale";
-import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronUpIcon } from "lucide-react";
+import { useDayPickerLocale } from "@/shared/i18n/useDayPickerLocale";
+import {
+  ChevronDownIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  ChevronUpIcon,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "./button";
 
-type RangeCalendarProps = Omit<PropsBase, "mode" | "required"> & Omit<PropsRange, "mode" | "required">;
+type RangeCalendarProps = Omit<PropsBase, "mode" | "required"> &
+  Omit<PropsRange, "mode" | "required">;
 
 /** Календар з вибором діапазону дат (від — до). */
 function RangeCalendar({
@@ -22,13 +28,14 @@ function RangeCalendar({
   components,
   showOutsideDays = true,
   captionLayout = "label",
-  locale = uk,
+  locale,
   ...props
 }: RangeCalendarProps) {
+  const defaultLocale = useDayPickerLocale();
   return (
     <DayPicker
       mode="range"
-      locale={locale}
+      locale={locale ?? defaultLocale}
       showOutsideDays={showOutsideDays}
       captionLayout={captionLayout}
       className={cn(
@@ -47,18 +54,22 @@ function RangeCalendar({
           buttonVariants({ variant: "ghost", size: "icon" }),
           "size-(--cell-size) text-primary aria-disabled:pointer-events-none aria-disabled:opacity-50",
         ),
-        month_caption: "flex h-(--cell-size) items-center justify-center px-(--cell-size)",
+        month_caption:
+          "flex h-(--cell-size) items-center justify-center px-(--cell-size)",
         caption_label: cn(
           "text-14 font-semibold text-ink capitalize select-none",
           captionLayout !== "label" &&
             "flex h-(--cell-size) items-center gap-1 rounded-lg px-2 font-medium [&>svg]:size-3.5 [&>svg]:text-muted",
         ),
         dropdowns: "flex items-center justify-center gap-1",
-        dropdown_root: "relative rounded-lg transition-colors hover:bg-lilac has-focus-visible:ring-2 has-focus-visible:ring-violet/40",
-        dropdown: "absolute inset-0 z-10 cursor-pointer bg-white text-ink opacity-0",
+        dropdown_root:
+          "relative rounded-lg transition-colors hover:bg-lilac has-focus-visible:ring-2 has-focus-visible:ring-violet/40",
+        dropdown:
+          "absolute inset-0 z-10 cursor-pointer bg-white text-ink opacity-0",
         month_grid: "border-collapse",
         weekdays: "flex",
-        weekday: "w-(--cell-size) pb-1 text-12 font-medium text-muted capitalize select-none",
+        weekday:
+          "w-(--cell-size) pb-1 text-12 font-medium text-muted capitalize select-none",
         week: "mt-1 flex",
         day: "size-(--cell-size) p-0 text-center select-none",
         // смуга діапазону малюється на клітинках, а краї (від / до) — кнопками поверх неї
@@ -93,7 +104,12 @@ function RangeCalendarChevron({ className, orientation, style }: ChevronProps) {
   return <ChevronLeftIcon {...iconProps} />;
 }
 
-function RangeCalendarDayButton({ className, day, modifiers, ...props }: DayButtonProps) {
+function RangeCalendarDayButton({
+  className,
+  day,
+  modifiers,
+  ...props
+}: DayButtonProps) {
   const ref = useRef<HTMLButtonElement>(null);
 
   // керування з клавіатури: DayPicker позначає день як focused, а фокус ставимо самі
@@ -114,9 +130,11 @@ function RangeCalendarDayButton({ className, day, modifiers, ...props }: DayButt
         // сьогодні: фіолетовий текст і крапка під числом
         modifiers.today &&
           "font-semibold text-violet after:absolute after:bottom-1 after:size-1 after:rounded-full after:bg-violet",
-        modifiers.disabled && "cursor-not-allowed text-gray opacity-50 hover:bg-transparent",
+        modifiers.disabled &&
+          "cursor-not-allowed text-gray opacity-50 hover:bg-transparent",
         modifiers.range_middle && "hover:bg-lavender",
-        isRangeEdge && "bg-violet font-medium text-white after:bg-white hover:bg-violet/90",
+        isRangeEdge &&
+          "bg-violet font-medium text-white after:bg-white hover:bg-violet/90",
         className,
       )}
       {...props}

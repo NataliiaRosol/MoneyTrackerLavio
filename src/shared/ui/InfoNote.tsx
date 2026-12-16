@@ -13,7 +13,10 @@ function InfoNote({ title, children, className }: InfoNoteProps) {
   return (
     <div
       data-slot="info-note"
-      className={cn("flex items-center gap-3 bg-lilac p-4 rounded-[10px]", className)}
+      className={cn(
+        "flex items-center gap-3 bg-lilac p-4 rounded-[10px]",
+        className,
+      )}
     >
       <img src={infoIcon} alt="" aria-hidden className="shrink-0" />
       <div className="flex min-w-0 flex-col gap-1">

@@ -10,7 +10,12 @@ type TransactionsEmptyStateProps = {
   action?: ReactNode;
 };
 
-function TransactionsEmptyState({ icon: Icon, title, description, action }: TransactionsEmptyStateProps) {
+function TransactionsEmptyState({
+  icon: Icon,
+  title,
+  description,
+  action,
+}: TransactionsEmptyStateProps) {
   return (
     <Card className="flex flex-col items-center gap-3 py-12 text-center">
       <span

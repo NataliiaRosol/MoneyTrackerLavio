@@ -8,23 +8,35 @@ import {
   type Category,
 } from "@/features/categories";
 import { InfoNote, Input, Loader, PageHeader } from "@/shared/ui";
+import { useTranslation } from "react-i18next";
 
 type CategoryModalState = { open: boolean; category: Category | null };
 
 const normalize = (text: string) => text.trim().toLocaleLowerCase("uk");
 
 function CategoriesPage() {
+  const { t } = useTranslation();
   const { data: categories, isPending } = useCategories();
   const [search, setSearch] = useState("");
-  const [formModal, setFormModal] = useState<CategoryModalState>({ open: false, category: null });
-  const [deleteModal, setDeleteModal] = useState<CategoryModalState>({ open: false, category: null });
+  const [formModal, setFormModal] = useState<CategoryModalState>({
+    open: false,
+    category: null,
+  });
+  const [deleteModal, setDeleteModal] = useState<CategoryModalState>({
+    open: false,
+    category: null,
+  });
 
   const openCreate = () => setFormModal({ open: true, category: null });
-  const openEdit = (category: Category) => setFormModal({ open: true, category });
-  const onFormOpenChange = (open: boolean) => setFormModal((prev) => ({ ...prev, open }));
+  const openEdit = (category: Category) =>
+    setFormModal({ open: true, category });
+  const onFormOpenChange = (open: boolean) =>
+    setFormModal((prev) => ({ ...prev, open }));
 
-  const openDelete = (category: Category) => setDeleteModal({ open: true, category });
-  const onDeleteOpenChange = (open: boolean) => setDeleteModal((prev) => ({ ...prev, open }));
+  const openDelete = (category: Category) =>
+    setDeleteModal({ open: true, category });
+  const onDeleteOpenChange = (open: boolean) =>
+    setDeleteModal((prev) => ({ ...prev, open }));
 
   // категорії приходять одним списком, тож шукаємо на клієнті
   const query = normalize(search);
@@ -34,16 +46,21 @@ function CategoriesPage() {
 
   return (
     <div>
-      <PageHeader title="Категорії" subtitle="Додайте власний зміст до щоденних витрат і доходів." actionText="+ Створити категорію" onAction={openCreate} />
+      <PageHeader
+        title={t("categories.page.title")}
+        subtitle={t("categories.page.subtitle")}
+        actionText={t("categories.page.create")}
+        onAction={openCreate}
+      />
 
       <div className="mx-10 mb-10 flex flex-col gap-5">
-        <InfoNote>Ваші категорії бачать учасники ваших спільних рахунків</InfoNote>
+        <InfoNote>{t("categories.page.sharedNote")}</InfoNote>
 
         <div className="max-w-md">
           <Input
-            label="Пошук"
+            label={t("common.search")}
             type="search"
-            placeholder="За назвою категорії"
+            placeholder={t("categories.page.searchPlaceholder")}
             maxLength={100}
             value={search}
             onChange={(event) => setSearch(event.target.value)}
@@ -58,8 +75,8 @@ function CategoriesPage() {
             categories={visibleCategories}
             emptyText={
               query
-                ? `За запитом «${search.trim()}» категорій не знайдено.`
-                : "Категорій поки немає. Створіть першу, щоб розподіляти витрати й доходи."
+                ? t("categories.page.notFound", { query: search.trim() })
+                : t("categories.page.empty")
             }
             onEdit={openEdit}
             onDelete={openDelete}
@@ -79,7 +96,7 @@ function CategoriesPage() {
         category={deleteModal.category}
       />
     </div>
-  )
+  );
 }
 
-export default CategoriesPage
+export default CategoriesPage;

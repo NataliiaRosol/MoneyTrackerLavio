@@ -12,9 +12,20 @@ type StatCardProps = {
   accent?: boolean;
 };
 
-function StatCard({ title, amount, caption, icon, accent = false }: StatCardProps) {
+function StatCard({
+  title,
+  amount,
+  caption,
+  icon,
+  accent = false,
+}: StatCardProps) {
   return (
-    <Card className={cn("flex h-full flex-col gap-4", accent && "border-lavender bg-lilac")}>
+    <Card
+      className={cn(
+        "flex h-full flex-col gap-4",
+        accent && "border-lavender bg-lilac",
+      )}
+    >
       <div className="flex items-center justify-between gap-3">
         <Text size="sm" weight="medium" color="muted">
           {title}
@@ -23,7 +34,6 @@ function StatCard({ title, amount, caption, icon, accent = false }: StatCardProp
           aria-hidden
           className={cn(
             "flex size-10 shrink-0 items-center justify-center rounded-full",
-
           )}
         >
           {icon}

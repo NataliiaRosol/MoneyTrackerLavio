@@ -30,16 +30,28 @@ export const AMOUNT_INPUT_PATTERN = /^\d{0,15}([.,]\d{0,4})?$/;
 
 // "12," → "12", ",5" → "0.5": бекенд чекає цифри з обох боків від крапки
 function toAmountParam(value: string): string | undefined {
-  const amount = value.replace(",", ".").replace(/\.$/, "").replace(/^\./, "0.");
+  const amount = value
+    .replace(",", ".")
+    .replace(/\.$/, "")
+    .replace(/^\./, "0.");
   return amount || undefined;
 }
 
-function isAmountRangeValid(min: string | undefined, max: string | undefined): boolean {
+function isAmountRangeValid(
+  min: string | undefined,
+  max: string | undefined,
+): boolean {
   return min === undefined || max === undefined || Number(min) <= Number(max);
 }
 
-export function isAmountRangeInvalid({ minAmount, maxAmount }: TransactionFiltersValue): boolean {
-  return !isAmountRangeValid(toAmountParam(minAmount), toAmountParam(maxAmount));
+export function isAmountRangeInvalid({
+  minAmount,
+  maxAmount,
+}: TransactionFiltersValue): boolean {
+  return !isAmountRangeValid(
+    toAmountParam(minAmount),
+    toAmountParam(maxAmount),
+  );
 }
 
 export function hasActiveFilters(filters: TransactionFiltersValue): boolean {
@@ -57,7 +69,9 @@ export function hasActiveFilters(filters: TransactionFiltersValue): boolean {
 // дати з календаря — локальна північ, тож форматуємо в локальному часі
 const toIsoDate = (date: Date) => format(date, "yyyy-MM-dd");
 
-export function useTransactionFilterParams(filters: TransactionFiltersValue): ListTransactionsParams {
+export function useTransactionFilterParams(
+  filters: TransactionFiltersValue,
+): ListTransactionsParams {
   // текстові поля чекають паузи у введенні, решта фільтрів застосовується одразу
   const search = useDebouncedText(filters.search.trim());
   const minAmount = toAmountParam(useDebouncedText(filters.minAmount));

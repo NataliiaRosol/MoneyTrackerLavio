@@ -3,6 +3,7 @@ import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { XIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "./button";
+import { useTranslation } from "react-i18next";
 
 const modalVariants = {
   default: { title: "text-ink", confirm: "active" },
@@ -56,13 +57,14 @@ function Modal({
   description,
   children,
   confirmText,
-  cancelText = "Скасувати",
+  cancelText,
   onConfirm,
   formId,
   confirmDisabled,
   footer,
   className,
 }: ModalProps) {
+  const { t } = useTranslation();
   const styles = modalVariants[variant];
   const nested = useContext(NestedModalContext);
 
@@ -109,7 +111,7 @@ function Modal({
 
               {/* хрестик lucide займає половину viewBox: size-5 дає видимі 10×10, -mr-1.25 притискає його до відступу */}
               <DialogPrimitive.Close
-                aria-label="Закрити"
+                aria-label={t("common.close")}
                 className="mt-1 -mr-1.25 shrink-0 rounded-md text-muted transition-colors outline-none hover:text-ink focus-visible:ring-3 focus-visible:ring-ring/50"
               >
                 <XIcon className="size-5" />
@@ -118,7 +120,9 @@ function Modal({
 
             {/* скролиться лише контент, шапка й кнопки лишаються на місці; -m-1 p-1 не дає overflow обрізати focus-ring */}
             {children && (
-              <div className="-m-1 min-h-0 flex-1 overflow-y-auto p-1">{children}</div>
+              <div className="-m-1 min-h-0 flex-1 overflow-y-auto p-1">
+                {children}
+              </div>
             )}
 
             {footer !== undefined ? (
@@ -126,7 +130,7 @@ function Modal({
             ) : (
               <div className="grid shrink-0 grid-cols-2 gap-4">
                 <DialogPrimitive.Close render={<Button className="h-11" />}>
-                  {cancelText}
+                  {cancelText ?? t("common.cancel")}
                 </DialogPrimitive.Close>
                 <Button
                   type={formId ? "submit" : "button"}

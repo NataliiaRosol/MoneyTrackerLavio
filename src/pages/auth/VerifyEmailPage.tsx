@@ -2,7 +2,12 @@ import { useEffect, useRef } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { TriangleAlert } from "lucide-react";
 import { useMe, useVerifyEmail, VerificationActions } from "@/features/auth";
-import { getApiErrorCode, getErrorMessage, useSession } from "@/shared/api";
+import {
+  getApiErrorCode,
+  getErrorMessage,
+  useSession,
+  type ApiErrorCode,
+} from "@/shared/api";
 import {
   Button,
   buttonVariants,
@@ -12,63 +17,74 @@ import {
 } from "@/shared/ui";
 import badgeCheckIcon from "@/shared/icons/badge-check.png";
 import brokenLinkIcon from "@/shared/icons/broken-link.png";
-
-const FOOTNOTE = "Ваші дані залишаються у вашому просторі.";
+import { Trans, useTranslation } from "react-i18next";
 
 // бекенд віддає одну помилку на «немає / прострочене / вже використане», щоб не підказувати, що саме не так
-const INVALID_LINK_CODES = ["BAD_REQUEST", "VALIDATION_ERROR"];
+// VALIDATION_ERROR — токен з посилання зіпсований і не пройшов схему бекенду
+const INVALID_LINK_CODES: ApiErrorCode[] = [
+  "INVALID_VERIFICATION_LINK",
+  "VALIDATION_ERROR",
+];
 
 const loginLinkClassName = buttonVariants({ variant: "active" });
 
-function EmailAddress({ children }: { children: string }) {
-  return <span className="font-medium text-ink wrap-anywhere">{children}</span>;
-}
+const EMAIL_ADDRESS = <span className="font-medium text-ink wrap-anywhere" />;
 
 // email є лише в залогіненого юзера: бекенд на підтвердження відповідає 204 без тіла
 type EmailProps = { email?: string };
 
 function EmailVerified({ email }: EmailProps) {
+  const { t } = useTranslation();
   return (
     <StatusScreen
       fullScreen={false}
       visual={<img src={badgeCheckIcon} alt="" aria-hidden />}
-      title="Пошту підтверджено"
+      title={t("auth.verifyEmail.verifiedTitle")}
       description={
         <>
           {email && (
             <>
-              Адреса <EmailAddress>{email}</EmailAddress> підтверджена.{" "}
+              <Trans
+                i18nKey="auth.verifyEmail.verifiedAddress"
+                values={{ email }}
+                components={{ email: EMAIL_ADDRESS }}
+              />{" "}
             </>
           )}
-          Тепер ви можете увійти й почати вести свої фінанси.
+          {t("auth.verifyEmail.verifiedDescription")}
         </>
       }
       // залогіненого GuestOnly з /login одразу пропустить на головну
       actions={
         <Link to="/login" replace className={loginLinkClassName}>
-          Перейти до входу
+          {t("auth.goToLogin")}
         </Link>
       }
-      footnote={FOOTNOTE}
+      footnote={t("auth.verifyEmail.footnote")}
     />
   );
 }
 
 function LinkExpired({ email }: EmailProps) {
+  const { t } = useTranslation();
   return (
     <StatusScreen
       fullScreen={false}
       visual={<img src={brokenLinkIcon} alt="" aria-hidden />}
-      title="Посилання не діє"
+      title={t("auth.linkExpiredTitle")}
       description={
         <>
-          Посилання для підтвердження застаріло або вже було використане.{" "}
+          {t("auth.verifyEmail.expiredDescription")}{" "}
           {email ? (
             <>
-              Надішліть новий лист на <EmailAddress>{email}</EmailAddress>.
+              <Trans
+                i18nKey="auth.verifyEmail.sendNewTo"
+                values={{ email }}
+                components={{ email: EMAIL_ADDRESS }}
+              />
             </>
           ) : (
-            "Увійдіть, щоб надіслати новий лист."
+            t("auth.verifyEmail.logInToResend")
           )}
         </>
       }
@@ -79,21 +95,28 @@ function LinkExpired({ email }: EmailProps) {
           <VerificationActions />
         ) : (
           <Link to="/login" replace className={loginLinkClassName}>
-            Перейти до входу
+            {t("auth.goToLogin")}
           </Link>
         )
       }
-      footnote={FOOTNOTE}
+      footnote={t("auth.verifyEmail.footnote")}
     >
       <InfoNote className="mt-6 w-full text-left">
-        Новий лист міститиме актуальне посилання. Старе більше не діятиме.
+        {t("auth.verifyEmail.newLinkNote")}
       </InfoNote>
     </StatusScreen>
   );
 }
 
 // мережа або 5xx: посилання, найімовірніше, ще живе — не кажемо, що воно не діє
-function VerificationFailed({ error, onRetry }: { error: unknown; onRetry: () => void }) {
+function VerificationFailed({
+  error,
+  onRetry,
+}: {
+  error: unknown;
+  onRetry: () => void;
+}) {
+  const { t } = useTranslation();
   return (
     <StatusScreen
       fullScreen={false}
@@ -105,11 +128,11 @@ function VerificationFailed({ error, onRetry }: { error: unknown; onRetry: () =>
           <TriangleAlert className="size-5" />
         </span>
       }
-      title="Не вдалося підтвердити пошту"
+      title={t("auth.verifyEmail.failedTitle")}
       description={getErrorMessage(error)}
       actions={
         <Button variant="active" onClick={onRetry}>
-          Спробувати ще раз
+          {t("auth.verifyEmail.retry")}
         </Button>
       }
     />
@@ -146,7 +169,9 @@ function VerifyEmailPage() {
   }
 
   if (token && error && !INVALID_LINK_CODES.includes(getApiErrorCode(error))) {
-    return <VerificationFailed error={error} onRetry={() => verifyEmail(token)} />;
+    return (
+      <VerificationFailed error={error} onRetry={() => verifyEmail(token)} />
+    );
   }
 
   return <LinkExpired email={user?.email} />;

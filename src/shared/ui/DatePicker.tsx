@@ -1,8 +1,9 @@
 import { useState, type ReactNode } from "react";
-import { format } from "date-fns";
 import { CalendarIcon } from "lucide-react";
 import { Calendar } from "./Calendar";
 import { PopoverField } from "./PopoverField";
+import { formatShortDate } from "@/lib/format";
+import { useTranslation } from "react-i18next";
 
 type DatePickerProps = {
   label: ReactNode;
@@ -18,17 +19,18 @@ function DatePicker({
   label,
   value,
   onChange,
-  placeholder = "Оберіть дату",
+  placeholder,
   "aria-invalid": ariaInvalid,
   className,
 }: DatePickerProps) {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
 
   return (
     <PopoverField
       label={label}
-      valueText={value ? format(value, "dd.MM.yyyy") : null}
-      placeholder={placeholder}
+      valueText={value ? formatShortDate(value) : null}
+      placeholder={placeholder ?? t("common.chooseDate")}
       icon={<CalendarIcon />}
       open={open}
       onOpenChange={setOpen}

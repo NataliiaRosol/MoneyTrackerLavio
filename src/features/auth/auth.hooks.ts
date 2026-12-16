@@ -5,7 +5,9 @@ import { authApi, type AuthResponse } from "./auth.api";
 export const meQueryKey = ["auth", "me"] as const;
 
 export function useMe() {
-  const isAuthenticated = useSession((state) => state.status === "authenticated");
+  const isAuthenticated = useSession(
+    (state) => state.status === "authenticated",
+  );
 
   return useQuery({
     queryKey: meQueryKey,
@@ -69,9 +71,9 @@ export function useResendVerification() {
 
   return useMutation({
     mutationFn: authApi.resendVerification,
-    // 400 — пошту вже підтвердили (напр. в іншій вкладці): свіжий /me сам прибере екран підтвердження
+    // EMAIL_ALREADY_VERIFIED — пошту вже підтвердили (напр. в іншій вкладці): свіжий /me сам прибере екран підтвердження
     onError: (error) => {
-      if (getApiErrorCode(error) === "BAD_REQUEST") {
+      if (getApiErrorCode(error) === "EMAIL_ALREADY_VERIFIED") {
         return queryClient.invalidateQueries({ queryKey: meQueryKey });
       }
     },

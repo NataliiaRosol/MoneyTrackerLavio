@@ -17,7 +17,10 @@ function useInvalidateCategories() {
 
 export function useCreateCategory() {
   const invalidate = useInvalidateCategories();
-  return useMutation({ mutationFn: categoriesApi.create, onSuccess: invalidate });
+  return useMutation({
+    mutationFn: categoriesApi.create,
+    onSuccess: invalidate,
+  });
 }
 
 export function useUpdateCategory() {
@@ -31,5 +34,8 @@ export function useUpdateCategory() {
 
 export function useDeleteCategory() {
   const invalidate = useInvalidateCategories();
-  return useMutation({ mutationFn: categoriesApi.remove, onSuccess: invalidate });
+  return useMutation({
+    mutationFn: categoriesApi.remove,
+    onSuccess: invalidate,
+  });
 }

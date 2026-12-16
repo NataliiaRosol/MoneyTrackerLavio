@@ -8,24 +8,22 @@ import {
   Field,
   FieldDescription,
   FieldError,
+  LanguageSwitcher,
   Select,
   Text,
 } from "@/shared/ui";
 import { useSetDefaultAccount } from "./settings.hooks";
+import { useTranslation } from "react-i18next";
 
 // Select працює з рядками, тож «не обрано» позначаємо окремим значенням замість null
 const NO_ACCOUNT = "none";
-
-const ERROR_MESSAGES: Record<string, string> = {
-  NOT_FOUND: "Рахунок не знайдено. Можливо, його видалили.",
-  BAD_REQUEST: "Архівний рахунок не може бути за замовчуванням.",
-};
 
 type PreferencesCardProps = {
   user: User;
 };
 
 function PreferencesCard({ user }: PreferencesCardProps) {
+  const { t } = useTranslation();
   // архівні теж: поточний рахунок за замовчуванням могли заархівувати вже після вибору
   const { data: allAccounts } = useAccounts({ includeArchived: true });
   const setDefaultAccount = useSetDefaultAccount();
@@ -37,13 +35,15 @@ function PreferencesCard({ user }: PreferencesCardProps) {
 
   // бекенд дозволяє лише власні неархівні рахунки
   const accounts = allAccounts?.filter(
-    (account) => account.isMine && (!account.archived || account.id === user.defaultAccountId),
+    (account) =>
+      account.isMine &&
+      (!account.archived || account.id === user.defaultAccountId),
   );
   const items = [
-    { value: NO_ACCOUNT, label: "Не обрано" },
+    { value: NO_ACCOUNT, label: t("common.notSelected") },
     ...(accounts ?? []).map((account) => ({
       value: account.id,
-      label: `${account.name} · ${account.currency}${account.archived ? " (в архіві)" : ""}`,
+      label: `${account.name} · ${account.currency}${account.archived ? t("common.archivedSuffix") : ""}`,
     })),
   ];
   const isDirty = accountId !== current;
@@ -58,19 +58,32 @@ function PreferencesCard({ user }: PreferencesCardProps) {
       });
       setSaved(true);
     } catch (err) {
-      setError(getErrorMessage(err, ERROR_MESSAGES));
+      setError(getErrorMessage(err));
     }
   };
 
   return (
     <Card className="flex flex-col gap-5">
-      <h2 className="text-16 font-semibold text-ink">Вподобання</h2>
+      <h2 className="text-16 font-semibold text-ink">
+        {t("settings.preferences.title")}
+      </h2>
+
+      {/* мова застосовується одразу, без кнопки «Зберегти»: вона не на бекенді, а в цьому браузері */}
+      <Field>
+        <Text as="span" size="xs" className="text-muted">
+          {t("language.label")}
+        </Text>
+        <LanguageSwitcher />
+        <FieldDescription className="text-12">
+          {t("language.hint")}
+        </FieldDescription>
+      </Field>
 
       <Field data-invalid={!!error}>
         {/* до завантаження рахунків Select показав би id замість назви */}
         {accounts ? (
           <Select
-            label="Рахунок за замовчуванням"
+            label={t("settings.preferences.defaultAccount")}
             items={items}
             value={accountId}
             onValueChange={(value) => {
@@ -82,11 +95,11 @@ function PreferencesCard({ user }: PreferencesCardProps) {
           />
         ) : (
           <Text size="sm" className="text-muted">
-            Завантаження…
+            {t("common.loadingEllipsis")}
           </Text>
         )}
         <FieldDescription className="text-12">
-          Підставляється, коли ви додаєте нову транзакцію.
+          {t("settings.preferences.defaultAccountHint")}
         </FieldDescription>
         <FieldError>{error}</FieldError>
       </Field>
@@ -94,7 +107,7 @@ function PreferencesCard({ user }: PreferencesCardProps) {
       <div className="flex items-center justify-end gap-4">
         {saved && !isDirty && (
           <Text role="status" size="xs" color="teal">
-            Збережено
+            {t("common.saved")}
           </Text>
         )}
         <Button
@@ -103,7 +116,7 @@ function PreferencesCard({ user }: PreferencesCardProps) {
           onClick={onSave}
           className="h-11 w-48"
         >
-          Зберегти
+          {t("transactions.form.save")}
         </Button>
       </div>
     </Card>

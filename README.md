@@ -1,78 +1,75 @@
-# React + TypeScript + Vite
+# Lavio — Personal Finance Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A web app for tracking income and expenses: accounts (including shared ones), categories, transactions and a monthly overview of your finances.
 
-Currently, two official plugins are available:
+> **Status:** in development, not deployed yet.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+<!-- After deployment replace with: **Live demo:** https://your-domain.com -->
 
-## React Compiler
+![Home page](src/assets/main.png)
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## Features
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+- **Authentication:** sign up, email verification, log in, password reset and change
+- **Accounts:** create and edit accounts, pick an icon, view account details
+- **Shared accounts:** invite other users and manage invitations
+- **Categories** for income and expenses with custom icons
+- **Transactions:** add, edit and delete; filter by date, account and category; pagination
+- **Overview:** monthly stats and recent transactions on the home page
+- **Settings:** personal data, password, preferences
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **React 19** + **TypeScript**, built with **Vite** (with React Compiler)
+- **React Router** for routing
+- **TanStack Query** for data fetching and caching, **Axios** as the HTTP client
+- **Zustand** for session state
+- **React Hook Form** + **Zod** for forms and validation
+- **Tailwind CSS 4**, **shadcn** / **Base UI** and **lucide-react** for the UI
+- **date-fns** and **react-day-picker** for dates
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Getting Started
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+You need **Node.js 20+** and a running backend API.
+<!-- Add a link to the backend repository if it is public -->
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+git clone https://github.com/NataliiaRosol/MoneyTrackerLavio.git
+cd MoneyTrackerLavio
+npm install
+cp .env.example .env   # set the API URL
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+The app will be available at http://localhost:5173.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Environment Variables
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Variable       | Description                 | Example                     |
+| -------------- | --------------------------- | --------------------------- |
+| `VITE_API_URL` | Base URL of the backend API | `http://localhost:3000/api` |
+
+## Scripts
+
+| Command           | Description                                      |
+| ----------------- | ------------------------------------------------ |
+| `npm run dev`     | Start the dev server with hot reload             |
+| `npm run build`   | Type-check and build for production into `dist/` |
+| `npm run preview` | Preview the production build locally             |
+| `npm run lint`    | Lint the code with ESLint                        |
+
+## Project Structure
 
 ```
+src/
+├── pages/       # pages (routes); auth/ contains the authentication pages
+├── widgets/     # large UI blocks: header, sidebar, overview, transactions
+├── features/    # domain logic: auth, accounts, categories, transactions, settings
+│                #   *.api.ts — API requests, *.hooks.ts — TanStack Query hooks
+├── shared/      # reusable code: API client, UI components, icons, config
+└── lib/         # utilities (formatting, hooks)
+```
+
+## Author
+
+Nataliia Rosol — [GitHub](https://github.com/NataliiaRosol)

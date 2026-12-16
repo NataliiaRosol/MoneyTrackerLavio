@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { pluralize } from "@/lib/format";
+import { useTranslation } from "react-i18next";
 import { Button, Card, Text } from "@/shared/ui";
 import type { Account } from "./accounts.api";
 import { AccountCard } from "./AccountCard";
@@ -13,6 +13,7 @@ type AccountsSectionProps = {
 };
 
 function AccountsSection({ title, accounts, emptyText }: AccountsSectionProps) {
+  const { t } = useTranslation();
   const [expanded, setExpanded] = useState(false);
 
   if (!accounts) return null;
@@ -26,12 +27,15 @@ function AccountsSection({ title, accounts, emptyText }: AccountsSectionProps) {
         <h2 className="text-16 font-semibold text-ink">{title}</h2>
         <div className="flex items-center gap-4">
           <Text size="xs" className="text-muted">
-            {accounts.length}{" "}
-            {pluralize(accounts.length, { one: "рахунок", few: "рахунки", many: "рахунків" })}
+            {t("accounts.count", { count: accounts.length })}
           </Text>
           {hasMore && (
-            <Button variant="link" className="text-12" onClick={() => setExpanded((prev) => !prev)}>
-              {expanded ? "Згорнути" : "Переглянути всі"}
+            <Button
+              variant="link"
+              className="text-12"
+              onClick={() => setExpanded((prev) => !prev)}
+            >
+              {expanded ? t("accounts.collapse") : t("accounts.showAll")}
             </Button>
           )}
         </div>

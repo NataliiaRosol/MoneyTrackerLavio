@@ -13,9 +13,11 @@ import {
   Select,
 } from "@/shared/ui";
 import { CATEGORY_TYPES, type Category } from "./categories.api";
-import { CATEGORY_TYPE_LABELS } from "./categories.constants";
+import { CATEGORY_TYPE_LABEL_KEYS } from "./categories.constants";
 import { useCreateCategory, useUpdateCategory } from "./categories.hooks";
 import { CategoryIconPicker } from "./CategoryIconPicker";
+import type { ParseKeys } from "i18next";
+import { useTranslation } from "react-i18next";
 
 const FORM_ID = "category-form";
 
@@ -23,18 +25,19 @@ const categorySchema = z.object({
   name: z
     .string()
     .trim()
-    .min(1, "Введіть назву")
-    .max(50, "Не більше 50 символів"),
+    .min(1, "validation.accountNameRequired")
+    .max(50, "validation.max50"),
   type: z.enum(CATEGORY_TYPES),
   icon: z.enum(ICON_NAMES).nullable(),
 });
 
 type CategoryFormValues = z.infer<typeof categorySchema>;
 
-const TYPE_ITEMS = CATEGORY_TYPES.map((type) => ({
-  value: type,
-  label: CATEGORY_TYPE_LABELS[type],
-}));
+const getTypeItems = (t: (key: ParseKeys) => string) =>
+  CATEGORY_TYPES.map((type) => ({
+    value: type,
+    label: t(CATEGORY_TYPE_LABEL_KEYS[type]),
+  }));
 
 function toFormValues(category: Category | null): CategoryFormValues {
   return {
@@ -52,7 +55,12 @@ type CategoryFormModalProps = {
   category: Category | null;
 };
 
-function CategoryFormModal({ open, onOpenChange, category }: CategoryFormModalProps) {
+function CategoryFormModal({
+  open,
+  onOpenChange,
+  category,
+}: CategoryFormModalProps) {
+  const { t } = useTranslation();
   const createCategory = useCreateCategory();
   const updateCategory = useUpdateCategory();
 
@@ -70,14 +78,24 @@ function CategoryFormModal({ open, onOpenChange, category }: CategoryFormModalPr
     <Modal
       open={open}
       onOpenChange={onOpenChange}
-      title={category ? "Редагувати категорію" : "Нова категорія"}
-      description="Ваші категорії використовуються у ваших рахунках."
-      confirmText={category ? "Зберегти зміни" : "Створити категорію"}
+      title={
+        category
+          ? t("categories.form.editTitle")
+          : t("categories.form.createTitle")
+      }
+      description={t("categories.form.description")}
+      confirmText={
+        category ? t("accounts.settings.submit") : t("categories.form.create")
+      }
       formId={FORM_ID}
       confirmDisabled={createCategory.isPending || updateCategory.isPending}
     >
       {/* вміст модалки розмонтовується після закриття, тож кожне відкриття стартує з defaultValues */}
-      <CategoryForm key={category?.id ?? "new"} category={category} onSubmit={onSubmit} />
+      <CategoryForm
+        key={category?.id ?? "new"}
+        category={category}
+        onSubmit={onSubmit}
+      />
     </Modal>
   );
 }
@@ -88,6 +106,7 @@ type CategoryFormProps = {
 };
 
 function CategoryForm({ category, onSubmit }: CategoryFormProps) {
+  const { t } = useTranslation();
   const form = useForm<CategoryFormValues>({
     resolver: zodResolver(categorySchema),
     defaultValues: toFormValues(category),
@@ -102,8 +121,8 @@ function CategoryForm({ category, onSubmit }: CategoryFormProps) {
     try {
       await onSubmit(values);
     } catch (error) {
-      if (getApiErrorCode(error) === "CONFLICT") {
-        form.setError("name", { message: "Категорія з такою назвою вже існує" });
+      if (getApiErrorCode(error) === "CATEGORY_NAME_TAKEN") {
+        form.setError("name", { message: getErrorMessage(error) });
         return;
       }
       form.setError("root", { message: getErrorMessage(error) });
@@ -114,9 +133,9 @@ function CategoryForm({ category, onSubmit }: CategoryFormProps) {
     <Form id={FORM_ID} form={form} onSubmit={handleSubmit} className="gap-5">
       <Field data-invalid={!!errors.name}>
         <Input
-          label="Назва"
+          label={t("categories.form.name")}
           autoComplete="off"
-          placeholder="Введіть назву"
+          placeholder={t("categories.form.namePlaceholder")}
           aria-invalid={!!errors.name}
           {...register("name")}
         />
@@ -129,8 +148,8 @@ function CategoryForm({ category, onSubmit }: CategoryFormProps) {
           name="type"
           render={({ field }) => (
             <Select
-              label="Тип"
-              items={TYPE_ITEMS}
+              label={t("categories.form.type")}
+              items={getTypeItems(t)}
               name={field.name}
               value={field.value}
               onValueChange={(value) => value && field.onChange(value)}
@@ -140,7 +159,7 @@ function CategoryForm({ category, onSubmit }: CategoryFormProps) {
         />
         {category && (
           <FieldDescription className="text-12">
-            Тип не можна змінити після створення.
+            {t("categories.form.typeHint")}
           </FieldDescription>
         )}
       </Field>

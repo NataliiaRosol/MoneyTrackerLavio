@@ -1,31 +1,29 @@
 import axios from "axios";
+import type { ParseKeys } from "i18next";
+import i18n from "@/shared/i18n";
+import type { ApiErrorCode } from "./errorCodes";
 
 type ApiErrorBody = {
   success: false;
-  error: { code: string; message: string; details?: unknown };
+  error: { code: ApiErrorCode; message: string; details?: unknown };
 };
 
-// бекенд віддає code: VALIDATION_ERROR, UNAUTHORIZED, FORBIDDEN, CONFLICT, TOO_MANY_REQUESTS…
-export function getApiErrorCode(error: unknown): string {
+export function getApiErrorCode(error: unknown): ApiErrorCode {
   if (!axios.isAxiosError<ApiErrorBody>(error)) return "UNKNOWN";
   if (!error.response) return "NETWORK_ERROR";
   return error.response.data?.error?.code ?? "UNKNOWN";
 }
 
-const COMMON_MESSAGES: Record<string, string> = {
-  NETWORK_ERROR: "Немає зʼєднання з сервером. Спробуйте ще раз.",
-  TOO_MANY_REQUESTS: "Забагато спроб. Спробуйте пізніше.",
-};
+// ключ перекладу замість errors.<CODE>, коли в конкретному місці потрібен інший текст
+export type ErrorMessageOverrides = Partial<Record<ApiErrorCode, ParseKeys>>;
 
-// тексти помилок бекенду англійською, тому показуємо свої за кодом
+// message з бекенду англійською й для розробників, тож текст беремо з перекладів за кодом:
+// спершу ключ із overrides, далі errors.<CODE>, а для коду без перекладу — errors.UNKNOWN
 export function getErrorMessage(
   error: unknown,
-  messages: Record<string, string> = {},
+  overrides: ErrorMessageOverrides = {},
 ): string {
   const code = getApiErrorCode(error);
-  return (
-    messages[code] ??
-    COMMON_MESSAGES[code] ??
-    "Щось пішло не так. Спробуйте ще раз."
-  );
+  const key = overrides[code] ?? `errors.${code}`;
+  return i18n.exists(key) ? i18n.t(key as ParseKeys) : i18n.t("errors.UNKNOWN");
 }

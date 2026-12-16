@@ -7,34 +7,35 @@ import {
   type AccountType,
   type Currency,
 } from "./accounts.api";
+import type { ParseKeys } from "i18next";
 
 // ті самі обмеження, що й на бекенді: і при створенні, і при перейменуванні
 export const accountNameSchema = z
   .string()
   .trim()
-  .min(1, "Введіть назву")
-  .max(50, "Не більше 50 символів");
+  .min(1, "validation.accountNameRequired")
+  .max(50, "validation.max50");
 
-// бекенд відповідає CONFLICT, коли назва збігається з іншим рахунком юзера (без урахування регістру)
-export const ACCOUNT_NAME_CONFLICT_MESSAGE = "Рахунок з такою назвою вже існує";
-
-export const CURRENCY_LABELS: Record<Currency, string> = {
-  UAH: "UAH — Гривня",
-  USD: "USD — Долар США",
-  EUR: "EUR — Євро",
+// *_LABEL_KEYS — ключі перекладу, текст береться через t() під час рендеру
+export const CURRENCY_LABEL_KEYS: Record<Currency, ParseKeys> = {
+  UAH: "currencies.UAH",
+  USD: "currencies.USD",
+  EUR: "currencies.EUR",
 };
 
 // пункти для Select валюти
-export const CURRENCY_ITEMS = CURRENCIES.map((currency) => ({
-  value: currency,
-  label: CURRENCY_LABELS[currency],
-}));
+export function getCurrencyItems(t: (key: ParseKeys) => string) {
+  return CURRENCIES.map((currency) => ({
+    value: currency,
+    label: t(CURRENCY_LABEL_KEYS[currency]),
+  }));
+}
 
-export const ACCOUNT_TYPE_LABELS: Record<AccountType, string> = {
-  CARD: "Картка",
-  CASH: "Готівка",
-  SAVINGS: "Заощадження",
-  OTHER: "Інше",
+export const ACCOUNT_TYPE_LABEL_KEYS: Record<AccountType, ParseKeys> = {
+  CARD: "accounts.types.CARD",
+  CASH: "accounts.types.CASH",
+  SAVINGS: "accounts.types.SAVINGS",
+  OTHER: "accounts.types.OTHER",
 };
 
 // іконка за замовчуванням, якщо в рахунку не вибрана власна
@@ -47,11 +48,14 @@ export const ACCOUNT_TYPE_ICON_NAMES: Record<AccountType, IconName> = {
 
 // тип рахунку визначається вибраною іконкою: власна іконка з повного списку — це OTHER
 export function getAccountTypeByIcon(icon: IconName): AccountType {
-  return ACCOUNT_TYPES.find((type) => ACCOUNT_TYPE_ICON_NAMES[type] === icon) ?? "OTHER";
+  return (
+    ACCOUNT_TYPES.find((type) => ACCOUNT_TYPE_ICON_NAMES[type] === icon) ??
+    "OTHER"
+  );
 }
 
-export const ACCOUNT_ROLE_LABELS: Record<AccountRole, string> = {
-  OWNER: "Власник",
-  EDITOR: "Редактор",
-  VIEWER: "Читач",
+export const ACCOUNT_ROLE_LABEL_KEYS: Record<AccountRole, ParseKeys> = {
+  OWNER: "accounts.roles.OWNER",
+  EDITOR: "accounts.roles.EDITOR",
+  VIEWER: "accounts.roles.VIEWER",
 };

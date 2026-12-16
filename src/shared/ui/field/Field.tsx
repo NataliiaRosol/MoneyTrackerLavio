@@ -3,6 +3,8 @@ import { Separator as SeparatorPrimitive } from "@base-ui/react/separator";
 import type { VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 import { fieldVariants } from "./field.variants";
+import { useTranslation } from "react-i18next";
+import type { ParseKeys } from "i18next";
 
 function FieldSet({ className, ...props }: ComponentProps<"fieldset">) {
   return (
@@ -154,6 +156,7 @@ function FieldError({
 }: ComponentProps<"div"> & {
   errors?: Array<{ message?: string } | undefined>;
 }) {
+  const { t, i18n } = useTranslation();
   const content = useMemo(() => {
     if (children) {
       return children;
@@ -163,8 +166,18 @@ function FieldError({
       return null;
     }
 
+    // Zod-схеми кладуть у message ключ перекладу (validation.*), а помилки з бекенду —
+    // уже перекладений текст: його показуємо як є
+    const translate = (message: string | undefined) =>
+      message && i18n.exists(message) ? t(message as ParseKeys) : message;
+
     const uniqueErrors = [
-      ...new Map(errors.map((error) => [error?.message, error])).values(),
+      ...new Map(
+        errors.map((error) => {
+          const message = translate(error?.message);
+          return [message, error && { ...error, message }];
+        }),
+      ).values(),
     ];
 
     if (uniqueErrors.length === 1) {
@@ -179,7 +192,8 @@ function FieldError({
         )}
       </ul>
     );
-  }, [children, errors]);
+    // t змінюється разом із мовою: помилки перекладаються наново
+  }, [children, errors, t, i18n]);
 
   if (!content) {
     return null;

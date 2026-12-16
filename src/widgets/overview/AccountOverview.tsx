@@ -3,6 +3,7 @@ import { formatMoney, formatMonth } from "@/lib/format";
 import arrowIcon from "@/shared/icons/arrow.png";
 import walletIcon from "@/shared/icons/wallet.png";
 import { StatCard } from "./StatCard";
+import { useTranslation } from "react-i18next";
 
 type AccountOverviewProps = {
   account: AccountDetails;
@@ -10,6 +11,7 @@ type AccountOverviewProps = {
 
 // баланс і обороти одного рахунку, усе у валюті рахунку
 function AccountOverview({ account }: AccountOverviewProps) {
+  const { t } = useTranslation();
   const month = formatMonth(new Date());
   const money = (amount: string) => formatMoney(amount, account.currency);
 
@@ -17,23 +19,25 @@ function AccountOverview({ account }: AccountOverviewProps) {
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       <StatCard
         accent
-        title="Поточний баланс"
+        title={t("overview.currentBalance")}
         icon={<img src={walletIcon} alt="" />}
         amount={money(account.balance)}
-        caption={`Початковий залишок — ${money(account.initialBalance)}`}
+        caption={t("overview.initialBalance", {
+          amount: money(account.initialBalance),
+        })}
       />
       <StatCard
-        title={`Витрати за ${month}`}
+        title={t("overview.expensesIn", { month })}
         // та сама стрілка, що й у доходів, розвернута в правий верхній кут
         icon={<img src={arrowIcon} alt="" className="rotate-180" />}
         amount={money(account.monthExpense)}
-        caption="Від початку місяця"
+        caption={t("overview.sinceMonthStart")}
       />
       <StatCard
-        title={`Доходи за ${month}`}
+        title={t("overview.incomeIn", { month })}
         icon={<img src={arrowIcon} alt="" />}
         amount={money(account.monthIncome)}
-        caption="Від початку місяця"
+        caption={t("overview.sinceMonthStart")}
       />
     </div>
   );

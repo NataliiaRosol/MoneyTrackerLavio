@@ -16,24 +16,25 @@ import {
   PasswordInput,
   Text,
 } from "@/shared/ui";
+import { useTranslation } from "react-i18next";
 
 const registerSchema = z
   .object({
-    name: z.string().trim().min(1, "Введіть імʼя"),
+    name: z.string().trim().min(1, "validation.nameRequired"),
     email: z
       .string()
       .trim()
-      .min(1, "Введіть email")
-      .pipe(z.email("Некоректний email")),
+      .min(1, "validation.emailRequired")
+      .pipe(z.email("validation.emailInvalid")),
     password: z
       .string()
-      .min(8, "Щонайменше 8 символів")
-      .regex(/\p{L}/u, "Пароль має містити літеру")
-      .regex(/\d/, "Пароль має містити цифру"),
-    confirmPassword: z.string().min(1, "Повторіть пароль"),
+      .min(8, "validation.passwordMin")
+      .regex(/\p{L}/u, "validation.passwordLetter")
+      .regex(/\d/, "validation.passwordDigit"),
+    confirmPassword: z.string().min(1, "validation.confirmPasswordRequired"),
   })
   .refine((values) => values.password === values.confirmPassword, {
-    message: "Паролі не збігаються",
+    message: "validation.passwordsMismatch",
     path: ["confirmPassword"],
   });
 
@@ -42,6 +43,7 @@ type RegisterValues = z.infer<typeof registerSchema>;
 const linkClassName = cn(buttonVariants({ variant: "link" }));
 
 function RegisterPage() {
+  const { t } = useTranslation();
   const form = useForm<RegisterValues>({
     resolver: zodResolver(registerSchema),
     defaultValues: { name: "", email: "", password: "", confirmPassword: "" },
@@ -58,8 +60,8 @@ function RegisterPage() {
     try {
       await registration.mutateAsync({ name, email, password });
     } catch (error) {
-      if (getApiErrorCode(error) === "CONFLICT") {
-        form.setError("email", { message: "Цей email уже зареєстровано" });
+      if (getApiErrorCode(error) === "EMAIL_TAKEN") {
+        form.setError("email", { message: getErrorMessage(error) });
         return;
       }
       form.setError("root", { message: getErrorMessage(error) });
@@ -70,19 +72,19 @@ function RegisterPage() {
     <div className="flex flex-col">
       <div className="flex flex-col gap-2">
         <Text as="h1" size="xl" weight="semibold" className="text-ink">
-          Почнімо з простого
+          {t("auth.register.title")}
         </Text>
         <Text size="sm" className="text-muted">
-          Створіть свій простір фінансового спокою.
+          {t("auth.register.subtitle")}
         </Text>
       </div>
 
       <Form form={form} onSubmit={onSubmit} className="mt-5.5 gap-5.5">
         <Field data-invalid={!!errors.name}>
           <Input
-            label="Імʼя"
+            label={t("fields.name")}
             autoComplete="name"
-            placeholder="Ваше імʼя"
+            placeholder={t("fields.namePlaceholder")}
             aria-invalid={!!errors.name}
             {...register("name")}
           />
@@ -91,7 +93,7 @@ function RegisterPage() {
 
         <Field data-invalid={!!errors.email}>
           <Input
-            label="Email"
+            label={t("fields.email")}
             type="email"
             autoComplete="email"
             placeholder="name@example.com"
@@ -103,9 +105,9 @@ function RegisterPage() {
 
         <Field data-invalid={!!errors.password}>
           <PasswordInput
-            label="Пароль"
+            label={t("fields.password")}
             autoComplete="new-password"
-            placeholder="Створіть пароль"
+            placeholder={t("auth.register.passwordPlaceholder")}
             aria-invalid={!!errors.password}
             aria-describedby="password-hint"
             {...register("password")}
@@ -115,29 +117,29 @@ function RegisterPage() {
 
         <Field data-invalid={!!errors.confirmPassword}>
           <PasswordInput
-            label="Повтор пароля"
+            label={t("auth.register.confirmPassword")}
             autoComplete="new-password"
-            placeholder="Повторіть пароль"
+            placeholder={t("auth.register.confirmPasswordPlaceholder")}
             aria-invalid={!!errors.confirmPassword}
             {...register("confirmPassword")}
           />
           <FieldError errors={[errors.confirmPassword]} />
           <FieldDescription id="password-hint">
-            Щонайменше 8 символів, літера та цифра.
+            {t("fields.passwordHint")}
           </FieldDescription>
         </Field>
 
         <FieldError errors={[errors.root]} />
 
         <Button type="submit" variant="active" disabled={isSubmitting}>
-          Зареєструватися
+          {t("auth.register.submit")}
         </Button>
       </Form>
 
       <Text size="sm" className="mt-5.5 text-center text-muted">
-        Уже маєте акаунт?{" "}
+        {t("auth.register.haveAccount")}{" "}
         <Link to="/login" className={linkClassName}>
-          Увійти
+          {t("auth.register.logIn")}
         </Link>
       </Text>
     </div>

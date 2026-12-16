@@ -42,15 +42,26 @@ function PopoverField({
       >
         <span className="flex min-w-0 flex-col">
           <span className="mb-1 text-xs text-muted">{label}</span>
-          <span className={cn("truncate tabular-nums", valueText ? "text-ink" : "text-gray")}>
+          <span
+            className={cn(
+              "truncate tabular-nums",
+              valueText ? "text-ink" : "text-gray",
+            )}
+          >
             {valueText ?? placeholder}
           </span>
         </span>
-        {icon && <span className="shrink-0 text-muted [&>svg]:size-4">{icon}</span>}
+        {icon && (
+          <span className="shrink-0 text-muted [&>svg]:size-4">{icon}</span>
+        )}
       </PopoverPrimitive.Trigger>
 
       <PopoverPrimitive.Portal>
-        <PopoverPrimitive.Positioner align="start" sideOffset={8} className="z-50 outline-none">
+        <PopoverPrimitive.Positioner
+          align="start"
+          sideOffset={8}
+          className="z-50 outline-none"
+        >
           <PopoverPrimitive.Popup
             className={cn(
               "origin-(--transform-origin) rounded-2xl border border-surface bg-white shadow-[0_4px_16px_rgb(39_35_57/0.08)] outline-none duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",

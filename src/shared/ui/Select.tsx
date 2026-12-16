@@ -61,7 +61,9 @@ function Select<Value extends string>({
                   value={item.value}
                   className="flex cursor-pointer items-center justify-between gap-3 rounded-md px-3 py-2 text-14 text-ink outline-none select-none data-highlighted:bg-lilac"
                 >
-                  <SelectPrimitive.ItemText>{item.label}</SelectPrimitive.ItemText>
+                  <SelectPrimitive.ItemText>
+                    {item.label}
+                  </SelectPrimitive.ItemText>
                   <SelectPrimitive.ItemIndicator className="text-violet">
                     <CheckIcon className="size-4" />
                   </SelectPrimitive.ItemIndicator>

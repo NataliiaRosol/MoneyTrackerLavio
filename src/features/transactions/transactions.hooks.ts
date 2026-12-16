@@ -1,4 +1,9 @@
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { accountsQueryKey } from "@/features/accounts";
 import {
   transactionsApi,
@@ -29,7 +34,10 @@ function useInvalidateTransactions() {
 
 export function useCreateTransaction() {
   const invalidate = useInvalidateTransactions();
-  return useMutation({ mutationFn: transactionsApi.create, onSuccess: invalidate });
+  return useMutation({
+    mutationFn: transactionsApi.create,
+    onSuccess: invalidate,
+  });
 }
 
 export function useUpdateTransaction() {
@@ -43,5 +51,8 @@ export function useUpdateTransaction() {
 
 export function useDeleteTransaction() {
   const invalidate = useInvalidateTransactions();
-  return useMutation({ mutationFn: transactionsApi.remove, onSuccess: invalidate });
+  return useMutation({
+    mutationFn: transactionsApi.remove,
+    onSuccess: invalidate,
+  });
 }

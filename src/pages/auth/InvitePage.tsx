@@ -3,7 +3,7 @@ function InvitePage() {
     <div>
       <h1>Invite</h1>
     </div>
-  )
+  );
 }
 
-export default InvitePage
+export default InvitePage;

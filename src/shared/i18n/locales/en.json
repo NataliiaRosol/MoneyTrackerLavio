@@ -1,0 +1,446 @@
+{
+  "common": {
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "close": "Close",
+    "clear": "Clear",
+    "loading": "Loading",
+    "select": "Select",
+    "search": "Search",
+    "nothingFound": "Nothing found",
+    "notSelected": "Not selected",
+    "chooseDate": "Select a date",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "logout": "Log out",
+    "edit": "Edit",
+    "irreversible": "This action can't be undone",
+    "archived": "Archived",
+    "archivedSuffix": " (archived)",
+    "loadingEllipsis": "Loading…",
+    "resetFilters": "Reset filters",
+    "saved": "Saved"
+  },
+  "nav": {
+    "overview": "Overview",
+    "accounts": "Accounts",
+    "transactions": "Transactions",
+    "categories": "Categories",
+    "invitations": "Invitations",
+    "settings": "Settings"
+  },
+  "validation": {
+    "emailRequired": "Enter your email",
+    "emailInvalid": "Invalid email",
+    "passwordRequired": "Enter your password",
+    "nameRequired": "Enter your name",
+    "passwordMin": "At least 8 characters",
+    "passwordLetter": "The password must contain a letter",
+    "passwordDigit": "The password must contain a digit",
+    "confirmPasswordRequired": "Repeat the password",
+    "passwordsMismatch": "Passwords don't match",
+    "max128": "No more than 128 characters",
+    "accountNameRequired": "Enter a name",
+    "max50": "No more than 50 characters",
+    "amountFormat": "Enter an amount, e.g. 1500.00",
+    "amountRequired": "Enter an amount",
+    "amountFormatPositive": "Enter an amount, e.g. 250.00",
+    "amountPositive": "The amount must be greater than 0",
+    "accountRequired": "Choose an account",
+    "categoryRequired": "Choose a category",
+    "max255": "No more than 255 characters",
+    "currentPasswordRequired": "Enter your current password",
+    "max100": "No more than 100 characters"
+  },
+  "errors": {
+    "NETWORK_ERROR": "No connection to the server. Please try again.",
+    "TOO_MANY_REQUESTS": "Too many attempts. Please try again later.",
+    "UNKNOWN": "Something went wrong. Please try again.",
+    "VALIDATION_ERROR": "Please check the entered data.",
+    "EMAIL_TAKEN": "This email is already registered",
+    "INVALID_CREDENTIALS": "Invalid email or password",
+    "USER_BLOCKED": "This account is blocked",
+    "USER_NOT_FOUND": "User not found.",
+    "INVALID_VERIFICATION_LINK": "The verification link is invalid or has expired.",
+    "EMAIL_ALREADY_VERIFIED": "Your email is already verified.",
+    "INVALID_RESET_LINK": "The password reset link is invalid or has expired.",
+    "EMAIL_SEND_FAILED": "Couldn't send the email. Please try again later.",
+    "PASSWORD_NOT_SET": "This account has no password set.",
+    "INVALID_PASSWORD": "Incorrect password",
+    "PASSWORD_UNCHANGED": "The new password must be different from the current one.",
+    "ARCHIVED_ACCOUNT_AS_DEFAULT": "An archived account can't be the default one.",
+    "ACCOUNT_NOT_FOUND": "Account not found. It may have been deleted.",
+    "ACCOUNT_NAME_TAKEN": "An account with this name already exists",
+    "ACCOUNT_CURRENCY_LOCKED": "The account already has transactions, so its currency can't be changed.",
+    "ACCOUNT_ARCHIVED": "You can't add a transaction to an archived account.",
+    "RATES_UNAVAILABLE": "NBU exchange rates are temporarily unavailable.",
+    "CATEGORY_NOT_FOUND": "Category not found. It may have been deleted.",
+    "CATEGORY_NAME_TAKEN": "A category with this name already exists",
+    "CATEGORY_HAS_TRANSACTIONS": "This category has transactions, so it can't be deleted.",
+    "TRANSACTION_NOT_FOUND": "Transaction not found. It may have been deleted.",
+    "DEFAULT_ACCOUNT_NOT_SET": "Choose an account: no default account is set."
+  },
+  "auth": {
+    "forgotPassword": {
+      "resendIn_one": "You can resend in {{count}} second.",
+      "resendIn_other": "You can resend in {{count}} seconds.",
+      "title": "Forgot your password?",
+      "subtitle": "Enter your email. We'll send you a link to create a new password.",
+      "submit": "Send link",
+      "sentTitle": "The email is on its way",
+      "sentDescription": "If an account with <email>{{email}}</email> exists, you'll receive instructions to reset your password.",
+      "resend": "Send again",
+      "note": "The link is valid for 30 minutes. Also check your spam folder."
+    },
+    "layout": {
+      "titleLine1": "Your finances.",
+      "titleLine2": "At your own pace.",
+      "subtitle": "Find the balance between everyday spending, big plans and shared goals.",
+      "privateNote": "What's personal stays personal.",
+      "privacyPolicy": "Privacy policy"
+    },
+    "checkEmail": {
+      "title": "Check your email",
+      "description": "We sent a confirmation link to <email>{{email}}</email>.",
+      "note": "The link is valid for 24 hours. If you can't find the email, check your spam folder."
+    },
+    "verification": {
+      "resend": "Resend",
+      "resent": "A new email has been sent."
+    },
+    "backToLogin": "Back to log in",
+    "login": {
+      "title": "Welcome back",
+      "subtitle": "Log in to get your finances in order.",
+      "passwordPlaceholder": "Enter your password",
+      "remember": "Remember me",
+      "forgotPassword": "Forgot your password?",
+      "submit": "Log in",
+      "noAccount": "Don't have an account?",
+      "signUp": "Sign up"
+    },
+    "register": {
+      "title": "Let's start simple",
+      "subtitle": "Create your space for financial peace of mind.",
+      "passwordPlaceholder": "Create a password",
+      "confirmPassword": "Repeat password",
+      "confirmPasswordPlaceholder": "Repeat the password",
+      "submit": "Sign up",
+      "haveAccount": "Already have an account?",
+      "logIn": "Log in"
+    },
+    "resetPassword": {
+      "title": "New password",
+      "subtitleFor": "Create a strong password for <email>{{email}}</email>.",
+      "subtitle": "Create a strong password for your account.",
+      "newPassword": "New password",
+      "confirmPassword": "Repeat new password",
+      "sessionsNote": "After the password is changed, all other sessions will be ended.",
+      "submit": "Save new password",
+      "changedTitle": "Password changed",
+      "changedDescription": "Your new password has been saved. Log in with it to get back to your space.",
+      "expiredDescription": "The password reset link has expired or has already been used. Request a new email.",
+      "sendNewLink": "Send a new link"
+    },
+    "linkExpiredTitle": "The link doesn't work",
+    "goToLogin": "Go to log in",
+    "verifyEmail": {
+      "footnote": "Your data stays in your space.",
+      "verifiedTitle": "Email verified",
+      "verifiedAddress": "The address <email>{{email}}</email> is verified.",
+      "verifiedDescription": "Now you can log in and start managing your finances.",
+      "expiredDescription": "The verification link has expired or has already been used.",
+      "sendNewTo": "Send a new email to <email>{{email}}</email>.",
+      "logInToResend": "Log in to send a new email.",
+      "newLinkNote": "The new email will contain a valid link. The old one will stop working.",
+      "failedTitle": "Couldn't verify your email",
+      "retry": "Try again"
+    }
+  },
+  "accounts": {
+    "count_one": "{{count}} account",
+    "count_other": "{{count}} accounts",
+    "types": {
+      "CARD": "Card",
+      "CASH": "Cash",
+      "SAVINGS": "Savings",
+      "OTHER": "Other"
+    },
+    "roles": {
+      "OWNER": "Owner",
+      "EDITOR": "Editor",
+      "VIEWER": "Viewer"
+    },
+    "icon": "Icon",
+    "otherIcon": "Other",
+    "collapse": "Show less",
+    "showAll": "Show all",
+    "ownBalance": {
+      "title": "Own balance — {{total}}",
+      "unavailable": "unavailable",
+      "description": "The total of my accounts only. Shared accounts below are not included."
+    },
+    "delete": {
+      "title": "Delete account",
+      "description": "Delete the account and all its transactions.",
+      "button": "Delete account",
+      "confirmTitle": "Delete the account “{{name}}”?",
+      "irreversible": "This action can't be undone",
+      "warning": "All of its transactions will be permanently deleted along with the account."
+    },
+    "settings": {
+      "title": "Account settings",
+      "name": "Account name",
+      "namePlaceholder": "E.g. Main card",
+      "currencyLocked": "Currency · locked",
+      "currencyLockedHint": "The currency of an account with transactions can't be changed.",
+      "currencyHint": "You can change the currency while the account has no transactions.",
+      "saved": "Changes saved",
+      "submit": "Save changes"
+    },
+    "currency": "Currency",
+    "create": {
+      "title": "New account",
+      "description": "Add an account to keep track of money separately.",
+      "submit": "Create account",
+      "name": "Name",
+      "initialBalance": "Initial balance",
+      "initialBalanceHint": "This is the starting balance, not income.",
+      "includeInTotal": "Include in the total balance",
+      "includeInTotalHint": "The account balance counts towards “Own balance”."
+    },
+    "details": {
+      "mine": "My account",
+      "shared": "Shared account",
+      "archived": "archived",
+      "allAccounts": "← All accounts",
+      "addTransaction": "+ Add transaction",
+      "tabTransactions": "Transactions",
+      "tabAccess": "Access",
+      "tabSettings": "Settings",
+      "accessSoon": "Soon you'll be able to invite other people to the account and manage their roles here.",
+      "archivedNote": "The account is archived: new transactions can't be added to it.",
+      "emptyDescription": "Add the first expense or income to this account and it will appear here.",
+      "notFoundTitle": "Account not found",
+      "notFoundDescription": "It may have been deleted, or the link contains a mistake.",
+      "loadFailed": "Couldn't load the account"
+    },
+    "page": {
+      "title": "Accounts",
+      "subtitle": "Separate spaces for your money and shared plans.",
+      "create": "+ Create account",
+      "mine": "Mine",
+      "empty": "No accounts yet. Create the first one to start tracking expenses and income."
+    }
+  },
+  "overview": {
+    "ownAccountsCount_zero": "No accounts are included in the balance",
+    "ownAccountsCount_one": "Across {{count}} own account",
+    "ownAccountsCount_other": "Across {{count}} own accounts",
+    "currentBalance": "Current balance",
+    "initialBalance": "Initial balance — {{amount}}",
+    "expensesIn": "Expenses in {{month}}",
+    "incomeIn": "Income in {{month}}",
+    "sinceMonthStart": "Since the start of the month",
+    "baseCurrency": "Base currency: {{currency}} · {{rates}}",
+    "ratesUnavailable": "NBU exchange rates are temporarily unavailable",
+    "ownBalance": "Own balance",
+    "income": "Income",
+    "expenses": "Expenses",
+    "inBaseCurrency": "in the base currency"
+  },
+  "transactions": {
+    "count_one": "{{count}} transaction",
+    "count_other": "{{count}} transactions",
+    "shownOf_one": "Showing {{shown}} of {{count}} transaction",
+    "shownOf_other": "Showing {{shown}} of {{count}} transactions",
+    "errors": {
+      "moveToArchived": "You can't move a transaction to an archived account."
+    },
+    "delete": {
+      "title": "Delete the transaction?",
+      "warning": "The balance of “{{account}}” will be recalculated without this transaction."
+    },
+    "details": {
+      "title": "Transaction details",
+      "account": "Account",
+      "category": "Category",
+      "date": "Date",
+      "description": "Description",
+      "noDescription": "No description"
+    },
+    "sort": {
+      "date_desc": "Newest first",
+      "date_asc": "Oldest first"
+    },
+    "form": {
+      "editTitle": "Edit transaction",
+      "createTitle": "New transaction",
+      "editDescription": "Change the amount, date, account, category or description.",
+      "createDescription": "Record an expense or income on one of your accounts.",
+      "save": "Save",
+      "type": "Transaction type",
+      "amount": "Amount",
+      "amountPlaceholder": "0.00",
+      "chooseAccount": "Choose an account",
+      "noAccounts": "First, <link>create an account</link>.",
+      "chooseCategory": "Choose a category",
+      "noCategories": "There are no categories of this type. <link>Create a category</link>.",
+      "descriptionPlaceholder": "Optional, e.g. “Coffee with colleagues”"
+    },
+    "searchCategory": "Search categories",
+    "noCategoryMatch": "No categories with this name",
+    "filters": {
+      "title": "Filters",
+      "allTypes": "All types",
+      "expenses": "Expenses",
+      "income": "Income",
+      "allAccounts": "All accounts",
+      "allCategories": "All categories",
+      "thisMonth": "This month",
+      "lastMonth": "Last month",
+      "last30Days": "Last 30 days",
+      "thisYear": "This year",
+      "period": "Period",
+      "allTime": "All time",
+      "type": "Type",
+      "searchPlaceholder": "By transaction description",
+      "amountFrom": "Amount from",
+      "amountTo": "Amount to",
+      "noLimit": "No limit",
+      "amountRangeInvalid": "“From” can't be greater than “to”, so the amount filter isn't applied right now."
+    },
+    "list": {
+      "title": "Transactions",
+      "sort": "Sort by",
+      "emptyDescription": "Add your first expense or income, and all transactions from your accounts will appear here.",
+      "nothingFoundDescription": "No transactions match the selected filters. Try changing the period or other conditions.",
+      "emptyTitle": "No transactions yet"
+    },
+    "table": {
+      "date": "Date",
+      "category": "Category",
+      "description": "Description",
+      "account": "Account",
+      "amount": "Amount"
+    },
+    "recent": {
+      "title": "Recent transactions",
+      "all": "All transactions →",
+      "emptyDescription": "Add your first expense or income, and the latest transactions from all your accounts and categories will appear here."
+    },
+    "page": {
+      "title": "Transactions",
+      "subtitle": "All records from your accounts and accounts shared with you in one place."
+    }
+  },
+  "iconPicker": {
+    "title": "Choose an icon"
+  },
+  "pagination": {
+    "label": "Pagination",
+    "prev": "Previous page",
+    "next": "Next page",
+    "page": "Page {{page}}"
+  },
+  "breadcrumbs": {
+    "root": "My space",
+    "label": "Breadcrumbs"
+  },
+  "fields": {
+    "email": "Email",
+    "password": "Password",
+    "name": "Name",
+    "namePlaceholder": "Your name",
+    "passwordHint": "At least 8 characters, a letter and a digit."
+  },
+  "currencies": {
+    "UAH": "UAH — Ukrainian hryvnia",
+    "USD": "USD — US dollar",
+    "EUR": "EUR — Euro"
+  },
+  "categories": {
+    "types": {
+      "EXPENSE": "Expense",
+      "INCOME": "Income"
+    },
+    "form": {
+      "editTitle": "Edit category",
+      "createTitle": "New category",
+      "description": "Your categories are used in your accounts.",
+      "create": "Create category",
+      "name": "Name",
+      "namePlaceholder": "Enter a name",
+      "type": "Type",
+      "typeHint": "The type can't be changed after creation."
+    },
+    "icon": "Icon",
+    "chooseIcon": "Choose an icon",
+    "system": "System",
+    "mine": "Mine",
+    "editAria": "Edit “{{name}}”",
+    "deleteAria": "Delete “{{name}}”",
+    "delete": {
+      "title": "Delete the category “{{name}}”?",
+      "warning": "A category that already has transactions can't be deleted."
+    },
+    "page": {
+      "title": "Categories",
+      "subtitle": "Give your everyday expenses and income your own meaning.",
+      "create": "+ Create category",
+      "sharedNote": "Members of your shared accounts can see your categories",
+      "searchPlaceholder": "By category name",
+      "notFound": "No categories found for “{{query}}”.",
+      "empty": "No categories yet. Create the first one to sort your expenses and income."
+    }
+  },
+  "home": {
+    "greetingName": "Hello, {{name}}!",
+    "greeting": "Hello!",
+    "subtitle": "Your finances are in balance. Here's what's happening this month."
+  },
+  "language": {
+    "label": "Interface language",
+    "hint": "Applies right away on this device.",
+    "switchTo": "Switch language to {{language}}"
+  },
+  "settings": {
+    "page": {
+      "title": "Profile settings",
+      "subtitle": "Your space, your preferences and security."
+    },
+    "currentPassword": "Current password",
+    "currentPasswordPlaceholder": "Enter your current password",
+    "password": {
+      "title": "Update password",
+      "newPlaceholder": "New password",
+      "confirm": "Repeat password",
+      "updated": "Password updated. You'll need to log in again on other devices.",
+      "submit": "Save password",
+      "confirmTitle": "Confirm the password change",
+      "confirmDescription": "Enter your current password to set a new one.",
+      "confirmSubmit": "Change password"
+    },
+    "personal": {
+      "title": "Personal details",
+      "confirmTitle": "Confirm the email change",
+      "confirmDescription": "Enter your current password to change your email. Then confirm the new address using the link in the email.",
+      "confirmSubmit": "Change email"
+    },
+    "preferences": {
+      "title": "Preferences",
+      "defaultAccount": "Default account",
+      "defaultAccountHint": "Pre-selected when you add a new transaction."
+    }
+  },
+  "errorPage": {
+    "title": "Something went wrong",
+    "description": "An unexpected error occurred. Try reloading the page, and if that doesn't help, go back to the home page.",
+    "reload": "Reload page",
+    "home": "Go to home page"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "It may have been moved, or the link contains a mistake."
+  }
+}

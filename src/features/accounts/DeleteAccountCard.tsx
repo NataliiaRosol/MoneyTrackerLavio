@@ -3,10 +3,7 @@ import { getErrorMessage } from "@/shared/api";
 import { Button, Card, FieldError, InfoNote, Modal, Text } from "@/shared/ui";
 import type { Account } from "./accounts.api";
 import { useDeleteAccount } from "./accounts.hooks";
-
-const DELETE_ERROR_MESSAGES = {
-  NOT_FOUND: "Рахунок уже видалено.",
-};
+import { useTranslation } from "react-i18next";
 
 type DeleteAccountCardProps = {
   account: Account;
@@ -14,27 +11,32 @@ type DeleteAccountCardProps = {
 };
 
 function DeleteAccountCard({ account, onDeleted }: DeleteAccountCardProps) {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const deleteAccount = useDeleteAccount();
 
-  const onConfirm = () => deleteAccount.mutate(account.id, { onSuccess: onDeleted });
+  const onConfirm = () =>
+    deleteAccount.mutate(account.id, { onSuccess: onDeleted });
 
   return (
     <Card className="flex flex-col items-start gap-4">
       <div className="flex w-full items-center justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <h2 className="text-16 font-semibold text-ink">Видалення рахунку</h2>
+          <h2 className="text-16 font-semibold text-ink">
+            {t("accounts.delete.title")}
+          </h2>
           <Text size="xs" className="text-muted">
-            Видалити рахунок і всі його транзакції.
+            {t("accounts.delete.description")}
           </Text>
-
         </div>
-        <Button variant="cancel" className="h-11 w-48" onClick={() => setOpen(true)}>
-          Видалити рахунок
+        <Button
+          variant="cancel"
+          className="h-11 w-48"
+          onClick={() => setOpen(true)}
+        >
+          {t("accounts.delete.button")}
         </Button>
       </div>
-
-
 
       <Modal
         open={open}
@@ -42,18 +44,21 @@ function DeleteAccountCard({ account, onDeleted }: DeleteAccountCardProps) {
         // помилку скидаємо, коли модалка вже зникла, інакше вона стрибне по висоті під час анімації
         onOpenChangeComplete={(isOpen) => !isOpen && deleteAccount.reset()}
         variant="destructive"
-        title={`Видалити рахунок «${account.name}»?`}
-        confirmText="Видалити"
+        title={t("accounts.delete.confirmTitle", { name: account.name })}
+        confirmText={t("common.delete")}
         onConfirm={onConfirm}
         confirmDisabled={deleteAccount.isPending}
       >
         <div className="flex flex-col gap-3">
-          <InfoNote title="Цю дію не можна скасувати" className="bg-cream">
-            Разом із рахунком назавжди зникнуть усі його транзакції.
+          <InfoNote
+            title={t("accounts.delete.irreversible")}
+            className="bg-cream"
+          >
+            {t("accounts.delete.warning")}
           </InfoNote>
           {deleteAccount.error && (
             <FieldError
-              errors={[{ message: getErrorMessage(deleteAccount.error, DELETE_ERROR_MESSAGES) }]}
+              errors={[{ message: getErrorMessage(deleteAccount.error) }]}
             />
           )}
         </div>

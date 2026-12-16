@@ -1,13 +1,14 @@
 import { Pencil, Trash2 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { AccountIcon, useAccounts } from "@/features/accounts";
-import { CATEGORY_TYPE_LABELS, CategoryIcon } from "@/features/categories";
+import { CATEGORY_TYPE_LABEL_KEYS, CategoryIcon } from "@/features/categories";
 import { formatDate, formatLongDate, formatMoney } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { Badge, Button, Modal } from "@/shared/ui";
 import { DeleteTransactionModal } from "./DeleteTransactionModal";
 import type { Transaction } from "./transactions.api";
 import { TransactionFormModal } from "./TransactionFormModal";
+import { useTranslation } from "react-i18next";
 
 type TransactionDetailsModalProps = {
   open: boolean;
@@ -15,7 +16,12 @@ type TransactionDetailsModalProps = {
   transaction: Transaction | null;
 };
 
-function TransactionDetailsModal({ open, onOpenChange, transaction }: TransactionDetailsModalProps) {
+function TransactionDetailsModal({
+  open,
+  onOpenChange,
+  transaction,
+}: TransactionDetailsModalProps) {
+  const { t } = useTranslation();
   const [editOpen, setEditOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
 
@@ -26,7 +32,7 @@ function TransactionDetailsModal({ open, onOpenChange, transaction }: Transactio
     <Modal
       open={open}
       onOpenChange={onOpenChange}
-      title="Деталі транзакції"
+      title={t("transactions.details.title")}
       className="w-160"
       footer={
         <div className="grid grid-cols-2 gap-4">
@@ -37,7 +43,7 @@ function TransactionDetailsModal({ open, onOpenChange, transaction }: Transactio
             onClick={() => setDeleteOpen(true)}
           >
             <Trash2 aria-hidden className="size-4" />
-            Видалити
+            {t("common.delete")}
           </Button>
           <Button
             variant="active"
@@ -46,7 +52,7 @@ function TransactionDetailsModal({ open, onOpenChange, transaction }: Transactio
             onClick={() => setEditOpen(true)}
           >
             <Pencil aria-hidden className="size-4" />
-            Редагувати
+            {t("common.edit")}
           </Button>
         </div>
       }
@@ -71,6 +77,7 @@ function TransactionDetailsModal({ open, onOpenChange, transaction }: Transactio
 }
 
 function TransactionDetails({ transaction }: { transaction: Transaction }) {
+  const { t } = useTranslation();
   const { account, category, description } = transaction;
   const isIncome = category.type === "INCOME";
 
@@ -81,8 +88,11 @@ function TransactionDetails({ transaction }: { transaction: Transaction }) {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col items-start gap-3">
-        <Badge variant={isIncome ? "success" : "danger"} className="px-2.5 py-1 text-13">
-          {CATEGORY_TYPE_LABELS[category.type]}
+        <Badge
+          variant={isIncome ? "success" : "danger"}
+          className="px-2.5 py-1 text-13"
+        >
+          {t(CATEGORY_TYPE_LABEL_KEYS[category.type])}
         </Badge>
 
         <div className="flex flex-col gap-1">
@@ -103,7 +113,7 @@ function TransactionDetails({ transaction }: { transaction: Transaction }) {
       </div>
 
       <dl className="flex flex-col rounded-2xl border border-surface">
-        <DetailsRow label="Рахунок">
+        <DetailsRow label={t("transactions.details.account")}>
           <div className="flex min-w-0 items-center gap-3">
             <AccountIcon
               type={fullAccount?.type ?? "OTHER"}
@@ -115,28 +125,37 @@ function TransactionDetails({ transaction }: { transaction: Transaction }) {
               {account.name}
             </span>
             <Badge>{account.currency}</Badge>
-            {fullAccount?.archived && <Badge>В архіві</Badge>}
+            {fullAccount?.archived && <Badge>{t("common.archived")}</Badge>}
           </div>
         </DetailsRow>
 
-        <DetailsRow label="Категорія">
+        <DetailsRow label={t("transactions.details.category")}>
           <div className="flex min-w-0 items-center gap-3">
-            <CategoryIcon icon={category.icon} color={category.color} className="size-8" />
+            <CategoryIcon
+              icon={category.icon}
+              color={category.color}
+              className="size-8"
+            />
             <span className="truncate font-medium" title={category.name}>
               {category.name}
             </span>
           </div>
         </DetailsRow>
 
-        <DetailsRow label="Дата">
+        <DetailsRow label={t("transactions.details.date")}>
           <span className="tabular-nums">{formatDate(transaction.date)}</span>
         </DetailsRow>
 
-        <DetailsRow label="Опис" className="items-start">
+        <DetailsRow
+          label={t("transactions.details.description")}
+          className="items-start"
+        >
           {description ? (
             <p className="break-words whitespace-pre-line">{description}</p>
           ) : (
-            <span className="text-gray">Без опису</span>
+            <span className="text-gray">
+              {t("transactions.details.noDescription")}
+            </span>
           )}
         </DetailsRow>
       </dl>

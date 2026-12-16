@@ -1,16 +1,23 @@
 import { formatMoney, formatRates } from "@/lib/format";
 import { InfoNote } from "@/shared/ui";
 import { useTotalBalance } from "./accounts.hooks";
+import { useTranslation } from "react-i18next";
 
 function OwnBalanceNote() {
+  const { t } = useTranslation();
   const { data, isError } = useTotalBalance();
 
   // 503 — бекенд не дістав курсів НБУ і не має збережених
-  const total = data ? formatMoney(data.total, data.currency) : isError ? "недоступний" : "…";
+  const total = data
+    ? formatMoney(data.total, data.currency)
+    : isError
+      ? t("accounts.ownBalance.unavailable")
+      : "…";
 
   return (
-    <InfoNote title={`Власний баланс — ${total}`}>
-      <span className="block">Сума лише моїх рахунків. Спільні рахунки нижче не включені.{" "}
+    <InfoNote title={t("accounts.ownBalance.title", { total })}>
+      <span className="block">
+        {t("accounts.ownBalance.description")}{" "}
         {data && `${formatRates(data.rates)}`}
       </span>
     </InfoNote>

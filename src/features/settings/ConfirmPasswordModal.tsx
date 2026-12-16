@@ -4,22 +4,18 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { getApiErrorCode, getErrorMessage } from "@/shared/api";
 import { Field, FieldError, Form, Modal, PasswordInput } from "@/shared/ui";
+import { useTranslation } from "react-i18next";
 
 const FORM_ID = "confirm-password-form";
 
 const confirmPasswordSchema = z.object({
   currentPassword: z
     .string()
-    .min(1, "Введіть поточний пароль")
-    .max(128, "Не більше 128 символів"),
+    .min(1, "validation.currentPasswordRequired")
+    .max(128, "validation.max128"),
 });
 
 type ConfirmPasswordValues = z.infer<typeof confirmPasswordSchema>;
-
-const ERROR_MESSAGES: Record<string, string> = {
-  // акаунт створено через Google — пароля немає
-  BAD_REQUEST: "Для цього акаунта пароль не встановлено.",
-};
 
 type ConfirmPasswordModalProps = {
   open: boolean;
@@ -30,8 +26,6 @@ type ConfirmPasswordModalProps = {
   pending?: boolean;
   // помилку з бекенду модалка покаже сама; закривати модалку після успіху — справа викликача
   onConfirm: (currentPassword: string) => Promise<void>;
-  // тексти помилок за кодом, специфічні для конкретної дії
-  errorMessages?: Record<string, string>;
 };
 
 function ConfirmPasswordModal({
@@ -42,7 +36,6 @@ function ConfirmPasswordModal({
   confirmText,
   pending,
   onConfirm,
-  errorMessages,
 }: ConfirmPasswordModalProps) {
   return (
     <Modal
@@ -55,14 +48,15 @@ function ConfirmPasswordModal({
       confirmDisabled={pending}
     >
       {/* вміст модалки монтується лише коли вона відкрита, тож поле щоразу порожнє */}
-      <ConfirmPasswordForm onConfirm={onConfirm} errorMessages={errorMessages} />
+      <ConfirmPasswordForm onConfirm={onConfirm} />
     </Modal>
   );
 }
 
-type ConfirmPasswordFormProps = Pick<ConfirmPasswordModalProps, "onConfirm" | "errorMessages">;
+type ConfirmPasswordFormProps = Pick<ConfirmPasswordModalProps, "onConfirm">;
 
-function ConfirmPasswordForm({ onConfirm, errorMessages }: ConfirmPasswordFormProps) {
+function ConfirmPasswordForm({ onConfirm }: ConfirmPasswordFormProps) {
+  const { t } = useTranslation();
   const form = useForm<ConfirmPasswordValues>({
     resolver: zodResolver(confirmPasswordSchema),
     defaultValues: { currentPassword: "" },
@@ -77,12 +71,15 @@ function ConfirmPasswordForm({ onConfirm, errorMessages }: ConfirmPasswordFormPr
       await onConfirm(currentPassword);
     } catch (error) {
       if (getApiErrorCode(error) === "INVALID_PASSWORD") {
-        form.setError("currentPassword", { message: "Невірний пароль" }, { shouldFocus: true });
+        form.setError(
+          "currentPassword",
+          { message: getErrorMessage(error) },
+          { shouldFocus: true },
+        );
         return;
       }
-      form.setError("root", {
-        message: getErrorMessage(error, { ...ERROR_MESSAGES, ...errorMessages }),
-      });
+      // PASSWORD_NOT_SET (акаунт через Google), PASSWORD_UNCHANGED, EMAIL_TAKEN та інші
+      form.setError("root", { message: getErrorMessage(error) });
     }
   };
 
@@ -90,9 +87,9 @@ function ConfirmPasswordForm({ onConfirm, errorMessages }: ConfirmPasswordFormPr
     <Form id={FORM_ID} form={form} onSubmit={onSubmit} className="gap-5">
       <Field data-invalid={!!errors.currentPassword}>
         <PasswordInput
-          label="Поточний пароль"
+          label={t("settings.currentPassword")}
           autoComplete="current-password"
-          placeholder="Введіть поточний пароль"
+          placeholder={t("settings.currentPasswordPlaceholder")}
           aria-invalid={!!errors.currentPassword}
           {...register("currentPassword")}
         />

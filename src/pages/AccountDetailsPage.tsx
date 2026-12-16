@@ -31,13 +31,15 @@ import {
   useTransactionFilterParams,
   type TransactionFiltersValue,
 } from "@/widgets/transactions";
+import type { TFunction } from "i18next";
+import { useTranslation } from "react-i18next";
 
 // «Мій рахунок · UAH · в архіві»
-function getSubtitle(account: AccountDetails): string {
+function getSubtitle(account: AccountDetails, t: TFunction): string {
   return [
-    account.isMine ? "Мій рахунок" : "Спільний рахунок",
+    account.isMine ? t("accounts.details.mine") : t("accounts.details.shared"),
     account.currency,
-    account.archived && "в архіві",
+    account.archived && t("accounts.details.archived"),
   ]
     .filter(Boolean)
     .join(" · ");
@@ -52,6 +54,7 @@ function AccountDetailsPage() {
 }
 
 function AccountDetailsView({ accountId }: { accountId: string }) {
+  const { t } = useTranslation();
   const { data: account, isPending, error } = useAccount(accountId);
   const [createOpen, setCreateOpen] = useState(false);
   const navigate = useNavigate();
@@ -60,8 +63,11 @@ function AccountDetailsView({ accountId }: { accountId: string }) {
   return (
     <div>
       <div className="mx-10 mt-10">
-        <Link to="/accounts" className={cn(buttonVariants({ variant: "link" }))}>
-          ← Усі рахунки
+        <Link
+          to="/accounts"
+          className={cn(buttonVariants({ variant: "link" }))}
+        >
+          {t("accounts.details.allAccounts")}
         </Link>
       </div>
 
@@ -74,8 +80,8 @@ function AccountDetailsView({ accountId }: { accountId: string }) {
           <PageHeader
             className="mt-4"
             title={account.name}
-            subtitle={getSubtitle(account)}
-            actionText="+ Додати транзакцію"
+            subtitle={getSubtitle(account, t)}
+            actionText={t("accounts.details.addTransaction")}
             onAction={() => setCreateOpen(true)}
             // бекенд приймає транзакції лише на власні неархівні рахунки
             actionDisabled={!account.isMine || account.archived}
@@ -83,9 +89,15 @@ function AccountDetailsView({ accountId }: { accountId: string }) {
 
           <Tabs defaultValue="transactions" className="mx-10 mb-10 gap-7.5">
             <TabsList className="border-b border-surface">
-              <TabsTrigger value="transactions">Транзакції</TabsTrigger>
-              <TabsTrigger value="access">Доступ</TabsTrigger>
-              <TabsTrigger value="settings">Налаштування</TabsTrigger>
+              <TabsTrigger value="transactions">
+                {t("accounts.details.tabTransactions")}
+              </TabsTrigger>
+              <TabsTrigger value="access">
+                {t("accounts.details.tabAccess")}
+              </TabsTrigger>
+              <TabsTrigger value="settings">
+                {t("accounts.details.tabSettings")}
+              </TabsTrigger>
             </TabsList>
 
             {/* не розмонтовуємо, щоб сортування й сторінка таблиці не скидалися при перемиканні вкладок */}
@@ -95,7 +107,7 @@ function AccountDetailsView({ accountId }: { accountId: string }) {
 
             <TabsContent value="access">
               <TabPlaceholder>
-                Незабаром тут можна буде запросити інших людей до рахунку й керувати їхніми ролями.
+                {t("accounts.details.accessSoon")}
               </TabPlaceholder>
             </TabsContent>
 
@@ -122,24 +134,31 @@ function AccountDetailsView({ accountId }: { accountId: string }) {
 }
 
 function AccountTransactions({ account }: { account: AccountDetails }) {
-  const [filters, setFilters] = useState<TransactionFiltersValue>(EMPTY_TRANSACTION_FILTERS);
+  const { t } = useTranslation();
+  const [filters, setFilters] = useState<TransactionFiltersValue>(
+    EMPTY_TRANSACTION_FILTERS,
+  );
   const params = useTransactionFilterParams(filters);
 
   return (
     <div className="flex flex-col gap-7.5">
       {account.archived && (
-        <InfoNote>Рахунок в архіві: нові транзакції до нього додати не можна.</InfoNote>
+        <InfoNote>{t("accounts.details.archivedNote")}</InfoNote>
       )}
 
       <AccountOverview account={account} />
 
-      <TransactionFilters variant="account" value={filters} onChange={setFilters} />
+      <TransactionFilters
+        variant="account"
+        value={filters}
+        onChange={setFilters}
+      />
 
       <TransactionsList
         filters={{ ...params, accountIds: [account.id] }}
         hasActiveFilters={hasActiveFilters(filters)}
         onResetFilters={() => setFilters(EMPTY_TRANSACTION_FILTERS)}
-        emptyDescription="Додайте першу витрату чи дохід на цей рахунок, і вона зʼявиться тут."
+        emptyDescription={t("accounts.details.emptyDescription")}
       />
     </div>
   );
@@ -156,17 +175,20 @@ function TabPlaceholder({ children }: { children: ReactNode }) {
 }
 
 function AccountError({ error }: { error: Error }) {
+  const { t } = useTranslation();
   // 404 — і для видаленого, і для чужого рахунку: бекенд їх не розрізняє
-  const notFound = getApiErrorCode(error) === "NOT_FOUND";
+  const notFound = getApiErrorCode(error) === "ACCOUNT_NOT_FOUND";
 
   return (
     <Card className="mx-10 mt-4 mb-10 flex flex-col gap-1">
       <Text size="sm" weight="semibold" color="ink">
-        {notFound ? "Рахунок не знайдено" : "Не вдалося завантажити рахунок"}
+        {notFound
+          ? t("accounts.details.notFoundTitle")
+          : t("accounts.details.loadFailed")}
       </Text>
       <Text size="xs" className="text-muted">
         {notFound
-          ? "Можливо, його видалили або посилання містить помилку."
+          ? t("accounts.details.notFoundDescription")
           : getErrorMessage(error)}
       </Text>
     </Card>

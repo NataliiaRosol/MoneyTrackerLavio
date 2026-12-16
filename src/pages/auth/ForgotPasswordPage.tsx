@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import { Link } from "react-router-dom";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { pluralize } from "@/lib/format";
+import { Trans, useTranslation } from "react-i18next";
 import { useForgotPassword } from "@/features/auth";
 import { getErrorMessage } from "@/shared/api";
 import {
@@ -23,8 +23,8 @@ const forgotPasswordSchema = z.object({
   email: z
     .string()
     .trim()
-    .min(1, "Введіть email")
-    .pipe(z.email("Некоректний email")),
+    .min(1, "validation.emailRequired")
+    .pipe(z.email("validation.emailInvalid")),
 });
 
 type ForgotPasswordValues = z.infer<typeof forgotPasswordSchema>;
@@ -42,6 +42,7 @@ function ForgotPasswordPage() {
 }
 
 function ForgotPasswordForm({ onSent }: { onSent: (email: string) => void }) {
+  const { t } = useTranslation();
   const form = useForm<ForgotPasswordValues>({
     resolver: zodResolver(forgotPasswordSchema),
     defaultValues: { email: "" },
@@ -65,17 +66,17 @@ function ForgotPasswordForm({ onSent }: { onSent: (email: string) => void }) {
     <div className="flex flex-col">
       <div className="flex flex-col gap-2">
         <Text as="h1" size="xl" weight="semibold" className="text-ink">
-          Забули пароль?
+          {t("auth.forgotPassword.title")}
         </Text>
         <Text size="sm" className="text-muted">
-          Вкажіть email. Ми надішлемо посилання для створення нового пароля.
+          {t("auth.forgotPassword.subtitle")}
         </Text>
       </div>
 
       <Form form={form} onSubmit={onSubmit} className="mt-5.5 gap-5.5">
         <Field data-invalid={!!errors.email}>
           <Input
-            label="Email"
+            label={t("fields.email")}
             type="email"
             autoComplete="email"
             placeholder="name@example.com"
@@ -88,13 +89,13 @@ function ForgotPasswordForm({ onSent }: { onSent: (email: string) => void }) {
         <FieldError errors={[errors.root]} />
 
         <Button type="submit" variant="active" disabled={isSubmitting}>
-          Надіслати посилання
+          {t("auth.forgotPassword.submit")}
         </Button>
       </Form>
 
       <Text size="sm" className="mt-5.5 text-center">
         <Link to="/login" className={buttonVariants({ variant: "link" })}>
-          Повернутися до входу
+          {t("auth.backToLogin")}
         </Link>
       </Text>
     </div>
@@ -103,6 +104,7 @@ function ForgotPasswordForm({ onSent }: { onSent: (email: string) => void }) {
 
 // бекенд відповідає однаково для будь-якого email, тож і текст нейтральний: «якщо акаунт існує»
 function EmailSent({ email }: { email: string }) {
+  const { t } = useTranslation();
   const [secondsLeft, setSecondsLeft] = useState(RESEND_DELAY_SECONDS);
   const resend = useForgotPassword();
 
@@ -122,26 +124,24 @@ function EmailSent({ email }: { email: string }) {
     <StatusScreen
       fullScreen={false}
       visual={<img src={planeIcon} alt="" aria-hidden />}
-      title="Лист уже в дорозі"
+      title={t("auth.forgotPassword.sentTitle")}
       description={
-        <>
-          Якщо акаунт із адресою{" "}
-          <span className="font-medium text-ink wrap-anywhere">{email}</span>{" "}
-          існує, ви отримаєте інструкцію для відновлення пароля.
-        </>
+        <Trans
+          i18nKey="auth.forgotPassword.sentDescription"
+          values={{ email }}
+          components={{
+            email: <span className="font-medium text-ink wrap-anywhere" />,
+          }}
+        />
       }
       actions={
         <Link to="/login" className={buttonVariants({ variant: "active" })}>
-          Повернутися до входу
+          {t("auth.backToLogin")}
         </Link>
       }
       footnote={
         secondsLeft > 0 ? (
-          `Надіслати ще раз можна через ${secondsLeft} ${pluralize(secondsLeft, {
-            one: "секунду",
-            few: "секунди",
-            many: "секунд",
-          })}.`
+          t("auth.forgotPassword.resendIn", { count: secondsLeft })
         ) : (
           <>
             <Button
@@ -150,10 +150,16 @@ function EmailSent({ email }: { email: string }) {
               disabled={resend.isPending}
               onClick={onResend}
             >
-              Надіслати ще раз
+              {t("auth.forgotPassword.resend")}
             </Button>
             {resend.isError && (
-              <Text as="span" role="alert" size="xs" color="rose" className="mt-1 block">
+              <Text
+                as="span"
+                role="alert"
+                size="xs"
+                color="rose"
+                className="mt-1 block"
+              >
                 {getErrorMessage(resend.error)}
               </Text>
             )}
@@ -162,7 +168,7 @@ function EmailSent({ email }: { email: string }) {
       }
     >
       <InfoNote className="mt-6 w-full text-left">
-        Посилання діє 30 хвилин. Перевірте також папку «Спам».
+        {t("auth.forgotPassword.note")}
       </InfoNote>
     </StatusScreen>
   );

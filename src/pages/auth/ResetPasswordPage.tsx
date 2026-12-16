@@ -4,7 +4,11 @@ import { Link, useSearchParams } from "react-router-dom";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useResetPassword } from "@/features/auth";
-import { getApiErrorCode, getErrorMessage } from "@/shared/api";
+import {
+  getApiErrorCode,
+  getErrorMessage,
+  type ApiErrorCode,
+} from "@/shared/api";
 import {
   Button,
   buttonVariants,
@@ -19,20 +23,21 @@ import {
 } from "@/shared/ui";
 import shieldCheckIcon from "@/shared/icons/shield-check.png";
 import brokenLinkIcon from "@/shared/icons/broken-link.png";
+import { Trans, useTranslation } from "react-i18next";
 
 // ті самі правила, що й при реєстрації
 const resetPasswordSchema = z
   .object({
     password: z
       .string()
-      .min(8, "Щонайменше 8 символів")
-      .max(128, "Не більше 128 символів")
-      .regex(/\p{L}/u, "Пароль має містити літеру")
-      .regex(/\d/, "Пароль має містити цифру"),
-    confirmPassword: z.string().min(1, "Повторіть пароль"),
+      .min(8, "validation.passwordMin")
+      .max(128, "validation.max128")
+      .regex(/\p{L}/u, "validation.passwordLetter")
+      .regex(/\d/, "validation.passwordDigit"),
+    confirmPassword: z.string().min(1, "validation.confirmPasswordRequired"),
   })
   .refine((values) => values.password === values.confirmPassword, {
-    message: "Паролі не збігаються",
+    message: "validation.passwordsMismatch",
     path: ["confirmPassword"],
   });
 
@@ -40,7 +45,11 @@ type ResetPasswordValues = z.infer<typeof resetPasswordSchema>;
 
 // бекенд віддає одну помилку на «немає / прострочене / вже використане»;
 // пароль уже перевірений на клієнті, тож VALIDATION_ERROR — це теж зіпсований токен
-const INVALID_LINK_CODES = ["BAD_REQUEST", "VALIDATION_ERROR"];
+// VALIDATION_ERROR — токен з посилання зіпсований і не пройшов схему бекенду
+const INVALID_LINK_CODES: ApiErrorCode[] = [
+  "INVALID_RESET_LINK",
+  "VALIDATION_ERROR",
+];
 
 const activeLinkClassName = buttonVariants({ variant: "active" });
 const defaultLinkClassName = buttonVariants();
@@ -81,6 +90,7 @@ function ResetPasswordForm({
   onSuccess,
   onInvalidLink,
 }: ResetPasswordFormProps) {
+  const { t } = useTranslation();
   const form = useForm<ResetPasswordValues>({
     resolver: zodResolver(resetPasswordSchema),
     defaultValues: { password: "", confirmPassword: "" },
@@ -109,16 +119,19 @@ function ResetPasswordForm({
     <div className="flex flex-col">
       <div className="flex flex-col gap-2">
         <Text as="h1" size="xl" weight="semibold" className="text-ink">
-          Новий пароль
+          {t("auth.resetPassword.title")}
         </Text>
         <Text size="sm" className="text-muted">
           {email ? (
-            <>
-              Створіть надійний пароль для{" "}
-              <span className="font-medium text-ink wrap-anywhere">{email}</span>.
-            </>
+            <Trans
+              i18nKey="auth.resetPassword.subtitleFor"
+              values={{ email }}
+              components={{
+                email: <span className="font-medium text-ink wrap-anywhere" />,
+              }}
+            />
           ) : (
-            "Створіть надійний пароль для свого акаунту."
+            t("auth.resetPassword.subtitle")
           )}
         </Text>
       </div>
@@ -126,36 +139,36 @@ function ResetPasswordForm({
       <Form form={form} onSubmit={onSubmit} className="mt-5.5 gap-5.5">
         <Field data-invalid={!!errors.password}>
           <PasswordInput
-            label="Новий пароль"
+            label={t("auth.resetPassword.newPassword")}
             autoComplete="new-password"
-            placeholder="Створіть пароль"
+            placeholder={t("auth.register.passwordPlaceholder")}
             aria-invalid={!!errors.password}
             aria-describedby={hintId}
             {...register("password")}
           />
           <FieldError errors={[errors.password]} />
           <FieldDescription id={hintId}>
-            Щонайменше 8 символів, літера та цифра.
+            {t("fields.passwordHint")}
           </FieldDescription>
         </Field>
 
         <Field data-invalid={!!errors.confirmPassword}>
           <PasswordInput
-            label="Повтор нового пароля"
+            label={t("auth.resetPassword.confirmPassword")}
             autoComplete="new-password"
-            placeholder="Повторіть пароль"
+            placeholder={t("auth.register.confirmPasswordPlaceholder")}
             aria-invalid={!!errors.confirmPassword}
             {...register("confirmPassword")}
           />
           <FieldError errors={[errors.confirmPassword]} />
         </Field>
 
-        <InfoNote>Після зміни пароля всі інші сеанси буде завершено.</InfoNote>
+        <InfoNote>{t("auth.resetPassword.sessionsNote")}</InfoNote>
 
         <FieldError errors={[errors.root]} />
 
         <Button type="submit" variant="active" disabled={isSubmitting}>
-          Зберегти новий пароль
+          {t("auth.resetPassword.submit")}
         </Button>
       </Form>
     </div>
@@ -163,15 +176,16 @@ function ResetPasswordForm({
 }
 
 function PasswordChanged() {
+  const { t } = useTranslation();
   return (
     <StatusScreen
       fullScreen={false}
       visual={<img src={shieldCheckIcon} alt="" aria-hidden />}
-      title="Пароль змінено"
-      description="Новий пароль збережено. Увійдіть з ним, щоб повернутися до свого простору."
+      title={t("auth.resetPassword.changedTitle")}
+      description={t("auth.resetPassword.changedDescription")}
       actions={
         <Link to="/login" replace className={activeLinkClassName}>
-          Увійти
+          {t("auth.login.submit")}
         </Link>
       }
     />
@@ -179,19 +193,20 @@ function PasswordChanged() {
 }
 
 function LinkExpired() {
+  const { t } = useTranslation();
   return (
     <StatusScreen
       fullScreen={false}
       visual={<img src={brokenLinkIcon} alt="" aria-hidden />}
-      title="Посилання не діє"
-      description="Посилання для відновлення пароля застаріло або вже було використане. Надішліть новий лист."
+      title={t("auth.linkExpiredTitle")}
+      description={t("auth.resetPassword.expiredDescription")}
       actions={
         <>
           <Link to="/forgot-password" replace className={activeLinkClassName}>
-            Надіслати нове посилання
+            {t("auth.resetPassword.sendNewLink")}
           </Link>
           <Link to="/login" replace className={defaultLinkClassName}>
-            Повернутися до входу
+            {t("auth.backToLogin")}
           </Link>
         </>
       }

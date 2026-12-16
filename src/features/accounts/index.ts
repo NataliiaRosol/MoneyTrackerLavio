@@ -1,4 +1,9 @@
-export { ACCOUNT_ROLES, ACCOUNT_TYPES, CURRENCIES, accountsApi } from "./accounts.api";
+export {
+  ACCOUNT_ROLES,
+  ACCOUNT_TYPES,
+  CURRENCIES,
+  accountsApi,
+} from "./accounts.api";
 export type {
   Account,
   AccountDetails,
@@ -11,10 +16,10 @@ export type {
   UpdateAccountInput,
 } from "./accounts.api";
 export {
-  ACCOUNT_ROLE_LABELS,
+  ACCOUNT_ROLE_LABEL_KEYS,
   ACCOUNT_TYPE_ICON_NAMES,
-  ACCOUNT_TYPE_LABELS,
-  CURRENCY_LABELS,
+  ACCOUNT_TYPE_LABEL_KEYS,
+  CURRENCY_LABEL_KEYS,
   getAccountTypeByIcon,
 } from "./accounts.constants";
 export {
