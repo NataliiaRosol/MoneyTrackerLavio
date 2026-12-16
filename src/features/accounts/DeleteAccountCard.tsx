@@ -10,7 +10,6 @@ const DELETE_ERROR_MESSAGES = {
 
 type DeleteAccountCardProps = {
   account: Account;
-  // після видалення сторінка рахунку вже не має сенсу — напр. перейти до списку
   onDeleted: () => void;
 };
 
@@ -22,16 +21,20 @@ function DeleteAccountCard({ account, onDeleted }: DeleteAccountCardProps) {
 
   return (
     <Card className="flex flex-col items-start gap-4">
-      <div className="flex flex-col gap-1">
-        <h2 className="text-16 font-semibold text-ink">Видалення рахунку</h2>
-        <Text size="xs" className="text-muted">
-          Видалити рахунок і всі його транзакції.
-        </Text>
+      <div className="flex w-full items-center justify-between gap-4">
+        <div className="flex flex-col gap-1">
+          <h2 className="text-16 font-semibold text-ink">Видалення рахунку</h2>
+          <Text size="xs" className="text-muted">
+            Видалити рахунок і всі його транзакції.
+          </Text>
+
+        </div>
+        <Button variant="cancel" className="h-11 w-48" onClick={() => setOpen(true)}>
+          Видалити рахунок
+        </Button>
       </div>
 
-      <Button variant="cancel" className="h-11 w-48" onClick={() => setOpen(true)}>
-        Видалити рахунок
-      </Button>
+
 
       <Modal
         open={open}
