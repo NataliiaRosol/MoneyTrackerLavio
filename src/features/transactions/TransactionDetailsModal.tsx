@@ -2,7 +2,7 @@ import { Pencil, Trash2 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { AccountIcon, useAccounts } from "@/features/accounts";
 import { CATEGORY_TYPE_LABEL_KEYS, CategoryIcon } from "@/features/categories";
-import { formatDate, formatLongDate, formatMoney } from "@/lib/format";
+import { useFormatters } from "@/lib/useFormatters";
 import { cn } from "@/lib/utils";
 import { Badge, Button, Modal } from "@/shared/ui";
 import { DeleteTransactionModal } from "./DeleteTransactionModal";
@@ -78,6 +78,7 @@ function TransactionDetailsModal({
 
 function TransactionDetails({ transaction }: { transaction: Transaction }) {
   const { t } = useTranslation();
+  const { formatDate, formatLongDate, formatMoney } = useFormatters();
   const { account, category, description } = transaction;
   const isIncome = category.type === "INCOME";
 

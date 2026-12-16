@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useTotalBalance } from "@/features/accounts";
-import { formatMoney, formatMonthYear, formatRates } from "@/lib/format";
+import { useFormatters } from "@/lib/useFormatters";
 import arrowIcon from "@/shared/icons/arrow.png";
 import walletIcon from "@/shared/icons/wallet.png";
 import { Badge, Text } from "@/shared/ui";
@@ -8,6 +8,7 @@ import { StatCard } from "./StatCard";
 
 function MonthOverview() {
   const { t } = useTranslation();
+  const { formatMoney, formatMonthYear, formatRates } = useFormatters();
   const { data, isError } = useTotalBalance();
 
   const placeholder = isError ? "—" : "…";

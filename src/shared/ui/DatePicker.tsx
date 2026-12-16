@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 import { CalendarIcon } from "lucide-react";
 import { Calendar } from "./Calendar";
 import { PopoverField } from "./PopoverField";
-import { formatShortDate } from "@/lib/format";
+import { useFormatters } from "@/lib/useFormatters";
 import { useTranslation } from "react-i18next";
 
 type DatePickerProps = {
@@ -24,6 +24,7 @@ function DatePicker({
   className,
 }: DatePickerProps) {
   const { t } = useTranslation();
+  const { formatShortDate } = useFormatters();
   const [open, setOpen] = useState(false);
 
   return (

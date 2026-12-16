@@ -1,7 +1,7 @@
 import type { KeyboardEvent } from "react";
 import { CategoryIcon } from "@/features/categories";
 import type { Transaction } from "@/features/transactions";
-import { formatDate, formatMoney } from "@/lib/format";
+import { useFormatters } from "@/lib/useFormatters";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "react-i18next";
 
@@ -62,6 +62,8 @@ type TransactionRowProps = {
 };
 
 function TransactionRow({ transaction, onSelect }: TransactionRowProps) {
+  // хук саме в рядку: таблиця при зміні мови рядків не перерендерює
+  const { formatDate, formatMoney } = useFormatters();
   const { account, category, description } = transaction;
   const isIncome = category.type === "INCOME";
 

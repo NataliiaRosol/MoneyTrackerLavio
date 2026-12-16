@@ -5,7 +5,8 @@ import { cn } from "@/lib/utils";
 import { Button } from "./button";
 import { PopoverField } from "./PopoverField";
 import { RangeCalendar, type DateRange } from "./RangeCalendar";
-import { formatShortDate } from "@/lib/format";
+import type { Formatters } from "@/lib/format";
+import { useFormatters } from "@/lib/useFormatters";
 import { useTranslation } from "react-i18next";
 
 type DateRangePreset = { label: string; range: DateRange };
@@ -20,7 +21,10 @@ type DateRangePickerProps = {
   className?: string;
 };
 
-function formatRange(range: DateRange | undefined): string | null {
+function formatRange(
+  range: DateRange | undefined,
+  formatShortDate: Formatters["formatShortDate"],
+): string | null {
   if (!range?.from) return null;
 
   const from = formatShortDate(range.from);
@@ -54,6 +58,7 @@ function DateRangePicker({
   className,
 }: DateRangePickerProps) {
   const { t } = useTranslation();
+  const { formatShortDate } = useFormatters();
   const [open, setOpen] = useState(false);
 
   const handleSelect = (next: DateRange | undefined, triggerDate: Date) => {
@@ -73,7 +78,7 @@ function DateRangePicker({
   return (
     <PopoverField
       label={label}
-      valueText={formatRange(value)}
+      valueText={formatRange(value, formatShortDate)}
       placeholder={placeholder ?? t("common.notSelected")}
       icon={<CalendarIcon />}
       open={open}

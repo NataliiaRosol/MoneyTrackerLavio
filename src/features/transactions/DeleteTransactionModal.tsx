@@ -1,5 +1,5 @@
 import { CATEGORY_TYPE_LABEL_KEYS } from "@/features/categories";
-import { formatDate, formatMoney } from "@/lib/format";
+import { useFormatters } from "@/lib/useFormatters";
 import { getErrorMessage } from "@/shared/api";
 import { FieldError, InfoNote, Modal } from "@/shared/ui";
 import type { Transaction } from "./transactions.api";
@@ -21,6 +21,7 @@ function DeleteTransactionModal({
   onSuccess,
 }: DeleteTransactionModalProps) {
   const { t } = useTranslation();
+  const { formatDate, formatMoney } = useFormatters();
   const deleteTransaction = useDeleteTransaction();
 
   const onConfirm = () => {

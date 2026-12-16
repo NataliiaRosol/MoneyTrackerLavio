@@ -1,5 +1,5 @@
 import type { AccountDetails } from "@/features/accounts";
-import { formatMoney, formatMonth } from "@/lib/format";
+import { useFormatters } from "@/lib/useFormatters";
 import arrowIcon from "@/shared/icons/arrow.png";
 import walletIcon from "@/shared/icons/wallet.png";
 import { StatCard } from "./StatCard";
@@ -12,6 +12,7 @@ type AccountOverviewProps = {
 // баланс і обороти одного рахунку, усе у валюті рахунку
 function AccountOverview({ account }: AccountOverviewProps) {
   const { t } = useTranslation();
+  const { formatMoney, formatMonth } = useFormatters();
   const month = formatMonth(new Date());
   const money = (amount: string) => formatMoney(amount, account.currency);
 

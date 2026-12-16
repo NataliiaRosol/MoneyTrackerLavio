@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { formatMoney } from "@/lib/format";
+import { useFormatters } from "@/lib/useFormatters";
 import { cn } from "@/lib/utils";
 import { Badge, Card, Text } from "@/shared/ui";
 import type { Account, AccountRole } from "./accounts.api";
@@ -14,6 +14,7 @@ type AccountCardProps = {
 
 function AccountCard({ account }: AccountCardProps) {
   const { t } = useTranslation();
+  const { formatMoney } = useFormatters();
   const role: AccountRole | null = account.isMine ? "OWNER" : null;
 
   return (
