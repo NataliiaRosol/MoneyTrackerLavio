@@ -8,7 +8,7 @@ import {
   type TransactionSort,
 } from "@/features/transactions";
 import { useTranslation } from "react-i18next";
-import { Button, Loader, Select } from "@/shared/ui";
+import { Button, ErrorState, Loader, Select } from "@/shared/ui";
 import { TransactionsEmptyState } from "./TransactionsEmptyState";
 import { TransactionsTableCard } from "./TransactionsTableCard";
 import type { ParseKeys } from "i18next";
@@ -48,12 +48,13 @@ function TransactionsList({
     setPage(1);
   }
 
-  const { data, isPending, isPlaceholderData } = useTransactions({
-    ...filters,
-    sort,
-    page,
-    limit: PAGE_SIZE,
-  });
+  const { data, isPending, isPlaceholderData, error, refetch, isFetching } =
+    useTransactions({
+      ...filters,
+      sort,
+      page,
+      limit: PAGE_SIZE,
+    });
 
   const changeSort = (next: TransactionSort) => {
     setSort(next);
@@ -80,6 +81,16 @@ function TransactionsList({
 
       {/* лише перше завантаження: при зміні фільтрів і сторінок keepPreviousData тримає попередні дані */}
       {isPending && <Loader />}
+
+      {/* помилка — лише коли даних немає: невдалий фоновий перезапит лишає попередню сторінку */}
+      {!data && error && (
+        <ErrorState
+          title={t("transactions.list.loadFailed")}
+          error={error}
+          onRetry={refetch}
+          retrying={isFetching}
+        />
+      )}
 
       {data &&
         (data.meta.total > 0 ? (

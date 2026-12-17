@@ -4,18 +4,15 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
-import { accountsQueryKey } from "@/features/accounts";
-import { getApiErrorCode } from "@/shared/api";
+import { getApiErrorCode, queryKeys } from "@/shared/api";
 import {
   transactionsApi,
   type ListTransactionsParams,
   type UpdateTransactionInput,
 } from "./transactions.api";
 
-export const transactionsQueryKey = ["transactions"] as const;
-
 export const transactionQueryKey = (id: string) =>
-  [...transactionsQueryKey, "detail", id] as const;
+  [...queryKeys.transactions, "detail", id] as const;
 
 // видалена чи чужа транзакція — 404; кривий id у посиланні бекенд відхиляє валідацією
 export function isTransactionNotFound(error: unknown): boolean {
@@ -25,20 +22,18 @@ export function isTransactionNotFound(error: unknown): boolean {
 
 export function useTransactions(params: ListTransactionsParams = {}) {
   return useQuery({
-    queryKey: [...transactionsQueryKey, "list", params],
+    queryKey: [...queryKeys.transactions, "list", params],
     queryFn: () => transactionsApi.list(params),
     // під час перемикання сторінки лишаємо попередню, щоб таблиця не зникала
     placeholderData: keepPreviousData,
   });
 }
 
+// 404 і помилку валідації не повторюємо (див. queryClient) — одразу показуємо «не знайдено»
 export function useTransaction(id: string) {
   return useQuery({
     queryKey: transactionQueryKey(id),
     queryFn: () => transactionsApi.get(id),
-    // від повтору транзакція не з'явиться — одразу показуємо «не знайдено»
-    retry: (failureCount, error) =>
-      !isTransactionNotFound(error) && failureCount < 3,
   });
 }
 
@@ -48,12 +43,18 @@ function useInvalidateTransactions() {
   return (deletedId?: string) =>
     Promise.all([
       queryClient.invalidateQueries({
-        queryKey: transactionsQueryKey,
+        queryKey: queryKeys.transactions,
         // сторінка видаленої транзакції ще відкрита, поки з неї не пішли: її запит дав би 404
         predicate: ({ queryKey }) =>
           !deletedId || queryKey[2] !== deletedId || queryKey[1] !== "detail",
       }),
-      queryClient.invalidateQueries({ queryKey: accountsQueryKey }),
+      // але позначаємо застарілою, щоб на повернення назад видалена транзакція не взялася з кешу
+      deletedId &&
+        queryClient.invalidateQueries({
+          queryKey: transactionQueryKey(deletedId),
+          refetchType: "none",
+        }),
+      queryClient.invalidateQueries({ queryKey: queryKeys.accounts }),
     ]);
 }
 

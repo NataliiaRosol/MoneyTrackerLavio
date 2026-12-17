@@ -27,10 +27,16 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+// бекенд відхилив refresh cookie: її немає, вона прострочена чи відкликана
+function isSessionRejected(error: unknown) {
+  const status = axios.isAxiosError(error) ? error.response?.status : undefined;
+  return status === 401 || status === 403;
+}
+
 let refreshPromise: Promise<string> | null = null;
 
 // бекенд ротує refresh token, тому всі паралельні 401 чекають на один спільний refresh
-export function refreshAccessToken() {
+function refreshAccessToken() {
   refreshPromise ??= api
     .post<ApiResponse<{ accessToken: string }>>("/auth/refresh")
     .then(({ data }) => {
@@ -38,7 +44,8 @@ export function refreshAccessToken() {
       return data.data.accessToken;
     })
     .catch((error: unknown) => {
-      useSession.getState().clear();
+      // збій мережі чи 5xx нічого не каже про cookie — сесію скидаємо, лише коли її відхилив бекенд
+      if (isSessionRejected(error)) useSession.getState().clear();
       throw error;
     })
     .finally(() => {
@@ -46,6 +53,17 @@ export function refreshAccessToken() {
     });
 
   return refreshPromise;
+}
+
+// старт застосунку і повтор з екрана «немає з'єднання»: відновлюємо сесію з refresh cookie.
+// 401/403 — статус "guest"; інша помилка — "unavailable", і guards пропонують повторити
+export function restoreSession(): Promise<void> {
+  return refreshAccessToken().then(
+    () => {},
+    (error: unknown) => {
+      if (!isSessionRejected(error)) useSession.getState().markUnavailable();
+    },
+  );
 }
 
 const SKIP_REFRESH_URLS = [

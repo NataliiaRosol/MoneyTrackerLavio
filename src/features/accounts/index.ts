@@ -28,7 +28,6 @@ export {
   getOwnerName,
 } from "./accounts.constants";
 export {
-  accountsQueryKey,
   useAccount,
   useAccounts,
   useCreateAccount,

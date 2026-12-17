@@ -5,7 +5,6 @@ export type {
   UpdateMemberRoleInput,
 } from "./members.api";
 export {
-  membersQueryKey,
   useAccountMembers,
   useLeaveAccount,
   useRemoveMember,

@@ -19,7 +19,9 @@
     "archivedSuffix": " (archived)",
     "loadingEllipsis": "Loading…",
     "resetFilters": "Reset filters",
-    "saved": "Saved"
+    "saved": "Saved",
+    "retry": "Try again",
+    "loadFailed": "Couldn't load data"
   },
   "nav": {
     "open": "Open menu",
@@ -253,7 +255,8 @@
       "owner": "owner: {{owner}}",
       "shared_one": "shared · {{count}} member",
       "shared_other": "shared · {{count}} members"
-    }
+    },
+    "loadFailed": "Couldn't load accounts"
   },
   "overview": {
     "ownAccountsCount_zero": "No accounts are included in the balance",
@@ -345,7 +348,8 @@
       "sort": "Sort by",
       "emptyDescription": "Add your first expense or income, and all transactions from your accounts will appear here.",
       "nothingFoundDescription": "No transactions match the selected filters. Try changing the period or other conditions.",
-      "emptyTitle": "No transactions yet"
+      "emptyTitle": "No transactions yet",
+      "loadFailed": "Couldn't load transactions"
     },
     "table": {
       "date": "Date",
@@ -566,7 +570,8 @@
       "searchPlaceholder": "By category name",
       "notFound": "No categories found for “{{query}}”.",
       "empty": "No categories yet. Create the first one to sort your expenses and income."
-    }
+    },
+    "loadFailed": "Couldn't load categories"
   },
   "home": {
     "greetingName": "Hello, {{name}}!",
@@ -581,7 +586,8 @@
   "settings": {
     "page": {
       "title": "Profile settings",
-      "subtitle": "Your space, your preferences and security."
+      "subtitle": "Your space, your preferences and security.",
+      "loadFailed": "Couldn't load your profile"
     },
     "currentPassword": "Current password",
     "currentPasswordPlaceholder": "Enter your current password",
@@ -612,6 +618,11 @@
     "description": "An unexpected error occurred. Try reloading the page, and if that doesn't help, go back to the home page.",
     "reload": "Reload page",
     "home": "Go to home page"
+  },
+  "sessionUnavailable": {
+    "title": "No connection",
+    "description": "We couldn't reach the server to check your sign-in. Check your internet connection and try again.",
+    "retry": "Try again"
   },
   "notFound": {
     "title": "Page not found",

@@ -21,6 +21,7 @@ export * from "./DatePicker";
 export * from "./SegmentedControl";
 export * from "./Tabs";
 export * from "./Loader";
+export * from "./ErrorState";
 export * from "./StatusScreen";
 export * from "./PasswordInput";
 export * from "./LanguageSwitcher";

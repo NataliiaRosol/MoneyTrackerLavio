@@ -7,7 +7,7 @@ import {
   useCategories,
   type Category,
 } from "@/features/categories";
-import { InfoNote, Input, Loader, PageHeader } from "@/shared/ui";
+import { ErrorState, InfoNote, Input, Loader, PageHeader } from "@/shared/ui";
 import { useTranslation } from "react-i18next";
 
 type CategoryModalState = { open: boolean; category: Category | null };
@@ -16,7 +16,7 @@ const normalize = (text: string) => text.trim().toLocaleLowerCase("uk");
 
 function CategoriesPage() {
   const { t } = useTranslation();
-  const { data: categories, isPending } = useCategories();
+  const { data: categories, error, refetch, isFetching } = useCategories();
   const [search, setSearch] = useState("");
   const [formModal, setFormModal] = useState<CategoryModalState>({
     open: false,
@@ -68,8 +68,18 @@ function CategoriesPage() {
           />
         </div>
 
-        {isPending ? (
-          <Loader />
+        {/* помилка — лише коли даних немає: невдалий фоновий перезапит лишає попередній список */}
+        {!categories ? (
+          error ? (
+            <ErrorState
+              title={t("categories.loadFailed")}
+              error={error}
+              onRetry={refetch}
+              retrying={isFetching}
+            />
+          ) : (
+            <Loader />
+          )
         ) : (
           <CategoriesGrid
             categories={visibleCategories}

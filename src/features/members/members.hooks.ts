@@ -1,13 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { accountsQueryKey } from "@/features/accounts";
-import { transactionsQueryKey } from "@/features/transactions";
-import { getApiErrorCode } from "@/shared/api";
+import { getApiErrorCode, queryKeys } from "@/shared/api";
 import { membersApi, type RemoveMemberInput } from "./members.api";
 
-export const membersQueryKey = ["members"] as const;
-
 const accountMembersQueryKey = (accountId: string) =>
-  [...membersQueryKey, accountId] as const;
+  [...queryKeys.members, accountId] as const;
 
 export function useAccountMembers(accountId: string) {
   return useQuery({
@@ -27,10 +23,10 @@ function useInvalidateMembers() {
         queryKey: accountMembersQueryKey(accountId),
       }),
       queryClient.invalidateQueries({
-        queryKey: [...accountsQueryKey, "detail", accountId],
+        queryKey: [...queryKeys.accounts, "detail", accountId],
       }),
       queryClient.invalidateQueries({
-        queryKey: [...accountsQueryKey, "list"],
+        queryKey: [...queryKeys.accounts, "list"],
       }),
     ]);
 }
@@ -67,13 +63,22 @@ export function useLeaveAccount() {
     onSuccess: (_, { accountId }) =>
       Promise.all([
         queryClient.invalidateQueries({
-          queryKey: accountsQueryKey,
+          queryKey: queryKeys.accounts,
           // сам рахунок не перезапитуємо: його сторінка встигла б показати «не знайдено» до переходу
           predicate: ({ queryKey }) =>
             !(queryKey[1] === "detail" && queryKey[2] === accountId),
         }),
-        // транзакції цього рахунку зникають і з загального списку
-        queryClient.invalidateQueries({ queryKey: transactionsQueryKey }),
+        // Решту лише позначаємо застарілими, без перезапиту: сторінка рахунку ще відкрита до переходу,
+        // і список транзакцій на ній блимнув би порожнім. Транзакції цього рахунку зникають і з
+        // загального списку, а сам рахунок не має братися з кешу, якщо на його сторінку повернуться
+        queryClient.invalidateQueries({
+          queryKey: [...queryKeys.accounts, "detail", accountId],
+          refetchType: "none",
+        }),
+        queryClient.invalidateQueries({
+          queryKey: queryKeys.transactions,
+          refetchType: "none",
+        }),
       ]),
   });
 }

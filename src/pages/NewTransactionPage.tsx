@@ -19,7 +19,14 @@ import {
 } from "@/features/transactions";
 import { useGoBack } from "@/lib/useGoBack";
 import { getErrorMessage } from "@/shared/api";
-import { Button, Card, Form, Loader, PageHeader, Text } from "@/shared/ui";
+import {
+  Button,
+  Card,
+  ErrorState,
+  Form,
+  Loader,
+  PageHeader,
+} from "@/shared/ui";
 import { useBreadcrumb } from "@/widgets/header";
 import type { ParseKeys, TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
@@ -62,7 +69,12 @@ function NewTransactionPage() {
   const { t } = useTranslation();
   const [searchParams] = useSearchParams();
   // архівні теж: той самий кеш, що в деталях транзакції; відфільтрує getWritableAccounts
-  const { data: allAccounts, error } = useAccounts({ includeArchived: true });
+  const {
+    data: allAccounts,
+    error,
+    refetch,
+    isFetching,
+  } = useAccounts({ includeArchived: true });
   const { data: me } = useMe();
   useBreadcrumb(t("transactions.new.title"));
 
@@ -71,11 +83,13 @@ function NewTransactionPage() {
       <div>
         <PageHeader title={t("transactions.new.title")} />
         {error ? (
-          <Card className="mx-(--page-gutter) mb-(--page-y)">
-            <Text size="xs" color="rose">
-              {getErrorMessage(error)}
-            </Text>
-          </Card>
+          <ErrorState
+            className="mx-(--page-gutter) mb-(--page-y)"
+            title={t("accounts.loadFailed")}
+            error={error}
+            onRetry={refetch}
+            retrying={isFetching}
+          />
         ) : (
           <Loader />
         )}

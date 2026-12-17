@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTransactions } from "@/features/transactions";
 import { cn } from "@/lib/utils";
-import { buttonVariants, Loader } from "@/shared/ui";
+import { buttonVariants, ErrorState, Loader } from "@/shared/ui";
 import { TransactionsEmptyState } from "./TransactionsEmptyState";
 import { TransactionsTableCard } from "./TransactionsTableCard";
 import { useTranslation } from "react-i18next";
@@ -13,10 +13,11 @@ const PAGE_SIZE = 10;
 function RecentTransactions() {
   const { t } = useTranslation();
   const [page, setPage] = useState(1);
-  const { data, isPending, isPlaceholderData } = useTransactions({
-    page,
-    limit: PAGE_SIZE,
-  });
+  const { data, isPending, isPlaceholderData, error, refetch, isFetching } =
+    useTransactions({
+      page,
+      limit: PAGE_SIZE,
+    });
 
   return (
     <section className="flex flex-col gap-4">
@@ -36,6 +37,16 @@ function RecentTransactions() {
 
       {/* лише перше завантаження: при зміні сторінки keepPreviousData тримає попередню */}
       {isPending && <Loader />}
+
+      {/* помилка — лише коли даних немає: невдалий фоновий перезапит лишає попередню сторінку */}
+      {!data && error && (
+        <ErrorState
+          title={t("transactions.list.loadFailed")}
+          error={error}
+          onRetry={refetch}
+          retrying={isFetching}
+        />
+      )}
 
       {data &&
         (data.meta.total === 0 ? (
