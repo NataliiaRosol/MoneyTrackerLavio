@@ -3,19 +3,34 @@ import { Link } from "react-router-dom";
 import { useFormatters } from "@/lib/useFormatters";
 import { cn } from "@/lib/utils";
 import { Badge, Card, Text } from "@/shared/ui";
-import type { Account, AccountRole } from "./accounts.api";
-import { ACCOUNT_ROLE_LABEL_KEYS } from "./accounts.constants";
+import type { Account } from "./accounts.api";
+import { ACCOUNT_ROLE_LABEL_KEYS, getOwnerName } from "./accounts.constants";
 import { AccountIcon } from "./AccountIcon";
+import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 
 type AccountCardProps = {
   account: Account;
 };
 
+// «UAH · власник: Оля» для чужого, «UAH · спільний · 2 учасники» для свого, яким поділилися
+function getMeta(account: Account, t: TFunction): string {
+  return [
+    account.currency,
+    !account.isMine &&
+      t("accounts.card.owner", { owner: getOwnerName(account) }),
+    account.isMine &&
+      account.isShared &&
+      t("accounts.card.shared", { count: account.members.length }),
+  ]
+    .filter(Boolean)
+    .join(" · ");
+}
+
 function AccountCard({ account }: AccountCardProps) {
   const { t } = useTranslation();
   const { formatMoney } = useFormatters();
-  const role: AccountRole | null = account.isMine ? "OWNER" : null;
+  const meta = getMeta(account, t);
 
   return (
     <Link
@@ -29,9 +44,10 @@ function AccountCard({ account }: AccountCardProps) {
             icon={account.icon}
             color={account.color}
           />
-          {role && (
-            <Badge variant="accent">{t(ACCOUNT_ROLE_LABEL_KEYS[role])}</Badge>
-          )}
+          {/* у своєму рахунку — акцентний «Власник», у чужому — роль, яку дав власник */}
+          <Badge variant={account.isMine ? "accent" : "default"}>
+            {t(ACCOUNT_ROLE_LABEL_KEYS[account.role])}
+          </Badge>
         </div>
 
         <div className="flex min-w-0 flex-col gap-0.5">
@@ -43,8 +59,8 @@ function AccountCard({ account }: AccountCardProps) {
           >
             {account.name}
           </Text>
-          <Text size="xs" className="text-muted">
-            {account.currency}
+          <Text size="xs" className="truncate text-muted" title={meta}>
+            {meta}
           </Text>
         </div>
 

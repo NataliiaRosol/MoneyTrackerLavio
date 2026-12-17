@@ -12,7 +12,6 @@ import CheckEmailPage from "./pages/auth/CheckEmailPage";
 import VerifyEmailPage from "./pages/auth/VerifyEmailPage";
 import ForgotPasswordPage from "./pages/auth/ForgotPasswordPage";
 import ResetPasswordPage from "./pages/auth/ResetPasswordPage";
-import InvitePage from "./pages/auth/InvitePage";
 import AppLayout from "./pages/AppLayout";
 import AccountsPage from "./pages/AccountsPage";
 import AccountDetailsPage from "./pages/AccountDetailsPage";
@@ -43,7 +42,6 @@ const router = createBrowserRouter(
         {/* публічна: посилання з листа можуть відкрити на пристрої без сесії */}
         <Route path="/verify-email" element={<VerifyEmailPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
-        <Route path="/invite" element={<InvitePage />} />
       </Route>
 
       <Route element={<RequireAuth />}>

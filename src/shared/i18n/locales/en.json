@@ -184,7 +184,7 @@
     "roleHints": {
       "OWNER": "manages the account",
       "EDITOR": "adds and edits their own entries",
-      "VIEWER": "reads and comments"
+      "VIEWER": "only views"
     },
     "icon": "Icon",
     "otherIcon": "Other",
@@ -233,7 +233,7 @@
       "tabTransactions": "Transactions",
       "tabAccess": "Access",
       "tabSettings": "Settings",
-      "accessNote": "Editor changes only their own transactions. Viewer can view and comment. Access and settings are available only to the Owner.",
+      "accessNote": "An editor changes only their own transactions, a viewer only views them. Access and settings are managed by the owner.",
       "archivedNote": "The account is archived: new transactions can't be added to it.",
       "emptyDescription": "Add the first expense or income to this account and it will appear here.",
       "notFoundTitle": "Account not found",
@@ -245,7 +245,14 @@
       "subtitle": "Separate spaces for your money and shared plans.",
       "create": "+ Create account",
       "mine": "Mine",
-      "empty": "No accounts yet. Create the first one to start tracking expenses and income."
+      "empty": "No accounts yet. Create the first one to start tracking expenses and income.",
+      "shared": "Shared with me",
+      "sharedEmpty": "Accounts others share with you will appear here. New invitations are waiting on the <link>Invitations</link> page."
+    },
+    "card": {
+      "owner": "owner: {{owner}}",
+      "shared_one": "shared · {{count}} member",
+      "shared_other": "shared · {{count}} members"
     }
   },
   "overview": {
@@ -411,10 +418,10 @@
     },
     "roleNote": {
       "title": "Your role: {{role}}",
-      "owner": "You can change any transaction and delete any comment. You can edit only your own comments.",
-      "editorOwn": "You can change your own transactions, and you added this one. You can edit and delete only your own comments.",
-      "editorOther": "You can change only your own transactions, so this one you can view and comment on. You can edit and delete only your own comments.",
-      "viewer": "You can view and comment on transactions, but not change them. You can edit and delete only your own comments."
+      "owner": "You can change or delete any transaction in this account.",
+      "editorOwn": "You can change your own transactions, and you added this one.",
+      "editorOther": "You can change only your own transactions, so this one you can only view.",
+      "viewer": "You can view transactions but not change them."
     },
     "comments": {
       "title": "Comments",
@@ -496,7 +503,7 @@
       "button": "Leave account",
       "title": "Leave the account?",
       "description": "{{name}} {{currency}} · owner: {{owner}}",
-      "warning": "You'll lose access to this account's transactions and comments. Your own balance won't change.",
+      "warning": "You'll lose access to this account's transactions. Your own balance won't change.",
       "stay": "Stay",
       "confirm": "Leave account"
     }

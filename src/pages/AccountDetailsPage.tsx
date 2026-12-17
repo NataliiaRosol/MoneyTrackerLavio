@@ -183,6 +183,7 @@ function AccountTransactions({ account }: { account: AccountDetails }) {
 
       <TransactionFilters
         variant="account"
+        accountId={account.id}
         value={filters}
         onChange={setFilters}
       />

@@ -9,6 +9,7 @@ import {
 import { useAccounts } from "@/features/accounts";
 import {
   CATEGORY_TYPES,
+  useAccountCategories,
   useCategories,
   type CategoryType,
 } from "@/features/categories";
@@ -68,23 +69,47 @@ function getPeriodPresets(t: TFunction, today = new Date()): DateRangePreset[] {
 type TransactionFiltersProps = {
   value: TransactionFiltersValue;
   onChange: (value: TransactionFiltersValue) => void;
-  // "account" — сторінка одного рахунку: рахунок уже обрано, тож лише період, категорія, тип і пошук
-  variant?: "full" | "account";
-};
+} & (
+  | { variant?: "full"; accountId?: never }
+  // сторінка одного рахунку: рахунок уже обрано, тож лише період, категорія, тип і пошук
+  | { variant: "account"; accountId: string }
+);
 
-function TransactionFilters({
-  value,
-  onChange,
-  variant = "full",
-}: TransactionFiltersProps) {
+function TransactionFilters(props: TransactionFiltersProps) {
+  const { value, onChange } = props;
   const { t } = useTranslation();
-  const isFull = variant === "full";
+  const isFull = props.variant !== "account";
   // архівні теж: їхні транзакції нікуди не зникають
   const { data: accounts = [] } = useAccounts({ includeArchived: true });
-  const { data: categories = [] } = useCategories();
+
+  // Категорії транзакції — це категорії власника її рахунку, тож у чужому спільному рахунку
+  // мої не підходять. Чиї показує фільтр: власника чужого рахунку; null — мої (свій рахунок
+  // чи «усі рахунки», де транзакції чужих рахунків за категорією не відфільтрувати)
+  const categoryOwnerOf = (accountId: string | null) => {
+    const account = accounts.find(({ id }) => id === accountId);
+    return account && !account.isMine ? account.ownerId : null;
+  };
+
+  // рахунок, у межах якого фільтруємо: на сторінці рахунку — він сам, у повному варіанті — обраний
+  const scopeAccountId = (isFull ? value.accountId : props.accountId) ?? null;
+  const foreignAccountId = categoryOwnerOf(scopeAccountId)
+    ? scopeAccountId
+    : null;
+  const ownCategories = useCategories();
+  // порожній id — запиту немає
+  const accountCategories = useAccountCategories(foreignAccountId ?? "");
+  const categories =
+    (foreignAccountId ? accountCategories.data : ownCategories.data) ?? [];
 
   const update = (patch: Partial<TransactionFiltersValue>) =>
     onChange({ ...value, ...patch });
+
+  const changeAccount = (accountId: string | null) => {
+    // категорія іншого власника в новому списку не знайдеться — скидаємо її
+    const keepCategory =
+      categoryOwnerOf(accountId) === categoryOwnerOf(value.accountId);
+    update({ accountId, categoryId: keepCategory ? value.categoryId : null });
+  };
 
   const accountItems = [
     { value: ALL, label: t("transactions.filters.allAccounts") },
@@ -147,9 +172,7 @@ function TransactionFilters({
             label={t("transactions.details.account")}
             items={accountItems}
             value={value.accountId ?? ALL}
-            onValueChange={(id) =>
-              update({ accountId: id && id !== ALL ? id : null })
-            }
+            onValueChange={(id) => changeAccount(id && id !== ALL ? id : null)}
           />
         )}
 
