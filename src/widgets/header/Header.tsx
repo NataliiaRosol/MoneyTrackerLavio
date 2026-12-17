@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { LanguageToggle, Text } from "@/shared/ui";
+import { LanguageToggle, Text, ThemeToggle } from "@/shared/ui";
 import { Breadcrumbs } from "./Breadcrumbs";
 import { UserInfo } from "./UserInfo";
 
@@ -29,7 +29,10 @@ function Header({ menu }: HeaderProps) {
       </div>
 
       <div className="flex shrink-0 items-center gap-3 sm:gap-6">
-        <LanguageToggle />
+        <div className="flex items-center gap-1">
+          <ThemeToggle />
+          <LanguageToggle />
+        </div>
         <UserInfo />
       </div>
     </header>

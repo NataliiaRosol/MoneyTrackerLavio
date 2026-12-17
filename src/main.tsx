@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient, refreshAccessToken } from "@/shared/api";
 import "@/shared/i18n";
+import "@/shared/theme";
 import "./index.css";
 import App from "./App.tsx";
 

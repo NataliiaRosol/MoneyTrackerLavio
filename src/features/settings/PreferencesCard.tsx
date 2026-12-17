@@ -11,6 +11,7 @@ import {
   LanguageSwitcher,
   Select,
   Text,
+  ThemeSwitcher,
 } from "@/shared/ui";
 import { useSetDefaultAccount } from "./settings.hooks";
 import { useTranslation } from "react-i18next";
@@ -76,6 +77,17 @@ function PreferencesCard({ user }: PreferencesCardProps) {
         <LanguageSwitcher />
         <FieldDescription className="text-12">
           {t("language.hint")}
+        </FieldDescription>
+      </Field>
+
+      {/* тема, як і мова, — налаштування цього браузера: застосовується одразу */}
+      <Field>
+        <Text as="span" size="xs" className="text-muted">
+          {t("theme.label")}
+        </Text>
+        <ThemeSwitcher />
+        <FieldDescription className="text-12">
+          {t("theme.hint")}
         </FieldDescription>
       </Field>
 

@@ -578,6 +578,17 @@
     "hint": "Applies right away on this device.",
     "switchTo": "Switch language to {{language}}"
   },
+  "theme": {
+    "label": "Theme",
+    "hint": "Applies right away on this device.",
+    "switchToDark": "Switch to dark theme",
+    "switchToLight": "Switch to light theme",
+    "options": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    }
+  },
   "settings": {
     "page": {
       "title": "Profile settings",

@@ -56,25 +56,25 @@
   --color-canvas: #f7f7fb;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-muted: #9a94ac;
-    --color-surface: #211e30;
-    --color-lilac: #2b2540;
-    --color-primary: #9b7fdb;
-    --color-white: #15121f;
-    --color-ink: #ede9f5;
-    --color-gray: #716c82;
-    --color-violet: #b39ae8;
-    --color-rose: #e2899b;
-    --color-rose-pale: #342029;
-    --color-peach: #e3a98f;
-    --color-cream: #2a2620;
-    --color-teal: #4fc79f;
-    --color-lavender: #3d3159;
-    --color-plum: #e6dcf7;
-    --color-canvas: #100d18;
-  }
+/* темна палітра: клас .dark на <html> ставить src/shared/theme,
+   а до першого рендеру — інлайн-скрипт в index.html (щоб не блимала світла тема) */
+:root.dark {
+  --color-muted: #9a94ac;
+  --color-surface: #211e30;
+  --color-lilac: #2b2540;
+  --color-primary: #9b7fdb;
+  --color-white: #15121f;
+  --color-ink: #ede9f5;
+  --color-gray: #716c82;
+  --color-violet: #b39ae8;
+  --color-rose: #e2899b;
+  --color-rose-pale: #342029;
+  --color-peach: #e3a98f;
+  --color-cream: #2a2620;
+  --color-teal: #4fc79f;
+  --color-lavender: #3d3159;
+  --color-plum: #e6dcf7;
+  --color-canvas: #100d18;
 }
 
 :root {

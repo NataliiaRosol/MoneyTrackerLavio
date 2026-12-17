@@ -25,4 +25,6 @@ export * from "./StatusScreen";
 export * from "./PasswordInput";
 export * from "./LanguageSwitcher";
 export * from "./LanguageToggle";
+export * from "./ThemeSwitcher";
+export * from "./ThemeToggle";
 export * from "./InitialAvatar";

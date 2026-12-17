@@ -1,5 +1,5 @@
 import { Outlet } from "react-router-dom";
-import { LanguageSwitcher, Text } from "@/shared/ui";
+import { LanguageSwitcher, Text, ThemeToggle } from "@/shared/ui";
 import mainImage from "@/assets/main.png";
 import { useTranslation } from "react-i18next";
 
@@ -41,7 +41,10 @@ function AuthLayout() {
       {/* pt-24 на телефоні: щоб перемикач мови у верхньому куті не наліз на логотип */}
       <main className="relative flex w-full flex-1 flex-col items-center justify-center px-4 pt-24 pb-12 sm:px-6 lg:w-2/3 lg:py-12">
         {/* гість теж має змінити мову ще до входу */}
-        <LanguageSwitcher className="absolute top-6 right-4 w-52 sm:right-6 sm:w-56" />
+        <div className="absolute top-6 right-4 flex items-center gap-2 sm:right-6">
+          <ThemeToggle />
+          <LanguageSwitcher className="w-52 sm:w-56" />
+        </div>
 
         <Text
           as="span"
