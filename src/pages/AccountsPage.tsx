@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import {
   AccountsSection,
   CreateAccountModal,
@@ -6,12 +7,15 @@ import {
   useAccounts,
 } from "@/features/accounts";
 import { Loader, PageHeader } from "@/shared/ui";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 
 function AccountsPage() {
   const { t } = useTranslation();
   const { data: accounts, isPending } = useAccounts();
   const [createOpen, setCreateOpen] = useState(false);
+  // спільні зі мною — окремо: вони не входять у власний баланс над списком
+  const mine = accounts?.filter((account) => account.isMine);
+  const shared = accounts?.filter((account) => !account.isMine);
 
   return (
     <div>
@@ -28,11 +32,30 @@ function AccountsPage() {
         {isPending ? (
           <Loader />
         ) : (
-          <AccountsSection
-            title={t("accounts.page.mine")}
-            accounts={accounts}
-            emptyText={t("accounts.page.empty")}
-          />
+          <>
+            <AccountsSection
+              title={t("accounts.page.mine")}
+              accounts={mine}
+              emptyText={t("accounts.page.empty")}
+            />
+            <AccountsSection
+              title={t("accounts.page.shared")}
+              accounts={shared}
+              emptyText={
+                <Trans
+                  i18nKey="accounts.page.sharedEmpty"
+                  components={{
+                    link: (
+                      <Link
+                        to="/invitations"
+                        className="text-primary underline underline-offset-4"
+                      />
+                    ),
+                  }}
+                />
+              }
+            />
+          </>
         )}
       </div>
 

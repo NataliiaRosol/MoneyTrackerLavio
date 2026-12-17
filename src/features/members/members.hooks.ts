@@ -16,27 +16,40 @@ export function useAccountMembers(accountId: string) {
   });
 }
 
-// Перезапитуємо і після помилки: MEMBER_NOT_FOUND означає, що учасник уже вийшов.
-// Мутація лишається pending, доки список не оновився, тож рядок не блимає старим станом
-export function useUpdateMemberRole() {
+// Учасники є і в самому рахунку (members, isShared): з них сторінка нової транзакції пише,
+// що рахунок спільний, а деталі транзакції беруть імʼя автора. Тож разом зі списком учасників
+// перезапитуємо рахунок і списки рахунків; загальний баланс від учасників не залежить
+function useInvalidateMembers() {
   const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: membersApi.updateRole,
-    onSettled: (_, __, { accountId }) =>
+  return (accountId: string) =>
+    Promise.all([
       queryClient.invalidateQueries({
         queryKey: accountMembersQueryKey(accountId),
       }),
+      queryClient.invalidateQueries({
+        queryKey: [...accountsQueryKey, "detail", accountId],
+      }),
+      queryClient.invalidateQueries({
+        queryKey: [...accountsQueryKey, "list"],
+      }),
+    ]);
+}
+
+// Перезапитуємо і після помилки: MEMBER_NOT_FOUND означає, що учасник уже вийшов.
+// Мутація лишається pending, доки список не оновився, тож рядок не блимає старим станом
+export function useUpdateMemberRole() {
+  const invalidate = useInvalidateMembers();
+  return useMutation({
+    mutationFn: membersApi.updateRole,
+    onSettled: (_, __, { accountId }) => invalidate(accountId),
   });
 }
 
 export function useRemoveMember() {
-  const queryClient = useQueryClient();
+  const invalidate = useInvalidateMembers();
   return useMutation({
     mutationFn: membersApi.remove,
-    onSettled: (_, __, { accountId }) =>
-      queryClient.invalidateQueries({
-        queryKey: accountMembersQueryKey(accountId),
-      }),
+    onSettled: (_, __, { accountId }) => invalidate(accountId),
   });
 }
 
