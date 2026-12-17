@@ -1,3 +1,4 @@
+import type { ComponentType } from "react";
 import {
   createBrowserRouter,
   createRoutesFromElements,
@@ -5,63 +6,97 @@ import {
   RouterProvider,
 } from "react-router-dom";
 import { GuestOnly, RequireAuth, UnverifiedOnly } from "./features/auth";
-import AuthLayout from "./pages/auth/AuthLayout";
-import LoginPage from "./pages/auth/LoginPage";
-import RegisterPage from "./pages/auth/RegisterPage";
-import CheckEmailPage from "./pages/auth/CheckEmailPage";
-import VerifyEmailPage from "./pages/auth/VerifyEmailPage";
-import ForgotPasswordPage from "./pages/auth/ForgotPasswordPage";
-import ResetPasswordPage from "./pages/auth/ResetPasswordPage";
-import AppLayout from "./pages/AppLayout";
-import AccountsPage from "./pages/AccountsPage";
-import AccountDetailsPage from "./pages/AccountDetailsPage";
-import TransactionsPage from "./pages/TransactionsPage";
-import NewTransactionPage from "./pages/NewTransactionPage";
-import TransactionDetailsPage from "./pages/TransactionDetailsPage";
-import EditTransactionPage from "./pages/EditTransactionPage";
-import CategoriesPage from "./pages/CategoriesPage";
-import InvitationsPage from "./pages/InvitationsPage";
-import SettingsPage from "./pages/SettingsPage";
-import HomePage from "./pages/HomePage";
+import { Loader } from "./shared/ui";
+// без lazy: ErrorPage має показатися й тоді, коли чанк сторінки не завантажився
 import NotFoundPage from "./pages/NotFoundPage";
 import ErrorPage from "./pages/ErrorPage";
 
-// data router замість <BrowserRouter>: тільки в ньому працює errorElement
+// сторінки експортують компонент як default, а lazy роутера чекає поле Component.
+// Кожен import() — окремий чанк, тож юзер вантажить лише код відкритих сторінок
+function page(load: () => Promise<{ default: ComponentType }>) {
+  return async () => ({ Component: (await load()).default });
+}
+
+// data router замість <BrowserRouter>: тільки в ньому працює errorElement.
+// Роутер вантажить чанки всіх маршрутів, що збіглися, паралельно; при першому відкритті
+// він показує hydrateFallbackElement, а при переході лишає попередню сторінку, доки чанк не прийде
 const router = createBrowserRouter(
   createRoutesFromElements(
-    <Route errorElement={<ErrorPage />}>
-      <Route element={<AuthLayout />}>
+    <Route
+      errorElement={<ErrorPage />}
+      hydrateFallbackElement={<Loader fullScreen />}
+    >
+      <Route lazy={page(() => import("./pages/auth/AuthLayout"))}>
         <Route element={<GuestOnly />}>
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegisterPage />} />
-          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          <Route
+            path="/login"
+            lazy={page(() => import("./pages/auth/LoginPage"))}
+          />
+          <Route
+            path="/register"
+            lazy={page(() => import("./pages/auth/RegisterPage"))}
+          />
+          <Route
+            path="/forgot-password"
+            lazy={page(() => import("./pages/auth/ForgotPasswordPage"))}
+          />
         </Route>
         <Route element={<UnverifiedOnly />}>
-          <Route path="/check-email" element={<CheckEmailPage />} />
+          <Route
+            path="/check-email"
+            lazy={page(() => import("./pages/auth/CheckEmailPage"))}
+          />
         </Route>
         {/* публічна: посилання з листа можуть відкрити на пристрої без сесії */}
-        <Route path="/verify-email" element={<VerifyEmailPage />} />
-        <Route path="/reset-password" element={<ResetPasswordPage />} />
+        <Route
+          path="/verify-email"
+          lazy={page(() => import("./pages/auth/VerifyEmailPage"))}
+        />
+        <Route
+          path="/reset-password"
+          lazy={page(() => import("./pages/auth/ResetPasswordPage"))}
+        />
       </Route>
 
       <Route element={<RequireAuth />}>
-        <Route element={<AppLayout />}>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/accounts" element={<AccountsPage />} />
-          <Route path="/accounts/:accountId" element={<AccountDetailsPage />} />
-          <Route path="/transactions" element={<TransactionsPage />} />
-          <Route path="/transactions/new" element={<NewTransactionPage />} />
+        <Route lazy={page(() => import("./pages/AppLayout"))}>
+          <Route path="/" lazy={page(() => import("./pages/HomePage"))} />
+          <Route
+            path="/accounts"
+            lazy={page(() => import("./pages/AccountsPage"))}
+          />
+          <Route
+            path="/accounts/:accountId"
+            lazy={page(() => import("./pages/AccountDetailsPage"))}
+          />
+          <Route
+            path="/transactions"
+            lazy={page(() => import("./pages/TransactionsPage"))}
+          />
+          <Route
+            path="/transactions/new"
+            lazy={page(() => import("./pages/NewTransactionPage"))}
+          />
           <Route
             path="/transactions/:transactionId"
-            element={<TransactionDetailsPage />}
+            lazy={page(() => import("./pages/TransactionDetailsPage"))}
           />
           <Route
             path="/transactions/:transactionId/edit"
-            element={<EditTransactionPage />}
+            lazy={page(() => import("./pages/EditTransactionPage"))}
           />
-          <Route path="/categories" element={<CategoriesPage />} />
-          <Route path="/invitations" element={<InvitationsPage />} />
-          <Route path="/settings" element={<SettingsPage />} />
+          <Route
+            path="/categories"
+            lazy={page(() => import("./pages/CategoriesPage"))}
+          />
+          <Route
+            path="/invitations"
+            lazy={page(() => import("./pages/InvitationsPage"))}
+          />
+          <Route
+            path="/settings"
+            lazy={page(() => import("./pages/SettingsPage"))}
+          />
         </Route>
       </Route>
 
