@@ -15,7 +15,10 @@ function TabsList({ className, ...props }: TabsPrimitive.List.Props) {
   return (
     <TabsPrimitive.List
       data-slot="tabs-list"
-      className={cn("flex items-center gap-6", className)}
+      className={cn(
+        "flex items-center gap-6 overflow-x-auto [scrollbar-width:none]",
+        className,
+      )}
       {...props}
     />
   );

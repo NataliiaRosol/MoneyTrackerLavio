@@ -53,7 +53,7 @@ function CategoriesPage() {
         onAction={openCreate}
       />
 
-      <div className="mx-10 mb-10 flex flex-col gap-5">
+      <div className="mx-(--page-gutter) mb-(--page-y) flex flex-col gap-5">
         <InfoNote>{t("categories.page.sharedNote")}</InfoNote>
 
         <div className="max-w-md">

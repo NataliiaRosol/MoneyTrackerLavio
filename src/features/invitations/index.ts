@@ -19,7 +19,10 @@ export {
 } from "./invitations.hooks";
 export { IncomingInvitationCard } from "./IncomingInvitationCard";
 export type { IncomingInvitationCardProps } from "./IncomingInvitationCard";
-export { SentInvitationsTable } from "./SentInvitationsTable";
+export {
+  SentInvitationsList,
+  SentInvitationsTable,
+} from "./SentInvitationsTable";
 export type { SentInvitationsTableProps } from "./SentInvitationsTable";
 export { AccountInvitationsCard } from "./AccountInvitationsCard";
 export type { AccountInvitationsCardProps } from "./AccountInvitationsCard";

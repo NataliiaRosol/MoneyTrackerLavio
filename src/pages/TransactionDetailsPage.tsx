@@ -38,8 +38,9 @@ function TransactionDetailsView({ transactionId }: { transactionId: string }) {
   const { data: transaction, isPending, error } = useTransaction(transactionId);
   useBreadcrumb(t("transactions.details.title"));
 
-  if (isPending) return <Loader className="mt-10" />;
-  if (error) return <TransactionLoadError error={error} className="m-10" />;
+  if (isPending) return <Loader className="mt-(--page-y)" />;
+  if (error)
+    return <TransactionLoadError error={error} className="m-(--page-gutter)" />;
   return <TransactionView transaction={transaction} />;
 }
 
@@ -88,7 +89,7 @@ function TransactionView({ transaction }: { transaction: Transaction }) {
         actions={
           <Button
             variant="cancel"
-            className="h-11 w-48"
+            className="h-11 w-full sm:w-48"
             disabled={!canModify}
             onClick={() => setDeleteOpen(true)}
           >
@@ -110,11 +111,11 @@ function TransactionView({ transaction }: { transaction: Transaction }) {
         <TransactionRoleNote
           account={account}
           isAuthor={isAuthor}
-          className="mx-10 mb-5"
+          className="mx-(--page-gutter) mb-5"
         />
       )}
 
-      <div className="mx-10 mb-10 grid items-start gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <div className="mx-(--page-gutter) mb-(--page-y) grid items-start gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <TransactionDetailsCard transaction={transaction} account={account} />
         <CommentsPlaceholder />
       </div>

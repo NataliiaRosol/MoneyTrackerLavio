@@ -100,7 +100,7 @@ function InvitationRow({ invitation, archived }: InvitationRowProps) {
   };
 
   return (
-    <li className="flex items-center gap-3 border-t border-surface py-4 last:pb-0">
+    <li className="flex flex-wrap items-center gap-3 border-t border-surface py-4 last:pb-0">
       <InitialAvatar name={email} />
 
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -131,9 +131,10 @@ function InvitationRow({ invitation, archived }: InvitationRowProps) {
 
       <Badge variant="accent">{t(ACCOUNT_ROLE_LABEL_KEYS[role])}</Badge>
 
-      <div className="flex shrink-0 gap-2">
+      {/* на телефоні кнопки переносяться на окремий рядок на всю ширину */}
+      <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:shrink-0">
         <Button
-          className="h-9 w-auto px-3"
+          className="h-9 sm:w-auto sm:px-3"
           disabled={busy || archived}
           onClick={onResend}
         >
@@ -141,7 +142,7 @@ function InvitationRow({ invitation, archived }: InvitationRowProps) {
         </Button>
         <Button
           variant="cancel"
-          className="h-9 w-auto px-3"
+          className="h-9 sm:w-auto sm:px-3"
           disabled={busy}
           onClick={onCancel}
         >

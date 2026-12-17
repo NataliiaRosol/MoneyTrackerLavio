@@ -64,7 +64,8 @@ function IncomingInvitationCard({ invitation }: IncomingInvitationCardProps) {
   };
 
   return (
-    <Card className="flex items-center gap-4">
+    // на телефоні кнопки переносяться на окремий рядок на всю ширину
+    <Card className="flex flex-wrap items-center gap-3 sm:gap-4">
       <InitialAvatar name={owner.name || owner.email} />
 
       <div className="flex min-w-0 flex-1 flex-col gap-1">
@@ -94,16 +95,16 @@ function IncomingInvitationCard({ invitation }: IncomingInvitationCardProps) {
         {t(ACCOUNT_ROLE_LABEL_KEYS[invitation.role])}
       </Badge>
 
-      <div className="flex shrink-0 gap-2">
+      <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:shrink-0">
         <Button
           variant="active"
-          className="h-9 w-28"
+          className="h-9 sm:w-28"
           disabled={busy || account.archived}
           onClick={onAccept}
         >
           {t("invitations.incoming.accept")}
         </Button>
-        <Button className="h-9 w-28" disabled={busy} onClick={onDecline}>
+        <Button className="h-9 sm:w-28" disabled={busy} onClick={onDecline}>
           {t("invitations.incoming.decline")}
         </Button>
       </div>

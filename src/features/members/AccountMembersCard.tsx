@@ -45,7 +45,7 @@ function AccountMembersCard({ account, onShare }: AccountMembersCardProps) {
 
   return (
     <Card className="flex flex-col gap-5">
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex min-w-0 flex-col gap-1">
           <h2 className="text-16 font-semibold text-ink">
             {t("members.title")}
@@ -58,7 +58,7 @@ function AccountMembersCard({ account, onShare }: AccountMembersCardProps) {
         {account.isMine && (
           <Button
             variant="active"
-            className="h-11 w-48"
+            className="h-11 w-full sm:w-48"
             // до архівного рахунку бекенд не запрошує (ACCOUNT_ARCHIVED)
             disabled={account.archived}
             onClick={onShare}
@@ -124,7 +124,7 @@ function MemberRow({ accountId, member, isMe, canManage }: MemberRowProps) {
   };
 
   return (
-    <li className="flex items-center gap-3 border-t border-surface py-4 last:pb-0">
+    <li className="flex flex-wrap items-center gap-3 border-t border-surface py-4 last:pb-0">
       {/* імʼя необовʼязкове: без нього головним рядком іде email */}
       <InitialAvatar name={member.name || member.email} />
 
@@ -152,7 +152,8 @@ function MemberRow({ accountId, member, isMe, canManage }: MemberRowProps) {
 
       {/* роль власника не змінити, а сам він вийти не може — лише видалити рахунок */}
       {canManage && role !== "OWNER" ? (
-        <div className="flex shrink-0 items-center gap-2">
+        // на телефоні роль і кнопка переносяться на окремий рядок на всю ширину
+        <div className="flex w-full items-center gap-2 sm:w-auto sm:shrink-0">
           <Select
             size="sm"
             label={t("members.role")}
@@ -160,7 +161,7 @@ function MemberRow({ accountId, member, isMe, canManage }: MemberRowProps) {
             value={role}
             onValueChange={onRoleChange}
             disabled={busy}
-            className="w-36"
+            className="min-w-0 flex-1 sm:w-36 sm:flex-none"
           />
           <Button
             variant="cancel"

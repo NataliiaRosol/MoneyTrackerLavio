@@ -88,7 +88,7 @@ function Modal({
         <DialogPrimitive.Popup
           data-slot="modal"
           className={cn(
-            "fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-2rem)] w-130 max-w-[calc(100%-2rem)] -translate-1/2 flex-col gap-6 rounded-2xl bg-white p-8 outline-none duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+            "fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-2rem)] w-130 max-w-[calc(100%-2rem)] -translate-1/2 flex-col gap-5 rounded-2xl bg-white p-5 outline-none sm:gap-6 sm:p-8 duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
             // бекдроп вкладеної модалки прозорий, тому батьківську затемнюємо самі
             "data-nested-dialog-open:after:absolute data-nested-dialog-open:after:inset-0 data-nested-dialog-open:after:rounded-[inherit] data-nested-dialog-open:after:bg-[rgb(39_35_57/0.4)]",
             className,

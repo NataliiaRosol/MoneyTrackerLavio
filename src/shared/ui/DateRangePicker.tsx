@@ -84,9 +84,10 @@ function DateRangePicker({
       open={open}
       onOpenChange={setOpen}
       className={className}
-      popupClassName="flex"
+      // на телефоні пресети над календарем, інакше поповер ширший за екран
+      popupClassName="flex flex-col sm:flex-row"
     >
-      <div className="flex w-40 flex-col gap-0.5 border-r border-surface p-2">
+      <div className="flex flex-wrap gap-1 border-b border-surface p-2 sm:w-40 sm:flex-col sm:flex-nowrap sm:gap-0.5 sm:border-r sm:border-b-0">
         {presets.map((preset) => {
           const active = isSameRange(value, preset.range);
 
@@ -97,7 +98,7 @@ function DateRangePicker({
               aria-pressed={active}
               onClick={() => apply(preset.range)}
               className={cn(
-                "justify-start font-normal text-ink hover:bg-lilac",
+                "w-auto justify-start font-normal text-ink hover:bg-lilac sm:w-full",
                 active && "bg-lilac font-medium text-primary",
               )}
             >
@@ -110,7 +111,7 @@ function DateRangePicker({
           variant="ghost"
           disabled={!value}
           onClick={() => apply(undefined)}
-          className="mt-auto justify-start font-normal text-muted hover:bg-lilac"
+          className="w-auto justify-start font-normal text-muted hover:bg-lilac sm:mt-auto sm:w-full"
         >
           {t("common.clear")}
         </Button>

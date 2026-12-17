@@ -116,5 +116,72 @@ function SentInvitationRow({ invitation }: { invitation: SentInvitation }) {
   );
 }
 
-export { SentInvitationsTable };
+// на вузьких екранах таблиця не вміщається: кожне запрошення — окремий блок
+function SentInvitationsList({
+  invitations,
+  className,
+}: SentInvitationsTableProps) {
+  return (
+    <ul className={cn("flex flex-col", className)}>
+      {invitations.map((invitation) => (
+        <SentInvitationItem key={invitation.id} invitation={invitation} />
+      ))}
+    </ul>
+  );
+}
+
+function SentInvitationItem({ invitation }: { invitation: SentInvitation }) {
+  const { t } = useTranslation();
+  const { formatShortDate } = useFormatters();
+  const cancel = useCancelInvitation();
+  const { account, email } = invitation;
+
+  return (
+    <li className="flex flex-col gap-3 border-b border-surface px-(--card-padding) py-4 last:border-0">
+      <div className="flex items-center gap-3">
+        <InitialAvatar name={email} className="size-8 text-14" />
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <Text
+            size="sm"
+            weight="medium"
+            color="ink"
+            className="truncate"
+            title={email}
+          >
+            {email}
+          </Text>
+          {/* «Основна UAH · 14.10.2026 · очікує» */}
+          <Text size="xs" className="truncate text-muted">
+            {account.name} {account.currency} ·{" "}
+            <span className="tabular-nums">
+              {formatShortDate(new Date(invitation.createdAt))}
+            </span>{" "}
+            · {t("invitations.sent.pending")}
+          </Text>
+        </div>
+        <Badge variant="accent">
+          {t(ACCOUNT_ROLE_LABEL_KEYS[invitation.role])}
+        </Badge>
+      </div>
+
+      <Button
+        variant="cancel"
+        className="h-9"
+        disabled={cancel.isPending}
+        onClick={() =>
+          cancel.mutate({ accountId: account.id, id: invitation.id })
+        }
+      >
+        {t("invitations.sent.cancel")}
+      </Button>
+      {cancel.error && (
+        <Text size="xs" color="rose">
+          {getErrorMessage(cancel.error)}
+        </Text>
+      )}
+    </li>
+  );
+}
+
+export { SentInvitationsList, SentInvitationsTable };
 export type { SentInvitationsTableProps };

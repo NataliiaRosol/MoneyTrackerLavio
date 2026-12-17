@@ -8,9 +8,11 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* менші екрани: вузьке вікно або невисокий ноутбук; у класах — compact:h-10, у CSS — @variant compact */
+/* менші екрани: вузьке вікно або невисокий ноутбук; у класах — compact:h-10, у CSS — @variant compact.
+   Телефони (вже за 40rem) не зачіпає: там і так мобільна верстка, а стиснення робить текст задрібним */
 @custom-variant compact {
-  @media (max-width: 1439px), (max-height: 860px) {
+  @media (min-width: 40rem) and (max-width: 1439px),
+    (min-width: 40rem) and (max-height: 860px) {
     @slot;
   }
 }
@@ -84,6 +86,24 @@
     --text-28: 1.5rem;
     --text-30: 1.625rem;
     --text-44: 2.25rem;
+  }
+}
+
+/* адаптивні відступи: у класах — mx-(--page-gutter), mt-(--page-y), p-(--card-padding).
+   Рахуються від --spacing, тож compact їх теж стискає */
+:root {
+  --page-gutter: calc(var(--spacing) * 4);
+  --page-y: calc(var(--spacing) * 6);
+  --card-padding: calc(var(--spacing) * 4);
+
+  @media (width >= 40rem) {
+    --page-gutter: calc(var(--spacing) * 6);
+    --card-padding: calc(var(--spacing) * 6);
+  }
+
+  @media (width >= 64rem) {
+    --page-gutter: calc(var(--spacing) * 10);
+    --page-y: calc(var(--spacing) * 10);
   }
 }
 
@@ -207,7 +227,7 @@ body {
   }
   /* text-16 замість дефолтних 16px браузера, щоб успадкований текст (інпути, значення селекту) теж стискався */
   body {
-    @apply bg-background text-foreground text-16;
+    @apply bg-canvas text-foreground text-16;
   }
   html {
     @apply font-sans;

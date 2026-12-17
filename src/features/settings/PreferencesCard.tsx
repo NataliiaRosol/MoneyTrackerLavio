@@ -104,7 +104,7 @@ function PreferencesCard({ user }: PreferencesCardProps) {
         <FieldError>{error}</FieldError>
       </Field>
 
-      <div className="flex items-center justify-end gap-4">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-end sm:gap-4">
         {saved && !isDirty && (
           <Text role="status" size="xs" color="teal">
             {t("common.saved")}
@@ -114,7 +114,7 @@ function PreferencesCard({ user }: PreferencesCardProps) {
           variant="active"
           disabled={!isDirty || setDefaultAccount.isPending}
           onClick={onSave}
-          className="h-11 w-48"
+          className="h-11 w-full sm:w-48"
         >
           {t("transactions.form.save")}
         </Button>

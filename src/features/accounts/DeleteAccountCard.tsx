@@ -20,7 +20,7 @@ function DeleteAccountCard({ account, onDeleted }: DeleteAccountCardProps) {
 
   return (
     <Card className="flex flex-col items-start gap-4">
-      <div className="flex w-full items-center justify-between gap-4">
+      <div className="flex w-full flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-col gap-1">
           <h2 className="text-16 font-semibold text-ink">
             {t("accounts.delete.title")}
@@ -31,7 +31,7 @@ function DeleteAccountCard({ account, onDeleted }: DeleteAccountCardProps) {
         </div>
         <Button
           variant="cancel"
-          className="h-11 w-48"
+          className="h-11 w-full sm:w-48"
           onClick={() => setOpen(true)}
         >
           {t("accounts.delete.button")}

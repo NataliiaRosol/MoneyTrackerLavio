@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { AccountRolesNote } from "@/features/accounts";
 import {
   IncomingInvitationCard,
+  SentInvitationsList,
   SentInvitationsTable,
   useIncomingInvitations,
   useSentInvitations,
@@ -38,7 +39,10 @@ function InvitationsPage() {
         subtitle={t("invitations.page.subtitle")}
       />
 
-      <Tabs defaultValue="incoming" className="mx-10 mb-10 gap-7.5">
+      <Tabs
+        defaultValue="incoming"
+        className="mx-(--page-gutter) mb-(--page-y) gap-7.5"
+      >
         <TabsList className="border-b border-surface">
           <TabsTrigger value="incoming">
             <TabLabel count={incomingCount}>
@@ -137,12 +141,17 @@ function SentTab({
 
       {invitations?.length ? (
         <Card className="overflow-hidden p-0">
-          <h2 className="border-b border-surface px-6 py-4 text-16 font-semibold text-ink">
+          <h2 className="border-b border-surface px-(--card-padding) py-4 text-16 font-semibold text-ink">
             {t("invitations.sent.title")}
           </h2>
-          <div className="overflow-x-auto">
+          {/* таблиця — від md, на телефоні замість неї список */}
+          <div className="hidden overflow-x-auto md:block">
             <SentInvitationsTable invitations={invitations} />
           </div>
+          <SentInvitationsList
+            invitations={invitations}
+            className="md:hidden"
+          />
         </Card>
       ) : invitations ? (
         <TabMessage

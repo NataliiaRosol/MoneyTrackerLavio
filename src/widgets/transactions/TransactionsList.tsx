@@ -62,7 +62,7 @@ function TransactionsList({
 
   return (
     <section className="flex flex-col gap-4">
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
         <h2 className="text-16 font-semibold text-ink tabular-nums">
           {data
             ? t("transactions.count", { count: data.meta.total })
@@ -74,7 +74,7 @@ function TransactionsList({
           items={getSortItems(t)}
           value={sort}
           onValueChange={(next) => next && changeSort(next)}
-          className="w-60"
+          className="w-full sm:w-60"
         />
       </div>
 

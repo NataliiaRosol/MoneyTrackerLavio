@@ -71,7 +71,7 @@ function NewTransactionPage() {
       <div>
         <PageHeader title={t("transactions.new.title")} />
         {error ? (
-          <Card className="mx-10 mb-10">
+          <Card className="mx-(--page-gutter) mb-(--page-y)">
             <Text size="xs" color="rose">
               {getErrorMessage(error)}
             </Text>
@@ -142,7 +142,7 @@ function NewTransactionForm({
       <Form
         form={form}
         onSubmit={onSubmit}
-        className="mx-10 mb-10 grid items-start gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]"
+        className="mx-(--page-gutter) mb-(--page-y) grid items-start gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]"
       >
         <Card className="flex flex-col gap-5">
           <h2 className="text-16 font-semibold text-ink">
@@ -151,14 +151,18 @@ function NewTransactionForm({
 
           <TransactionFormFields accounts={accounts} />
 
-          <div className="flex justify-end gap-3">
-            <Button type="button" className="h-11 w-40" onClick={goBack}>
+          <div className="grid grid-cols-2 gap-3 sm:flex sm:justify-end">
+            <Button
+              type="button"
+              className="h-11 w-full sm:w-40"
+              onClick={goBack}
+            >
               {t("common.cancel")}
             </Button>
             <Button
               type="submit"
               variant="active"
-              className="h-11 w-48"
+              className="h-11 w-full sm:w-48"
               disabled={accounts.length === 0 || createTransaction.isPending}
             >
               {t("transactions.form.save")}

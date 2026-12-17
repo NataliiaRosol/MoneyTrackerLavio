@@ -154,7 +154,7 @@ function DetailsRow({ label, children, className }: DetailsRowProps) {
   return (
     <div
       className={cn(
-        "grid grid-cols-[8rem_minmax(0,1fr)] items-center gap-4 border-t border-surface py-3.5 last:pb-0",
+        "grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-3 border-t sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-4 border-surface py-3.5 last:pb-0",
         className,
       )}
     >

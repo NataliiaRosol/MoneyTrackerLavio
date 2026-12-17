@@ -11,6 +11,12 @@ export default defineConfig({
     babel({ presets: [reactCompilerPreset()] }),
     tailwindcss(),
   ],
+  server: {
+    host: true,
+    proxy: {
+      "/api": "http://localhost:4000",
+    },
+  },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

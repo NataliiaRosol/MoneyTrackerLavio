@@ -82,7 +82,7 @@ function TransactionFormFields({ accounts }: TransactionFormFieldsProps) {
         )}
       />
 
-      <div className="grid grid-cols-2 items-start gap-4">
+      <div className="grid items-start gap-4 sm:grid-cols-2">
         <Field data-invalid={!!errors.amount}>
           <Input
             label={t("transactions.form.amount")}

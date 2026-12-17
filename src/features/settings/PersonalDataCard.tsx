@@ -143,7 +143,7 @@ function PersonalDataCard({ user }: PersonalDataCardProps) {
 
         <FieldError errors={[errors.root]} />
 
-        <div className="flex items-center justify-end gap-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-end sm:gap-4">
           {saved && !isDirty && (
             <Text role="status" size="xs" color="teal">
               {t("accounts.settings.saved")}
@@ -153,7 +153,7 @@ function PersonalDataCard({ user }: PersonalDataCardProps) {
             type="submit"
             variant="active"
             disabled={!isDirty || isSubmitting || updateProfile.isPending}
-            className="h-11 w-48"
+            className="h-11 w-full sm:w-48"
           >
             {t("accounts.settings.submit")}
           </Button>

@@ -22,7 +22,7 @@ function AccountsPage() {
         onAction={() => setCreateOpen(true)}
       />
 
-      <div className="mx-10 mb-10 flex flex-col gap-7.5">
+      <div className="mx-(--page-gutter) mb-(--page-y) flex flex-col gap-7.5">
         <OwnBalanceNote />
 
         {isPending ? (

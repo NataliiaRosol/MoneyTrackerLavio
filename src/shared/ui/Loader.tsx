@@ -18,7 +18,7 @@ function Loader({ fullScreen = false, className }: LoaderProps) {
       data-slot="loader"
       className={cn(
         "flex w-full items-center justify-center",
-        fullScreen ? "min-h-dvh bg-white" : "py-12",
+        fullScreen ? "min-h-svh bg-white" : "py-12",
         className,
       )}
     >

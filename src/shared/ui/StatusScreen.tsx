@@ -34,7 +34,7 @@ function StatusScreen({
     <Root
       className={cn(
         "flex w-full flex-col items-center text-center",
-        fullScreen && "min-h-dvh justify-center bg-white px-6 py-12",
+        fullScreen && "min-h-svh justify-center bg-white px-6 py-12",
       )}
     >
       {fullScreen && (

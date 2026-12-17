@@ -68,7 +68,7 @@ function AccountDetailsView({ accountId }: { accountId: string }) {
 
   return (
     <div>
-      <div className="mx-10 mt-10">
+      <div className="mx-(--page-gutter) mt-(--page-y)">
         <Link
           to="/accounts"
           className={cn(buttonVariants({ variant: "link" }))}
@@ -91,7 +91,7 @@ function AccountDetailsView({ accountId }: { accountId: string }) {
             actions={
               !account.isMine && (
                 <Button
-                  className="h-11 w-48"
+                  className="h-11 w-full sm:w-48"
                   onClick={() => setLeaveOpen(true)}
                 >
                   <LogOut aria-hidden className="size-4" />
@@ -111,7 +111,10 @@ function AccountDetailsView({ accountId }: { accountId: string }) {
             actionDisabled={account.archived}
           />
 
-          <Tabs defaultValue="transactions" className="mx-10 mb-10 gap-7.5">
+          <Tabs
+            defaultValue="transactions"
+            className="mx-(--page-gutter) mb-(--page-y) gap-7.5"
+          >
             <TabsList className="border-b border-surface">
               <TabsTrigger value="transactions">
                 {t("accounts.details.tabTransactions")}
@@ -227,7 +230,7 @@ function AccountError({ error }: { error: Error }) {
   const notFound = getApiErrorCode(error) === "ACCOUNT_NOT_FOUND";
 
   return (
-    <Card className="mx-10 mt-4 mb-10 flex flex-col gap-1">
+    <Card className="mx-(--page-gutter) mt-4 mb-(--page-y) flex flex-col gap-1">
       <Text size="sm" weight="semibold" color="ink">
         {notFound
           ? t("accounts.details.notFoundTitle")

@@ -22,6 +22,7 @@
     "saved": "Saved"
   },
   "nav": {
+    "open": "Open menu",
     "overview": "Overview",
     "accounts": "Accounts",
     "transactions": "Transactions",

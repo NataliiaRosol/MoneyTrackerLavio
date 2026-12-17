@@ -8,7 +8,7 @@ function Card({ className, ...props }: CardProps) {
     <div
       data-slot="card"
       className={cn(
-        "rounded-2xl border border-surface bg-white p-6",
+        "rounded-2xl border border-surface bg-white p-(--card-padding)",
         className,
       )}
       {...props}

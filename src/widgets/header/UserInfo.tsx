@@ -15,7 +15,7 @@ function UserInfo() {
 
   return (
     <Menu.Root>
-      <Menu.Trigger className="flex shrink-0 cursor-pointer items-center gap-4 rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+      <Menu.Trigger className="flex min-w-0 shrink-0 cursor-pointer items-center gap-4 rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
         <span
           aria-hidden
           className="flex size-9 items-center justify-center rounded-full bg-lavender text-16 font-medium text-plum"
@@ -23,7 +23,14 @@ function UserInfo() {
           {name.charAt(0).toUpperCase()}
         </span>
 
-        <Text as="span" size="sm" weight="semibold" color="ink">
+        {/* на телефоні лише аватар: імʼя й email є в меню */}
+        <Text
+          as="span"
+          size="sm"
+          weight="semibold"
+          color="ink"
+          className="hidden max-w-48 truncate sm:block"
+        >
           {name}
         </Text>
       </Menu.Trigger>
@@ -35,7 +42,7 @@ function UserInfo() {
           sideOffset={12}
           className="z-50"
         >
-          <Menu.Popup className="flex w-60 origin-(--transform-origin) flex-col gap-3.75 rounded-2xl border border-surface bg-white p-5 shadow-[0_4px_16px_rgb(39_35_57/0.08)] outline-none duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95">
+          <Menu.Popup className="flex w-60 max-w-[calc(100vw-2rem)] origin-(--transform-origin) flex-col gap-3.75 rounded-2xl border border-surface bg-white p-5 shadow-[0_4px_16px_rgb(39_35_57/0.08)] outline-none duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95">
             {/* без імені в name вже лежить email — не дублюємо його */}
             {user.name && (
               <Text

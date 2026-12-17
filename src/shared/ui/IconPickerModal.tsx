@@ -40,7 +40,7 @@ function IconPickerModal({
       onConfirm={confirm}
       confirmDisabled={!draft}
     >
-      <div className="grid max-h-80 grid-cols-8 gap-2 overflow-y-auto p-0.5">
+      <div className="grid max-h-80 grid-cols-6 gap-2 sm:grid-cols-8 overflow-y-auto p-0.5">
         {ICON_NAMES.map((name) => (
           <button
             key={name}

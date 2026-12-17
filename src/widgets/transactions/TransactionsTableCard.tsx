@@ -4,6 +4,7 @@ import type { TransactionsPage } from "@/features/transactions";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 import { Card, Pagination, Text } from "@/shared/ui";
+import { TransactionsMobileList } from "./TransactionsMobileList";
 import { TransactionsTable } from "./TransactionsTable";
 
 type TransactionsTableCardProps = {
@@ -22,6 +23,8 @@ function TransactionsTableCard({
 }: TransactionsTableCardProps) {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const openTransaction = ({ id }: { id: string }) =>
+    navigate(`/transactions/${id}`);
 
   // після видалення чи редагування остання сторінка може спорожніти — переходимо на нову останню
   const { totalPages } = data.meta;
@@ -40,13 +43,20 @@ function TransactionsTableCard({
           isPlaceholderData && "opacity-60",
         )}
       >
+        {/* таблиця — від md, на телефоні замість неї список */}
         <TransactionsTable
           transactions={data.items}
-          onSelect={({ id }) => navigate(`/transactions/${id}`)}
+          onSelect={openTransaction}
+          className="hidden md:table"
+        />
+        <TransactionsMobileList
+          transactions={data.items}
+          onSelect={openTransaction}
+          className="md:hidden"
         />
       </div>
 
-      <div className="flex items-center justify-between gap-4 border-t border-surface px-6 py-3">
+      <div className="flex items-center justify-between gap-4 border-t border-surface px-(--card-padding) py-3">
         <Text size="xs" className="text-muted">
           {t("transactions.shownOf", {
             shown: data.items.length,
