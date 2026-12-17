@@ -12,6 +12,8 @@ type SelectProps<Value extends string> = Omit<
   label: ReactNode;
   items: readonly SelectItem<Value>[];
   placeholder?: ReactNode;
+  // sm — компактний тригер висотою з кнопку, для рядків списку; підпис лишається лише для скрінрідера
+  size?: "default" | "sm";
   "aria-invalid"?: boolean;
   className?: string;
 };
@@ -20,6 +22,7 @@ function Select<Value extends string>({
   label,
   items,
   placeholder,
+  size = "default",
   "aria-invalid": ariaInvalid,
   className,
   ...props
@@ -31,12 +34,22 @@ function Select<Value extends string>({
         data-slot="select"
         aria-invalid={ariaInvalid}
         className={cn(
-          "flex w-full cursor-pointer items-center justify-between gap-3 rounded-[10px] border border-surface px-3.5 pt-2.5 pb-4.75 text-left transition-colors outline-none focus-visible:border-violet aria-invalid:border-rose data-popup-open:border-violet data-disabled:cursor-not-allowed data-disabled:opacity-50",
+          "flex w-full cursor-pointer items-center justify-between gap-3 rounded-[10px] border border-surface text-left transition-colors outline-none focus-visible:border-violet aria-invalid:border-rose data-popup-open:border-violet data-disabled:cursor-not-allowed data-disabled:opacity-50",
+          size === "sm"
+            ? "h-9 rounded-lg px-3 text-14"
+            : "px-3.5 pt-2.5 pb-4.75",
           className,
         )}
       >
         <span className="flex min-w-0 flex-col">
-          <span className="mb-1 text-xs text-muted">{label}</span>
+          <span
+            className={cn(
+              "mb-1 text-xs text-muted",
+              size === "sm" && "sr-only",
+            )}
+          >
+            {label}
+          </span>
           <SelectPrimitive.Value
             placeholder={placeholder}
             className="truncate text-ink data-placeholder:text-gray"

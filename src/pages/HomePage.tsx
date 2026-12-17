@@ -1,6 +1,5 @@
-import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useMe } from "@/features/auth";
-import { TransactionFormModal } from "@/features/transactions";
 import { PageHeader } from "@/shared/ui";
 import { MonthOverview } from "@/widgets/overview";
 import { RecentTransactions } from "@/widgets/transactions";
@@ -10,7 +9,7 @@ function HomePage() {
   const { t } = useTranslation();
   const { data: user } = useMe();
   const name = user ? user.name || user.email : "";
-  const [createOpen, setCreateOpen] = useState(false);
+  const navigate = useNavigate();
 
   return (
     <div>
@@ -19,15 +18,13 @@ function HomePage() {
         title={name ? t("home.greetingName", { name }) : t("home.greeting")}
         subtitle={t("home.subtitle")}
         actionText={t("accounts.details.addTransaction")}
-        onAction={() => setCreateOpen(true)}
+        onAction={() => navigate("/transactions/new")}
       />
 
       <div className="mx-10 mb-10 flex flex-col gap-7.5">
         <MonthOverview />
         <RecentTransactions />
       </div>
-
-      <TransactionFormModal open={createOpen} onOpenChange={setCreateOpen} />
     </div>
   );
 }

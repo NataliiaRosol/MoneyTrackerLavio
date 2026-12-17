@@ -78,7 +78,16 @@
     "CATEGORY_NAME_TAKEN": "A category with this name already exists",
     "CATEGORY_HAS_TRANSACTIONS": "This category has transactions, so it can't be deleted.",
     "TRANSACTION_NOT_FOUND": "Transaction not found. It may have been deleted.",
-    "DEFAULT_ACCOUNT_NOT_SET": "Choose an account: no default account is set."
+    "DEFAULT_ACCOUNT_NOT_SET": "Choose an account: no default account is set.",
+    "EMAIL_NOT_VERIFIED": "Verify your email to use invitations.",
+    "INVITATION_NOT_FOUND": "Invitation not found. It may have been canceled or expired.",
+    "CANNOT_INVITE_SELF": "You can't invite yourself.",
+    "INVITEE_ALREADY_MEMBER": "This person already has access to the account.",
+    "ALREADY_HAS_ACCESS": "You already have access to this account, so the invitation was canceled.",
+    "NOT_ACCOUNT_OWNER": "Only the account owner can do this.",
+    "MEMBER_NOT_FOUND": "Member not found. Their access may have already been removed.",
+    "OWNER_ROLE_LOCKED": "The owner's role can't be changed.",
+    "OWNER_CANNOT_LEAVE": "The owner can't leave the account, only delete it."
   },
   "auth": {
     "forgotPassword": {
@@ -171,6 +180,11 @@
       "EDITOR": "Editor",
       "VIEWER": "Viewer"
     },
+    "roleHints": {
+      "OWNER": "manages the account",
+      "EDITOR": "adds and edits their own entries",
+      "VIEWER": "reads and comments"
+    },
     "icon": "Icon",
     "otherIcon": "Other",
     "collapse": "Show less",
@@ -218,7 +232,7 @@
       "tabTransactions": "Transactions",
       "tabAccess": "Access",
       "tabSettings": "Settings",
-      "accessSoon": "Soon you'll be able to invite other people to the account and manage their roles here.",
+      "accessNote": "Editor changes only their own transactions. Viewer can view and comment. Access and settings are available only to the Owner.",
       "archivedNote": "The account is archived: new transactions can't be added to it.",
       "emptyDescription": "Add the first expense or income to this account and it will appear here.",
       "notFoundTitle": "Account not found",
@@ -275,9 +289,7 @@
     },
     "form": {
       "editTitle": "Edit transaction",
-      "createTitle": "New transaction",
       "editDescription": "Change the amount, date, account, category or description.",
-      "createDescription": "Record an expense or income on one of your accounts.",
       "save": "Save",
       "type": "Transaction type",
       "amount": "Amount",
@@ -286,7 +298,8 @@
       "noAccounts": "First, <link>create an account</link>.",
       "chooseCategory": "Choose a category",
       "noCategories": "There are no categories of this type. <link>Create a category</link>.",
-      "descriptionPlaceholder": "Optional, e.g. “Coffee with colleagues”"
+      "descriptionPlaceholder": "Optional, e.g. “Coffee with colleagues”",
+      "noOwnerCategories": "The account owner has no categories of this type."
     },
     "searchCategory": "Search categories",
     "noCategoryMatch": "No categories with this name",
@@ -332,6 +345,137 @@
     "page": {
       "title": "Transactions",
       "subtitle": "All records from your accounts and accounts shared with you in one place."
+    },
+    "new": {
+      "title": "New transaction",
+      "dataTitle": "Transaction data",
+      "subtitle": "Record an expense or income on one of the accounts available to you.",
+      "subtitleOwn": {
+        "EXPENSE": "An expense from your account.",
+        "INCOME": "Income to your account."
+      },
+      "subtitleOwnShared": {
+        "EXPENSE": "An expense from your shared account. Your role: {{role}}.",
+        "INCOME": "Income to your shared account. Your role: {{role}}."
+      },
+      "subtitleShared": {
+        "EXPENSE": "An expense from a shared account owned by {{owner}}. Your role: {{role}}.",
+        "INCOME": "Income to a shared account owned by {{owner}}. Your role: {{role}}."
+      }
+    },
+    "about": {
+      "title": "About this entry",
+      "noAccount": "Choose an account: it determines the available categories and who can change the entry.",
+      "permissions": {
+        "ownerPersonal": "This is your account: you can edit or delete the entry at any time.",
+        "ownerShared": "You own this account: you can edit and delete any of its entries, including those added by members.",
+        "editor": "You'll be the author of this entry, so you can edit or delete it later. Other members' entries can't be changed."
+      },
+      "categories": {
+        "own": "Categories depend on the account: “{{account}}” uses your own. You can manage them on the <link>Categories</link> page.",
+        "ownShared": "Categories depend on the account: “{{account}}” uses your own, and its members pick from the same list.",
+        "shared": "Categories depend on the account: “{{account}}” uses the ones set up by its owner, {{owner}}."
+      },
+      "balance": {
+        "shared": {
+          "EXPENSE": "The {{amount}} expense belongs to the shared account.",
+          "INCOME": "The {{amount}} income belongs to the shared account.",
+          "empty": "The entry belongs to the shared account."
+        },
+        "ownTotalStays": "Your own balance stays at {{total}}.",
+        "ownTotalUnchanged": "Your own balance won't change.",
+        "own": {
+          "EXPENSE": "The {{amount}} expense will lower the account balance from {{balance}} to {{next}}.",
+          "INCOME": "The {{amount}} income will raise the account balance from {{balance}} to {{next}}.",
+          "empty": "The account balance is {{balance}} now."
+        },
+        "inTotal": "The account counts towards your own balance, so that will change too.",
+        "notInTotal": "The account doesn't count towards your own balance, so that stays the same."
+      }
+    },
+    "roleNote": {
+      "title": "Your role: {{role}}",
+      "ownerOwn": "This is your transaction: as the account owner, you can edit and delete it and any comments on it.",
+      "ownerOther": "Added by {{author}}. As the account owner, you can edit and delete it and any comments on it.",
+      "editorOwn": "This is your transaction: you can edit and delete it and your own comments.",
+      "editorOther": "Added by {{author}}. Only the author and the account owner can change it; you can view and comment.",
+      "viewer": "You can view and comment on this account's transactions, but not change them.",
+      "formerMember": "a former member"
+    }
+  },
+  "invitations": {
+    "page": {
+      "title": "Invitations",
+      "subtitle": "Join shared accounts and invite others."
+    },
+    "tabs": {
+      "incoming": "Incoming",
+      "sent": "Sent"
+    },
+    "loadFailed": "Couldn't load invitations",
+    "sentOn": "Sent {{date}}",
+    "validUntil": "valid until {{date}}",
+    "errors": {
+      "accountArchived": "The account is archived, so the invitation was canceled.",
+      "inviteToArchived": "The account is archived, so you can't invite people to it."
+    },
+    "incoming": {
+      "newCount_one": "{{count}} new invitation",
+      "newCount_other": "{{count}} new invitations",
+      "note": "Accepting gives you access to the account, but its balance won't count toward your own balance.",
+      "invitedBy": "{{inviter}} invites you",
+      "forEmail": "for {{email}}",
+      "archived": "The account is archived, so the invitation can't be accepted.",
+      "accept": "Accept",
+      "decline": "Decline",
+      "emptyTitle": "No new invitations",
+      "emptyDescription": "When someone invites you to a shared account, the invitation will appear here."
+    },
+    "sent": {
+      "noteTitle": "All my pending invitations",
+      "note": "Invitations from all your accounts. Once you cancel an invitation, its link no longer gives access.",
+      "title": "Sent invitations",
+      "recipient": "Recipient",
+      "account": "Account",
+      "role": "Role",
+      "sentAt": "Sent",
+      "action": "Action",
+      "pending": "Awaiting response",
+      "cancel": "Cancel",
+      "emptyTitle": "No pending invitations",
+      "emptyDescription": "Invitations to your accounts that haven't been answered yet will appear here."
+    },
+    "account": {
+      "title": "Pending invitations",
+      "pendingCount_one": "{{count}} pending",
+      "pendingCount_other": "{{count}} pending",
+      "resend": "Resend",
+      "resent": "Invitation sent again",
+      "empty": "No invitations are awaiting a response."
+    },
+    "invite": {
+      "title": "Share the account",
+      "description": "We'll email an invitation. Access starts once it's accepted.",
+      "role": "Role",
+      "submit": "Send invitation"
+    }
+  },
+  "members": {
+    "title": "Members",
+    "count_one": "{{count}} member",
+    "count_other": "{{count}} members",
+    "hint": "the account owner manages roles and invitations",
+    "share": "Share",
+    "you": "you",
+    "role": "Role",
+    "removeAccess": "Remove access",
+    "leave": {
+      "button": "Leave account",
+      "title": "Leave the account?",
+      "description": "{{name}} {{currency}} · owner: {{owner}}",
+      "warning": "You'll lose access to this account's transactions and comments. Your own balance won't change.",
+      "stay": "Stay",
+      "confirm": "Leave account"
     }
   },
   "iconPicker": {

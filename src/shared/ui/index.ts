@@ -25,3 +25,4 @@ export * from "./StatusScreen";
 export * from "./PasswordInput";
 export * from "./LanguageSwitcher";
 export * from "./LanguageToggle";
+export * from "./InitialAvatar";

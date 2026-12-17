@@ -39,6 +39,13 @@ export const categoriesApi = {
       .get<ApiResponse<Category[]>>("/categories")
       .then(({ data }) => data.data),
 
+  // категорії для транзакції цього рахунку — завжди категорії його власника,
+  // тож у спільному рахунку редактор обирає з чужого списку. Читати можуть усі учасники
+  listForAccount: (accountId: string) =>
+    api
+      .get<ApiResponse<Category[]>>(`/accounts/${accountId}/categories`)
+      .then(({ data }) => data.data),
+
   create: (input: CreateCategoryInput) =>
     api
       .post<ApiResponse<Category>>("/categories", input)

@@ -8,6 +8,7 @@ export type {
 export { CATEGORY_TYPE_LABEL_KEYS } from "./categories.constants";
 export {
   categoriesQueryKey,
+  useAccountCategories,
   useCategories,
   useCreateCategory,
   useDeleteCategory,

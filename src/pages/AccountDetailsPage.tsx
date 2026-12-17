@@ -1,4 +1,5 @@
-import { useState, type ReactNode } from "react";
+import { LogOut } from "lucide-react";
+import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import {
   AccountSettingsCard,
@@ -6,10 +7,15 @@ import {
   useAccount,
   type AccountDetails,
 } from "@/features/accounts";
-import { TransactionFormModal } from "@/features/transactions";
+import {
+  AccountInvitationsCard,
+  InviteMemberModal,
+} from "@/features/invitations";
+import { AccountMembersCard, LeaveAccountModal } from "@/features/members";
 import { cn } from "@/lib/utils";
 import { getApiErrorCode, getErrorMessage } from "@/shared/api";
 import {
+  Button,
   buttonVariants,
   Card,
   InfoNote,
@@ -56,7 +62,7 @@ function AccountDetailsPage() {
 function AccountDetailsView({ accountId }: { accountId: string }) {
   const { t } = useTranslation();
   const { data: account, isPending, error } = useAccount(accountId);
-  const [createOpen, setCreateOpen] = useState(false);
+  const [leaveOpen, setLeaveOpen] = useState(false);
   const navigate = useNavigate();
   useBreadcrumb(account?.name);
 
@@ -81,10 +87,28 @@ function AccountDetailsView({ accountId }: { accountId: string }) {
             className="mt-4"
             title={account.name}
             subtitle={getSubtitle(account, t)}
-            actionText={t("accounts.details.addTransaction")}
-            onAction={() => setCreateOpen(true)}
-            // бекенд приймає транзакції лише на власні неархівні рахунки
-            actionDisabled={!account.isMine || account.archived}
+            // власник вийти не може, лише видалити рахунок
+            actions={
+              !account.isMine && (
+                <Button
+                  className="h-11 w-48"
+                  onClick={() => setLeaveOpen(true)}
+                >
+                  <LogOut aria-hidden className="size-4" />
+                  {t("members.leave.button")}
+                </Button>
+              )
+            }
+            // читач лише переглядає; додають власник і редактор, але не в архівний рахунок
+            actionText={
+              account.role !== "VIEWER"
+                ? t("accounts.details.addTransaction")
+                : undefined
+            }
+            onAction={() =>
+              navigate(`/transactions/new?accountId=${account.id}`)
+            }
+            actionDisabled={account.archived}
           />
 
           <Tabs defaultValue="transactions" className="mx-10 mb-10 gap-7.5">
@@ -95,9 +119,12 @@ function AccountDetailsView({ accountId }: { accountId: string }) {
               <TabsTrigger value="access">
                 {t("accounts.details.tabAccess")}
               </TabsTrigger>
-              <TabsTrigger value="settings">
-                {t("accounts.details.tabSettings")}
-              </TabsTrigger>
+              {/* змінити чи видалити рахунок може лише власник: учаснику бекенд відповідає 403 */}
+              {account.isMine && (
+                <TabsTrigger value="settings">
+                  {t("accounts.details.tabSettings")}
+                </TabsTrigger>
+              )}
             </TabsList>
 
             {/* не розмонтовуємо, щоб сортування й сторінка таблиці не скидалися при перемиканні вкладок */}
@@ -106,27 +133,30 @@ function AccountDetailsView({ accountId }: { accountId: string }) {
             </TabsContent>
 
             <TabsContent value="access">
-              <TabPlaceholder>
-                {t("accounts.details.accessSoon")}
-              </TabPlaceholder>
+              <AccountAccess account={account} />
             </TabsContent>
 
-            <TabsContent value="settings">
-              <div className="flex flex-col gap-5">
-                <AccountSettingsCard account={account} />
-                <DeleteAccountCard
-                  account={account}
-                  onDeleted={() => navigate("/accounts", { replace: true })}
-                />
-              </div>
-            </TabsContent>
+            {account.isMine && (
+              <TabsContent value="settings">
+                <div className="flex flex-col gap-5">
+                  <AccountSettingsCard account={account} />
+                  <DeleteAccountCard
+                    account={account}
+                    onDeleted={() => navigate("/accounts", { replace: true })}
+                  />
+                </div>
+              </TabsContent>
+            )}
           </Tabs>
 
-          <TransactionFormModal
-            open={createOpen}
-            onOpenChange={setCreateOpen}
-            defaultAccountId={account.id}
-          />
+          {!account.isMine && (
+            <LeaveAccountModal
+              account={account}
+              open={leaveOpen}
+              onOpenChange={setLeaveOpen}
+              onLeft={() => navigate("/accounts", { replace: true })}
+            />
+          )}
         </>
       )}
     </div>
@@ -164,13 +194,30 @@ function AccountTransactions({ account }: { account: AccountDetails }) {
   );
 }
 
-function TabPlaceholder({ children }: { children: ReactNode }) {
+function AccountAccess({ account }: { account: AccountDetails }) {
+  const { t } = useTranslation();
+  const [inviteOpen, setInviteOpen] = useState(false);
+
   return (
-    <Card>
-      <Text size="xs" className="text-muted">
-        {children}
-      </Text>
-    </Card>
+    <div className="flex flex-col gap-5">
+      <AccountMembersCard
+        account={account}
+        onShare={() => setInviteOpen(true)}
+      />
+
+      {/* запрошеннями керує лише власник: учаснику бекенд відповідає 403 */}
+      {account.isMine && <AccountInvitationsCard account={account} />}
+
+      <InfoNote>{t("accounts.details.accessNote")}</InfoNote>
+
+      {account.isMine && (
+        <InviteMemberModal
+          accountId={account.id}
+          open={inviteOpen}
+          onOpenChange={setInviteOpen}
+        />
+      )}
+    </div>
   );
 }
 

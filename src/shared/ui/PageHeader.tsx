@@ -5,6 +5,8 @@ import { Button } from "./button";
 type PageHeaderProps = {
   title: ReactNode;
   subtitle?: ReactNode;
+  // другорядні кнопки ліворуч від основної, напр. «Покинути рахунок»
+  actions?: ReactNode;
   // кнопка показується лише коли передано actionText
   actionText?: ReactNode;
   onAction?: () => void;
@@ -15,6 +17,7 @@ type PageHeaderProps = {
 function PageHeader({
   title,
   subtitle,
+  actions,
   actionText,
   onAction,
   actionDisabled,
@@ -33,15 +36,20 @@ function PageHeader({
         {subtitle && <p className="text-12 text-muted">{subtitle}</p>}
       </div>
 
-      {actionText && (
-        <Button
-          variant="active"
-          disabled={actionDisabled}
-          onClick={onAction}
-          className="h-11 w-48"
-        >
-          {actionText}
-        </Button>
+      {(actions || actionText) && (
+        <div className="flex shrink-0 items-center gap-3">
+          {actions}
+          {actionText && (
+            <Button
+              variant="active"
+              disabled={actionDisabled}
+              onClick={onAction}
+              className="h-11 w-48"
+            >
+              {actionText}
+            </Button>
+          )}
+        </div>
       )}
     </div>
   );

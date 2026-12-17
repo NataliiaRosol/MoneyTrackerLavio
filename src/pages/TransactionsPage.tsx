@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { TransactionFormModal } from "@/features/transactions";
+import { useNavigate } from "react-router-dom";
 import { PageHeader } from "@/shared/ui";
 import {
   EMPTY_TRANSACTION_FILTERS,
@@ -17,7 +17,7 @@ function TransactionsPage() {
     EMPTY_TRANSACTION_FILTERS,
   );
   const params = useTransactionFilterParams(filters);
-  const [createOpen, setCreateOpen] = useState(false);
+  const navigate = useNavigate();
 
   return (
     <div>
@@ -25,7 +25,7 @@ function TransactionsPage() {
         title={t("transactions.page.title")}
         subtitle={t("transactions.page.subtitle")}
         actionText={t("accounts.details.addTransaction")}
-        onAction={() => setCreateOpen(true)}
+        onAction={() => navigate("/transactions/new")}
       />
 
       <div className="mx-10 mb-10 flex flex-col gap-7.5">
@@ -37,8 +37,6 @@ function TransactionsPage() {
           onResetFilters={() => setFilters(EMPTY_TRANSACTION_FILTERS)}
         />
       </div>
-
-      <TransactionFormModal open={createOpen} onOpenChange={setCreateOpen} />
     </div>
   );
 }

@@ -11,6 +11,7 @@ export type Transaction = {
   id: string;
   accountId: string;
   categoryId: string;
+  // null, якщо автора видалено: тоді змінювати транзакцію може лише власник рахунку
   authorId: string | null;
   // завжди додатна: дохід це чи витрата, визначає тип категорії
   amount: string;
@@ -33,6 +34,8 @@ export type Transaction = {
     icon: string | null;
     color: string | null;
   };
+  // хто додав; email бекенд тут не віддає
+  author: { id: string; name: string | null; avatarUrl: string | null } | null;
 };
 
 // дзеркало TRANSACTION_SORTS з бекенду
@@ -58,9 +61,9 @@ export type ListTransactionsParams = {
 };
 
 export type CreateTransactionInput = {
-  // лише власний неархівний рахунок, інакше бекенд відповість 404 / 400
+  // неархівний рахунок, де юзер власник чи EDITOR, інакше бекенд відповість 404 / 403 / 400
   accountId: string;
-  // дохід це чи витрата, визначає тип категорії
+  // категорія власника рахунку; дохід це чи витрата, визначає її тип
   categoryId: string;
   // додатна, до 15 цифр і 4 знаків після крапки
   amount: string;

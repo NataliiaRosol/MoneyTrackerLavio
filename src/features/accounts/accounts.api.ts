@@ -12,6 +12,22 @@ export const ACCOUNT_ROLES = ["OWNER", "EDITOR", "VIEWER"] as const;
 
 export type AccountRole = (typeof ACCOUNT_ROLES)[number];
 
+// ролі, які власник видає іншим: OWNER — це Account.ownerId, його не передати
+export const MEMBER_ROLES = [
+  "EDITOR",
+  "VIEWER",
+] as const satisfies readonly AccountRole[];
+
+export type MemberRole = (typeof MEMBER_ROLES)[number];
+
+// власник і учасники в рахунку; імʼя необовʼязкове, тож для підписів є email
+export type AccountUser = {
+  id: string;
+  name: string | null;
+  email: string;
+  avatarUrl: string | null;
+};
+
 export type Account = {
   id: string;
   ownerId: string;
@@ -27,6 +43,13 @@ export type Account = {
   updatedAt: string;
   balance: string;
   isMine: boolean;
+  // роль поточного юзера: OWNER — коли isMine, інакше роль учасника
+  role: AccountRole;
+  owner: AccountUser;
+  // усі учасники, крім власника; список бачить кожен, хто має доступ
+  members: (AccountUser & { role: MemberRole })[];
+  // є хоч один учасник, крім власника
+  isShared: boolean;
 };
 
 // GET /accounts/:id і PATCH додатково рахують обороти за поточний місяць

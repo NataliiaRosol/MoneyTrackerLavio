@@ -32,6 +32,7 @@ export type ApiErrorCode =
   | "ACCOUNT_CURRENCY_LOCKED"
   | "ACCOUNT_ARCHIVED"
   | "RATES_UNAVAILABLE"
+  | "NOT_ACCOUNT_OWNER"
   // categories
   | "CATEGORY_NOT_FOUND"
   | "CATEGORY_NAME_TAKEN"
@@ -39,6 +40,16 @@ export type ApiErrorCode =
   // transactions
   | "TRANSACTION_NOT_FOUND"
   | "DEFAULT_ACCOUNT_NOT_SET"
+  // invitations
+  | "EMAIL_NOT_VERIFIED"
+  | "INVITATION_NOT_FOUND"
+  | "CANNOT_INVITE_SELF"
+  | "INVITEE_ALREADY_MEMBER"
+  | "ALREADY_HAS_ACCESS"
+  // members
+  | "MEMBER_NOT_FOUND"
+  | "OWNER_ROLE_LOCKED"
+  | "OWNER_CANNOT_LEAVE"
   // клієнтські: сервер не відповів / відповідь не у форматі API
   | "NETWORK_ERROR"
   | "UNKNOWN";

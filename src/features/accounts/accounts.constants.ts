@@ -3,6 +3,8 @@ import type { IconName } from "@/shared/icons";
 import {
   ACCOUNT_TYPES,
   CURRENCIES,
+  MEMBER_ROLES,
+  type Account,
   type AccountRole,
   type AccountType,
   type Currency,
@@ -59,3 +61,16 @@ export const ACCOUNT_ROLE_LABEL_KEYS: Record<AccountRole, ParseKeys> = {
   EDITOR: "accounts.roles.EDITOR",
   VIEWER: "accounts.roles.VIEWER",
 };
+
+// імʼя власника для підписів «власник: Оля»; без імені — email
+export function getOwnerName(account: Account): string {
+  return account.owner.name || account.owner.email;
+}
+
+// пункти для Select ролі учасника чи запрошеного
+export function getMemberRoleItems(t: (key: ParseKeys) => string) {
+  return MEMBER_ROLES.map((role) => ({
+    value: role,
+    label: t(ACCOUNT_ROLE_LABEL_KEYS[role]),
+  }));
+}

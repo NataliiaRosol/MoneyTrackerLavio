@@ -10,6 +10,16 @@ export function useCategories() {
   });
 }
 
+// порожній accountId — рахунок ще не обрано, запиту немає
+export function useAccountCategories(accountId: string) {
+  return useQuery({
+    // під categoriesQueryKey, щоб зміна власних категорій оновлювала й ці списки
+    queryKey: [...categoriesQueryKey, "account", accountId],
+    queryFn: () => categoriesApi.listForAccount(accountId),
+    enabled: !!accountId,
+  });
+}
+
 function useInvalidateCategories() {
   const queryClient = useQueryClient();
   return () => queryClient.invalidateQueries({ queryKey: categoriesQueryKey });
