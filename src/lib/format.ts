@@ -50,19 +50,6 @@ function createFormatters(locale: string) {
     return shortDateFormat.format(date);
   }
 
-  const longDateFormat = new Intl.DateTimeFormat(locale, {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-
-  // «четвер, 6 листопада 2026 р.» / «Thursday, November 6, 2026»; як і formatDate, у UTC
-  function formatLongDate(date: string): string {
-    return longDateFormat.format(new Date(date));
-  }
-
   // month без day дає називний відмінок: «листопад», а не «листопада»
   const monthFormat = new Intl.DateTimeFormat(locale, {
     month: "long",
@@ -98,7 +85,6 @@ function createFormatters(locale: string) {
 
   return {
     formatDate,
-    formatLongDate,
     formatMoney,
     formatMonth,
     formatMonthYear,

@@ -18,6 +18,8 @@ import AccountsPage from "./pages/AccountsPage";
 import AccountDetailsPage from "./pages/AccountDetailsPage";
 import TransactionsPage from "./pages/TransactionsPage";
 import NewTransactionPage from "./pages/NewTransactionPage";
+import TransactionDetailsPage from "./pages/TransactionDetailsPage";
+import EditTransactionPage from "./pages/EditTransactionPage";
 import CategoriesPage from "./pages/CategoriesPage";
 import InvitationsPage from "./pages/InvitationsPage";
 import SettingsPage from "./pages/SettingsPage";
@@ -51,6 +53,14 @@ const router = createBrowserRouter(
           <Route path="/accounts/:accountId" element={<AccountDetailsPage />} />
           <Route path="/transactions" element={<TransactionsPage />} />
           <Route path="/transactions/new" element={<NewTransactionPage />} />
+          <Route
+            path="/transactions/:transactionId"
+            element={<TransactionDetailsPage />}
+          />
+          <Route
+            path="/transactions/:transactionId/edit"
+            element={<EditTransactionPage />}
+          />
           <Route path="/categories" element={<CategoriesPage />} />
           <Route path="/invitations" element={<InvitationsPage />} />
           <Route path="/settings" element={<SettingsPage />} />

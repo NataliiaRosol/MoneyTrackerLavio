@@ -277,11 +277,19 @@
     },
     "details": {
       "title": "Transaction details",
+      "cardTitle": "Transaction data",
+      "amount": "Amount",
+      "type": "Type",
       "account": "Account",
       "category": "Category",
       "date": "Date",
       "description": "Description",
-      "noDescription": "No description"
+      "noDescription": "No description",
+      "addedBy": "Added",
+      "formerMember": "Former member",
+      "notFoundTitle": "Transaction not found",
+      "notFoundDescription": "It may have been deleted, you may no longer have access to the account, or the link is wrong.",
+      "loadFailed": "Couldn't load the transaction"
     },
     "sort": {
       "date_desc": "Newest first",
@@ -299,7 +307,8 @@
       "chooseCategory": "Choose a category",
       "noCategories": "There are no categories of this type. <link>Create a category</link>.",
       "descriptionPlaceholder": "Optional, e.g. “Coffee with colleagues”",
-      "noOwnerCategories": "The account owner has no categories of this type."
+      "noOwnerCategories": "The account owner has no categories of this type.",
+      "saveChanges": "Save changes"
     },
     "searchCategory": "Search categories",
     "noCategoryMatch": "No categories with this name",
@@ -369,7 +378,8 @@
       "permissions": {
         "ownerPersonal": "This is your account: you can edit or delete the entry at any time.",
         "ownerShared": "You own this account: you can edit and delete any of its entries, including those added by members.",
-        "editor": "You'll be the author of this entry, so you can edit or delete it later. Other members' entries can't be changed."
+        "editor": "You'll be the author of this entry, so you can edit or delete it later. Other members' entries can't be changed.",
+        "editorAuthor": "You're the author of this entry, so you can change or delete it. Other members' entries can't be changed."
       },
       "categories": {
         "own": "Categories depend on the account: “{{account}}” uses your own. You can manage them on the <link>Categories</link> page.",
@@ -390,17 +400,29 @@
           "empty": "The account balance is {{balance}} now."
         },
         "inTotal": "The account counts towards your own balance, so that will change too.",
-        "notInTotal": "The account doesn't count towards your own balance, so that stays the same."
+        "notInTotal": "The account doesn't count towards your own balance, so that stays the same.",
+        "edit": {
+          "unchanged": "The account balance stays at {{balance}}.",
+          "changed": "The account balance will change from {{balance}} to {{next}}.",
+          "moved": "The entry will move from “{{from}}” to “{{to}}”: “{{from}}” will then have {{fromNext}}, and “{{to}}” {{next}}."
+        }
       }
     },
     "roleNote": {
       "title": "Your role: {{role}}",
-      "ownerOwn": "This is your transaction: as the account owner, you can edit and delete it and any comments on it.",
-      "ownerOther": "Added by {{author}}. As the account owner, you can edit and delete it and any comments on it.",
-      "editorOwn": "This is your transaction: you can edit and delete it and your own comments.",
-      "editorOther": "Added by {{author}}. Only the author and the account owner can change it; you can view and comment.",
-      "viewer": "You can view and comment on this account's transactions, but not change them.",
-      "formerMember": "a former member"
+      "owner": "You can change any transaction and delete any comment. You can edit only your own comments.",
+      "editorOwn": "You can change your own transactions, and you added this one. You can edit and delete only your own comments.",
+      "editorOther": "You can change only your own transactions, so this one you can view and comment on. You can edit and delete only your own comments.",
+      "viewer": "You can view and comment on transactions, but not change them. You can edit and delete only your own comments."
+    },
+    "comments": {
+      "title": "Comments",
+      "soon": "Comments on this transaction will appear here soon."
+    },
+    "edit": {
+      "forbiddenTitle": "You can't change this transaction",
+      "forbiddenDescription": "Only its author with the Editor role or the account owner can edit a transaction.",
+      "backToTransaction": "Back to the transaction"
     }
   },
   "invitations": {

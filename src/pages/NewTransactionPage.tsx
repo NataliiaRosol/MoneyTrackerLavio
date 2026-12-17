@@ -1,5 +1,5 @@
 import { useWatch } from "react-hook-form";
-import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import {
   ACCOUNT_ROLE_LABEL_KEYS,
   getOwnerName,
@@ -17,6 +17,7 @@ import {
   useTransactionForm,
   type TransactionFormValues,
 } from "@/features/transactions";
+import { useGoBack } from "@/lib/useGoBack";
 import { getErrorMessage } from "@/shared/api";
 import { Button, Card, Form, Loader, PageHeader, Text } from "@/shared/ui";
 import { useBreadcrumb } from "@/widgets/header";
@@ -104,8 +105,8 @@ function NewTransactionForm({
   defaultAccountId,
 }: NewTransactionFormProps) {
   const { t } = useTranslation();
-  const navigate = useNavigate();
-  const location = useLocation();
+  // після збереження чи скасування — туди, звідки прийшли (рахунок, огляд…)
+  const goBack = useGoBack("/transactions");
   const createTransaction = useCreateTransaction();
   const form = useTransactionForm({
     transaction: null,
@@ -117,13 +118,6 @@ function NewTransactionForm({
     name: ["type", "accountId"],
   });
   const account = accounts.find(({ id }) => id === accountId);
-
-  // назад туди, звідки прийшли (рахунок, огляд…); якщо сторінку відкрили за посиланням — до транзакцій
-  const goBack = () => {
-    if (location.key === "default")
-      navigate("/transactions", { replace: true });
-    else navigate(-1);
-  };
 
   const onSubmit = async (values: TransactionFormValues) => {
     const input = toInput(values);

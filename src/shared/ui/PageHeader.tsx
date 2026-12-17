@@ -33,7 +33,8 @@ function PageHeader({
     >
       <div className="flex min-w-0 flex-col gap-1">
         <h1 className="text-30 font-semibold text-ink">{title}</h1>
-        {subtitle && <p className="text-12 text-muted">{subtitle}</p>}
+        {/* div, а не p: підзаголовок буває кількома рядками, напр. опис і дата транзакції */}
+        {subtitle && <div className="text-12 text-muted">{subtitle}</div>}
       </div>
 
       {(actions || actionText) && (

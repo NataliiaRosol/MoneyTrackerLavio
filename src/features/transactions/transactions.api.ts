@@ -100,6 +100,12 @@ export const transactionsApi = {
         meta: data.meta,
       })),
 
+  // лише з рахунку, до якого юзер має доступ, інакше 404 TRANSACTION_NOT_FOUND
+  get: (id: string) =>
+    api
+      .get<ApiResponse<Transaction>>(`/transactions/${id}`)
+      .then(({ data }) => data.data),
+
   create: (input: CreateTransactionInput) =>
     api
       .post<ApiResponse<Transaction>>("/transactions", input)

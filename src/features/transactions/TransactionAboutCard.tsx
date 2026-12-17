@@ -15,6 +15,7 @@ import {
   parseAmountInput,
   type TransactionFormInput,
 } from "./transactionForm.model";
+import type { Transaction } from "./transactions.api";
 import type { ParseKeys } from "i18next";
 import { Trans, useTranslation } from "react-i18next";
 
@@ -28,14 +29,25 @@ const OWN_BALANCE_KEYS: Record<CategoryType, ParseKeys> = {
   INCOME: "transactions.about.balance.own.INCOME",
 };
 
+// транзакція до змін і рахунок, на якому вона зараз
+type OriginalTransaction = {
+  transaction: Transaction;
+  account: Account;
+};
+
 type TransactionAboutCardProps = {
   // обраний у формі рахунок; undefined — ще не обрано або рахунків немає
   account: Account | undefined;
+  // лише при редагуванні: баланс рахунку вже містить цю транзакцію
+  original?: OriginalTransaction;
 };
 
-// Пояснення до нової транзакції: хто зможе її змінювати, звідки категорії і як вона вплине на баланс.
+// Пояснення до транзакції: хто зможе її змінювати, звідки категорії і як вона вплине на баланс.
 // Рендериться всередині <Form> з useTransactionForm і стежить за введеними типом і сумою
-function TransactionAboutCard({ account }: TransactionAboutCardProps) {
+function TransactionAboutCard({
+  account,
+  original,
+}: TransactionAboutCardProps) {
   const { t } = useTranslation();
 
   return (
@@ -55,7 +67,9 @@ function TransactionAboutCard({ account }: TransactionAboutCardProps) {
         <ul className="flex flex-col gap-4">
           <AboutItem icon={PenLine}>
             {account.role === "EDITOR"
-              ? t("transactions.about.permissions.editor")
+              ? original
+                ? t("transactions.about.permissions.editorAuthor")
+                : t("transactions.about.permissions.editor")
               : account.isShared
                 ? t("transactions.about.permissions.ownerShared")
                 : t("transactions.about.permissions.ownerPersonal")}
@@ -66,7 +80,7 @@ function TransactionAboutCard({ account }: TransactionAboutCardProps) {
           </AboutItem>
 
           <AboutItem icon={Wallet}>
-            <BalanceText account={account} />
+            <BalanceText account={account} original={original} />
           </AboutItem>
         </ul>
       ) : (
@@ -101,7 +115,15 @@ function CategoriesText({ account }: { account: Account }) {
   );
 }
 
-function BalanceText({ account }: { account: Account }) {
+// дохід додається до балансу, витрата віднімається
+const signOf = (type: CategoryType) => (type === "INCOME" ? 1 : -1);
+
+type BalanceTextProps = {
+  account: Account;
+  original: OriginalTransaction | undefined;
+};
+
+function BalanceText({ account, original }: BalanceTextProps) {
   const { t } = useTranslation();
   const { formatMoney } = useFormatters();
   const { control } = useFormContext<TransactionFormInput>();
@@ -127,20 +149,61 @@ function BalanceText({ account }: { account: Account }) {
     ].join(" ");
   }
 
-  const sign = type === "INCOME" ? 1 : -1;
-  return [
-    amount
-      ? t(OWN_BALANCE_KEYS[type], {
-          amount: money(amount),
-          balance: money(account.balance),
-          next: money(Number(account.balance) + sign * Number(amount)),
-        })
-      : t("transactions.about.balance.own.empty", {
-          balance: money(account.balance),
-        }),
-    account.includeInTotal
+  const totalNote = (inTotal: boolean) =>
+    inTotal
       ? t("transactions.about.balance.inTotal")
-      : t("transactions.about.balance.notInTotal"),
+      : t("transactions.about.balance.notInTotal");
+
+  if (!amount) {
+    return [
+      t("transactions.about.balance.own.empty", {
+        balance: money(account.balance),
+      }),
+      totalNote(account.includeInTotal),
+    ].join(" ");
+  }
+
+  const change = signOf(type) * Number(amount);
+  if (!original) {
+    return [
+      t(OWN_BALANCE_KEYS[type], {
+        amount: money(amount),
+        balance: money(account.balance),
+        next: money(Number(account.balance) + change),
+      }),
+      totalNote(account.includeInTotal),
+    ].join(" ");
+  }
+
+  // при редагуванні стара сума вже в балансі рахунку, на якому транзакція зараз
+  const { transaction, account: from } = original;
+  const previous =
+    signOf(transaction.category.type) * Number(transaction.amount);
+
+  if (from.id !== account.id) {
+    return [
+      t("transactions.about.balance.edit.moved", {
+        from: from.name,
+        to: account.name,
+        fromNext: formatMoney(Number(from.balance) - previous, from.currency),
+        next: money(Number(account.balance) + change),
+      }),
+      totalNote(from.includeInTotal || account.includeInTotal),
+    ].join(" ");
+  }
+
+  if (change === previous) {
+    return t("transactions.about.balance.edit.unchanged", {
+      balance: money(account.balance),
+    });
+  }
+
+  return [
+    t("transactions.about.balance.edit.changed", {
+      balance: money(account.balance),
+      next: money(Number(account.balance) - previous + change),
+    }),
+    totalNote(account.includeInTotal),
   ].join(" ");
 }
 
