@@ -75,9 +75,10 @@ export type TotalBalance = {
     monthIncome: string;
     monthExpense: string;
   }[];
-  // ціна 1 одиниці валюти в UAH, ті самі курси, за якими рахувався total
-  rates: Record<Currency, string>;
-  ratesDate: string;
+  // ціна 1 одиниці валюти в UAH, ті самі курси, за якими рахувався total.
+  // null, коли всі рахунки в базовій валюті: нічого не конвертувалось, тож курси не запитувались
+  rates: Record<Currency, string> | null;
+  ratesDate: string | null;
 };
 
 export type ListAccountsParams = {
