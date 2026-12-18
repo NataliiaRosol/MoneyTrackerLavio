@@ -11,7 +11,6 @@ export { TRANSACTION_SORT_LABEL_KEYS } from "./transactions.constants";
 export {
   isTransactionNotFound,
   transactionQueryKey,
-  transactionsQueryKey,
   useCreateTransaction,
   useDeleteTransaction,
   useTransaction,

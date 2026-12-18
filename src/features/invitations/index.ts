@@ -8,7 +8,6 @@ export type {
   SentInvitation,
 } from "./invitations.api";
 export {
-  invitationsQueryKey,
   useAcceptInvitation,
   useAccountInvitations,
   useCancelInvitation,

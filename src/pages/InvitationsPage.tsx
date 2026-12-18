@@ -9,9 +9,9 @@ import {
   type IncomingInvitation,
   type SentInvitation,
 } from "@/features/invitations";
-import { getErrorMessage } from "@/shared/api";
 import {
   Card,
+  ErrorState,
   InfoNote,
   Loader,
   PageHeader,
@@ -59,14 +59,23 @@ function InvitationsPage() {
           {incoming.data ? (
             <IncomingTab invitations={incoming.data} />
           ) : incoming.error ? (
-            <LoadError error={incoming.error} />
+            <LoadError
+              error={incoming.error}
+              onRetry={incoming.refetch}
+              retrying={incoming.isFetching}
+            />
           ) : (
             <Loader />
           )}
         </TabsContent>
 
         <TabsContent value="sent">
-          <SentTab invitations={sent.data} error={sent.error} />
+          <SentTab
+            invitations={sent.data}
+            error={sent.error}
+            onRetry={sent.refetch}
+            retrying={sent.isFetching}
+          />
         </TabsContent>
 
         {/* спільна для обох вкладок, під їхнім вмістом */}
@@ -127,9 +136,13 @@ function IncomingTab({ invitations }: { invitations: IncomingInvitation[] }) {
 function SentTab({
   invitations,
   error,
+  onRetry,
+  retrying,
 }: {
   invitations: SentInvitation[] | undefined;
   error: Error | null;
+  onRetry: () => void;
+  retrying: boolean;
 }) {
   const { t } = useTranslation();
 
@@ -159,7 +172,7 @@ function SentTab({
           description={t("invitations.sent.emptyDescription")}
         />
       ) : error ? (
-        <LoadError error={error} />
+        <LoadError error={error} onRetry={onRetry} retrying={retrying} />
       ) : (
         <Loader />
       )}
@@ -186,12 +199,22 @@ function TabMessage({
   );
 }
 
-function LoadError({ error }: { error: Error }) {
+function LoadError({
+  error,
+  onRetry,
+  retrying,
+}: {
+  error: Error;
+  onRetry: () => void;
+  retrying: boolean;
+}) {
   const { t } = useTranslation();
   return (
-    <TabMessage
+    <ErrorState
       title={t("invitations.loadFailed")}
-      description={getErrorMessage(error)}
+      error={error}
+      onRetry={onRetry}
+      retrying={retrying}
     />
   );
 }

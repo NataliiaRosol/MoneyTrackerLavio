@@ -6,12 +6,12 @@ import {
   OwnBalanceNote,
   useAccounts,
 } from "@/features/accounts";
-import { Loader, PageHeader } from "@/shared/ui";
+import { ErrorState, Loader, PageHeader } from "@/shared/ui";
 import { Trans, useTranslation } from "react-i18next";
 
 function AccountsPage() {
   const { t } = useTranslation();
-  const { data: accounts, isPending } = useAccounts();
+  const { data: accounts, error, refetch, isFetching } = useAccounts();
   const [createOpen, setCreateOpen] = useState(false);
   // спільні зі мною — окремо: вони не входять у власний баланс над списком
   const mine = accounts?.filter((account) => account.isMine);
@@ -29,8 +29,18 @@ function AccountsPage() {
       <div className="mx-(--page-gutter) mb-(--page-y) flex flex-col gap-7.5">
         <OwnBalanceNote />
 
-        {isPending ? (
-          <Loader />
+        {/* помилка — лише коли даних немає: невдалий фоновий перезапит лишає попередній список */}
+        {!accounts ? (
+          error ? (
+            <ErrorState
+              title={t("accounts.loadFailed")}
+              error={error}
+              onRetry={refetch}
+              retrying={isFetching}
+            />
+          ) : (
+            <Loader />
+          )
         ) : (
           <>
             <AccountsSection

@@ -61,10 +61,18 @@ function EditTransactionView({ transactionId }: { transactionId: string }) {
   const error = transactionQuery.error ?? accountsQuery.error;
 
   if (error) {
+    // перезапитуємо лише те, що впало
+    const retry = () => {
+      if (transactionQuery.error) transactionQuery.refetch();
+      if (accountsQuery.error) accountsQuery.refetch();
+    };
+
     return (
       <EditTransactionShell>
         <TransactionLoadError
           error={error}
+          onRetry={retry}
+          retrying={transactionQuery.isFetching || accountsQuery.isFetching}
           className="mx-(--page-gutter) mb-(--page-y)"
         />
       </EditTransactionShell>

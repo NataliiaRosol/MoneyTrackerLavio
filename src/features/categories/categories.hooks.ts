@@ -1,11 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { queryKeys } from "@/shared/api";
 import { categoriesApi, type UpdateCategoryInput } from "./categories.api";
-
-export const categoriesQueryKey = ["categories"] as const;
 
 export function useCategories() {
   return useQuery({
-    queryKey: categoriesQueryKey,
+    queryKey: queryKeys.categories,
     queryFn: categoriesApi.list,
   });
 }
@@ -13,8 +12,8 @@ export function useCategories() {
 // порожній accountId — рахунок ще не обрано, запиту немає
 export function useAccountCategories(accountId: string) {
   return useQuery({
-    // під categoriesQueryKey, щоб зміна власних категорій оновлювала й ці списки
-    queryKey: [...categoriesQueryKey, "account", accountId],
+    // під queryKeys.categories, щоб зміна власних категорій оновлювала й ці списки
+    queryKey: [...queryKeys.categories, "account", accountId],
     queryFn: () => categoriesApi.listForAccount(accountId),
     enabled: !!accountId,
   });
@@ -22,7 +21,8 @@ export function useAccountCategories(accountId: string) {
 
 function useInvalidateCategories() {
   const queryClient = useQueryClient();
-  return () => queryClient.invalidateQueries({ queryKey: categoriesQueryKey });
+  return () =>
+    queryClient.invalidateQueries({ queryKey: queryKeys.categories });
 }
 
 export function useCreateCategory() {
@@ -33,15 +33,21 @@ export function useCreateCategory() {
   });
 }
 
+// назву, іконку й колір категорії бекенд кладе і в транзакції
 export function useUpdateCategory() {
-  const invalidate = useInvalidateCategories();
+  const queryClient = useQueryClient();
   return useMutation({
     mutationFn: ({ id, ...input }: UpdateCategoryInput & { id: string }) =>
       categoriesApi.update(id, input),
-    onSuccess: invalidate,
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: queryKeys.categories }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.transactions }),
+      ]),
   });
 }
 
+// транзакції не зачіпає: категорію з транзакціями бекенд видалити не дасть (CATEGORY_HAS_TRANSACTIONS)
 export function useDeleteCategory() {
   const invalidate = useInvalidateCategories();
   return useMutation({

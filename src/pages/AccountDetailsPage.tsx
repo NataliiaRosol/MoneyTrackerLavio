@@ -13,11 +13,11 @@ import {
 } from "@/features/invitations";
 import { AccountMembersCard, LeaveAccountModal } from "@/features/members";
 import { cn } from "@/lib/utils";
-import { getApiErrorCode, getErrorMessage } from "@/shared/api";
+import { getApiErrorCode } from "@/shared/api";
 import {
   Button,
   buttonVariants,
-  Card,
+  ErrorState,
   InfoNote,
   Loader,
   PageHeader,
@@ -25,7 +25,6 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
-  Text,
 } from "@/shared/ui";
 import { useBreadcrumb } from "@/widgets/header";
 import { AccountOverview } from "@/widgets/overview";
@@ -61,7 +60,13 @@ function AccountDetailsPage() {
 
 function AccountDetailsView({ accountId }: { accountId: string }) {
   const { t } = useTranslation();
-  const { data: account, isPending, error } = useAccount(accountId);
+  const {
+    data: account,
+    isPending,
+    error,
+    refetch,
+    isFetching,
+  } = useAccount(accountId);
   const [leaveOpen, setLeaveOpen] = useState(false);
   const navigate = useNavigate();
   useBreadcrumb(account?.name);
@@ -80,7 +85,7 @@ function AccountDetailsView({ accountId }: { accountId: string }) {
       {isPending ? (
         <Loader />
       ) : error ? (
-        <AccountError error={error} />
+        <AccountError error={error} onRetry={refetch} retrying={isFetching} />
       ) : (
         <>
           <PageHeader
@@ -225,24 +230,35 @@ function AccountAccess({ account }: { account: AccountDetails }) {
   );
 }
 
-function AccountError({ error }: { error: Error }) {
+type AccountErrorProps = {
+  error: Error;
+  onRetry: () => void;
+  retrying: boolean;
+};
+
+function AccountError({ error, onRetry, retrying }: AccountErrorProps) {
   const { t } = useTranslation();
-  // 404 — і для видаленого, і для чужого рахунку: бекенд їх не розрізняє
-  const notFound = getApiErrorCode(error) === "ACCOUNT_NOT_FOUND";
+  const className = "mx-(--page-gutter) mt-4 mb-(--page-y)";
+
+  // 404 — і для видаленого, і для чужого рахунку: бекенд їх не розрізняє; повтор тут не допоможе
+  if (getApiErrorCode(error) === "ACCOUNT_NOT_FOUND") {
+    return (
+      <ErrorState
+        className={className}
+        title={t("accounts.details.notFoundTitle")}
+        description={t("accounts.details.notFoundDescription")}
+      />
+    );
+  }
 
   return (
-    <Card className="mx-(--page-gutter) mt-4 mb-(--page-y) flex flex-col gap-1">
-      <Text size="sm" weight="semibold" color="ink">
-        {notFound
-          ? t("accounts.details.notFoundTitle")
-          : t("accounts.details.loadFailed")}
-      </Text>
-      <Text size="xs" className="text-muted">
-        {notFound
-          ? t("accounts.details.notFoundDescription")
-          : getErrorMessage(error)}
-      </Text>
-    </Card>
+    <ErrorState
+      className={className}
+      title={t("accounts.details.loadFailed")}
+      error={error}
+      onRetry={onRetry}
+      retrying={retrying}
+    />
   );
 }
 

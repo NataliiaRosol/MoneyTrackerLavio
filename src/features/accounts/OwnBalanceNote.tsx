@@ -1,3 +1,4 @@
+import { useExchangeRates } from "@/features/rates";
 import { useFormatters } from "@/lib/useFormatters";
 import { InfoNote } from "@/shared/ui";
 import { useTotalBalance } from "./accounts.hooks";
@@ -7,6 +8,7 @@ function OwnBalanceNote() {
   const { t } = useTranslation();
   const { formatMoney, formatRates } = useFormatters();
   const { data, isError } = useTotalBalance();
+  const { data: rates } = useExchangeRates();
 
   // 503 — бекенд не дістав курсів НБУ і не має збережених
   const total = data
@@ -19,7 +21,7 @@ function OwnBalanceNote() {
     <InfoNote title={t("accounts.ownBalance.title", { total })}>
       <span className="block">
         {t("accounts.ownBalance.description")}{" "}
-        {data && `${formatRates(data.rates)}`}
+        {rates && formatRates(rates.rates)}
       </span>
     </InfoNote>
   );

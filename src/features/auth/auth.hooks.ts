@@ -1,8 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { getApiErrorCode, useSession } from "@/shared/api";
+import { getApiErrorCode, queryKeys, useSession } from "@/shared/api";
 import { authApi, type AuthResponse } from "./auth.api";
-
-export const meQueryKey = ["auth", "me"] as const;
 
 export function useMe() {
   const isAuthenticated = useSession(
@@ -10,7 +8,7 @@ export function useMe() {
   );
 
   return useQuery({
-    queryKey: meQueryKey,
+    queryKey: queryKeys.me,
     queryFn: authApi.me,
     enabled: isAuthenticated,
   });
@@ -21,7 +19,7 @@ function useStartSession() {
   const queryClient = useQueryClient();
 
   return ({ user, accessToken }: AuthResponse) => {
-    queryClient.setQueryData(meQueryKey, user);
+    queryClient.setQueryData(queryKeys.me, user);
     useSession.getState().setAccessToken(accessToken);
   };
 }
@@ -50,7 +48,7 @@ export function useVerifyEmail() {
     mutationFn: authApi.verifyEmail,
     // бекенд юзера не повертає, тож перезапитуємо /me і чекаємо на нього:
     // інакше RequireAuth за старим emailVerifiedAt відкинув би назад на «Перевірте пошту»
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: meQueryKey }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.me }),
   });
 }
 
@@ -74,7 +72,7 @@ export function useResendVerification() {
     // EMAIL_ALREADY_VERIFIED — пошту вже підтвердили (напр. в іншій вкладці): свіжий /me сам прибере екран підтвердження
     onError: (error) => {
       if (getApiErrorCode(error) === "EMAIL_ALREADY_VERIFIED") {
-        return queryClient.invalidateQueries({ queryKey: meQueryKey });
+        return queryClient.invalidateQueries({ queryKey: queryKeys.me });
       }
     },
   });

@@ -7,7 +7,6 @@ export type {
   User,
 } from "./auth.api";
 export {
-  meQueryKey,
   useForgotPassword,
   useLogin,
   useLogout,

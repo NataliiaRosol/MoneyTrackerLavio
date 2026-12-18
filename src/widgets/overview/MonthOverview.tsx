@@ -1,5 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { useTotalBalance } from "@/features/accounts";
+import { useMe } from "@/features/auth";
+import { useExchangeRates } from "@/features/rates";
 import { useFormatters } from "@/lib/useFormatters";
 import arrowIcon from "@/shared/icons/arrow.png";
 import walletIcon from "@/shared/icons/wallet.png";
@@ -10,6 +12,8 @@ function MonthOverview() {
   const { t } = useTranslation();
   const { formatMoney, formatMonthYear, formatRates } = useFormatters();
   const { data, isError } = useTotalBalance();
+  const { data: me } = useMe();
+  const { data: rates, isError: isRatesError } = useExchangeRates();
 
   const placeholder = isError ? "—" : "…";
   const money = (amount: string | undefined) =>
@@ -17,14 +21,19 @@ function MonthOverview() {
       ? formatMoney(amount, data.currency)
       : placeholder;
 
-  const ratesText = data
-    ? t("overview.baseCurrency", {
-        currency: data.currency,
-        rates: formatRates(data.rates),
-      })
-    : isError
+  // базова валюта — з профілю, курси — з /rates: рядок не залежить від того, чи порахувався баланс,
+  // і курси видно, навіть коли всі рахунки в базовій валюті
+  const ratesPart = rates
+    ? formatRates(rates.rates)
+    : isRatesError
       ? t("overview.ratesUnavailable")
       : "…";
+  const ratesText = me
+    ? t("overview.baseCurrency", {
+        currency: me.baseCurrency,
+        rates: ratesPart,
+      })
+    : "…";
 
   return (
     <section className="flex flex-col gap-4">

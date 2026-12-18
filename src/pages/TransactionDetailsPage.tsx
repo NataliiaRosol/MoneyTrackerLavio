@@ -35,12 +35,25 @@ function TransactionDetailsPage() {
 
 function TransactionDetailsView({ transactionId }: { transactionId: string }) {
   const { t } = useTranslation();
-  const { data: transaction, isPending, error } = useTransaction(transactionId);
+  const {
+    data: transaction,
+    isPending,
+    error,
+    refetch,
+    isFetching,
+  } = useTransaction(transactionId);
   useBreadcrumb(t("transactions.details.title"));
 
   if (isPending) return <Loader className="mt-(--page-y)" />;
   if (error)
-    return <TransactionLoadError error={error} className="m-(--page-gutter)" />;
+    return (
+      <TransactionLoadError
+        error={error}
+        onRetry={refetch}
+        retrying={isFetching}
+        className="m-(--page-gutter)"
+      />
+    );
   return <TransactionView transaction={transaction} />;
 }
 

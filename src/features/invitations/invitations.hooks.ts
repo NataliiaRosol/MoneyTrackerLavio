@@ -1,12 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { accountsQueryKey } from "@/features/accounts";
+import { queryKeys } from "@/shared/api";
 import { invitationsApi } from "./invitations.api";
 
-export const invitationsQueryKey = ["invitations"] as const;
-const incomingQueryKey = [...invitationsQueryKey, "incoming"] as const;
-const sentQueryKey = [...invitationsQueryKey, "sent"] as const;
+const incomingQueryKey = [...queryKeys.invitations, "incoming"] as const;
+const sentQueryKey = [...queryKeys.invitations, "sent"] as const;
 const accountInvitationsQueryKey = (accountId: string) =>
-  [...invitationsQueryKey, "account", accountId] as const;
+  [...queryKeys.invitations, "account", accountId] as const;
 
 export function useIncomingInvitations() {
   return useQuery({
@@ -32,9 +31,11 @@ export function useAcceptInvitation() {
     onSettled: (account) =>
       Promise.all([
         queryClient.invalidateQueries({ queryKey: incomingQueryKey }),
-        // новий спільний рахунок має зʼявитися в списках
+        // новий спільний рахунок має зʼявитися в списках, а його транзакції — в загальному списку
         account &&
-          queryClient.invalidateQueries({ queryKey: accountsQueryKey }),
+          queryClient.invalidateQueries({ queryKey: queryKeys.accounts }),
+        account &&
+          queryClient.invalidateQueries({ queryKey: queryKeys.transactions }),
       ]),
   });
 }

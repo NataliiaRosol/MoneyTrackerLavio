@@ -2,6 +2,7 @@ import { Navigate, Outlet, useLocation, type Location } from "react-router-dom";
 import { useSession } from "@/shared/api";
 import { Loader } from "@/shared/ui";
 import { useMe } from "./auth.hooks";
+import { SessionUnavailable } from "./SessionUnavailable";
 
 const HOME_PATH = "/";
 const LOGIN_PATH = "/login";
@@ -14,6 +15,8 @@ export function RequireAuth() {
 
   // поки при старті йде refresh, ще невідомо, чи юзер залогінений
   if (status === "pending") return <Loader fullScreen />;
+  // сервер не відповів — ще невідомо, чи є вхід, тож на /login не відправляємо
+  if (status === "unavailable") return <SessionUnavailable fullScreen />;
   if (status === "guest") {
     return <Navigate to={LOGIN_PATH} replace state={{ from: location }} />;
   }
@@ -34,6 +37,8 @@ export function GuestOnly() {
 
   // тут уже відрендерений AuthLayout, тож спінер лише на місці форми
   if (status === "pending") return <Loader />;
+  // форма входу не допоможе: юзер, можливо, і так залогінений, а сервер усе одно не відповідає
+  if (status === "unavailable") return <SessionUnavailable />;
   if (status === "authenticated") {
     const from = (location.state as { from?: Location } | null)?.from;
     return <Navigate to={from ?? HOME_PATH} replace />;
@@ -49,6 +54,7 @@ export function UnverifiedOnly() {
   const { data: user, isPending: isUserPending } = useMe();
 
   if (status === "pending") return <Loader />;
+  if (status === "unavailable") return <SessionUnavailable />;
   if (status === "guest") return <Navigate to={LOGIN_PATH} replace />;
   if (isUserPending) return <Loader />;
   // підтвердили, зокрема в іншій вкладці: /me перезапитується, коли юзер повертається на цю
