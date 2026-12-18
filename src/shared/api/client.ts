@@ -15,7 +15,7 @@ export type PaginationMeta = {
 export type PaginatedResponse<T> = ApiResponse<T[]> & { meta: PaginationMeta };
 
 export const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL,
+  baseURL: "/api",
   withCredentials: true,
 });
 
