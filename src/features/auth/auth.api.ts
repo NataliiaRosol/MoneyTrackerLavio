@@ -10,6 +10,8 @@ export type User = {
   baseCurrency: string;
   // підставляється в нову транзакцію; null — не обрано
   defaultAccountId: string | null;
+  // спільний демо-юзер: зміну email і пароля та запрошення бекенд йому забороняє (DEMO_RESTRICTED)
+  isDemo: boolean;
   createdAt: string;
   updatedAt: string;
 };
@@ -28,6 +30,12 @@ export const authApi = {
   register: (input: RegisterInput) =>
     api
       .post<ApiResponse<AuthResponse>>("/auth/register", input)
+      .then(({ data }) => data.data),
+
+  // вхід під спільним демо-юзером, без тіла запиту
+  demoLogin: () =>
+    api
+      .post<ApiResponse<AuthResponse>>("/auth/demo")
       .then(({ data }) => data.data),
 
   me: () =>

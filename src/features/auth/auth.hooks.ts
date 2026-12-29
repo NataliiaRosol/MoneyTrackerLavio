@@ -14,7 +14,7 @@ export function useMe() {
   });
 }
 
-// login і register повертають юзера одразу — кладемо його в кеш, щоб не робити зайвий /me
+// login, register і demoLogin повертають юзера одразу — кладемо його в кеш, щоб не робити зайвий /me
 function useStartSession() {
   const queryClient = useQueryClient();
 
@@ -32,6 +32,14 @@ export function useLogin() {
 export function useRegister() {
   const startSession = useStartSession();
   return useMutation({ mutationFn: authApi.register, onSuccess: startSession });
+}
+
+export function useDemoLogin() {
+  const startSession = useStartSession();
+  return useMutation({
+    mutationFn: authApi.demoLogin,
+    onSuccess: startSession,
+  });
 }
 
 export function useLogout() {

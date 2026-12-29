@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { cn } from "@/lib/utils";
-import { useLogin } from "@/features/auth";
+import { DemoLoginButton, useLogin } from "@/features/auth";
 import { getErrorMessage } from "@/shared/api";
 import {
   Button,
@@ -117,6 +117,10 @@ function LoginPage() {
           {t("auth.login.submit")}
         </Button>
       </Form>
+
+      <div className="mt-3">
+        <DemoLoginButton />
+      </div>
 
       <Text size="sm" className="mt-5.5 text-center text-muted">
         {t("auth.login.noAccount")}{" "}

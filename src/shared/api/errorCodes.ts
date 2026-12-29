@@ -21,6 +21,8 @@ export type ApiErrorCode =
   | "EMAIL_ALREADY_VERIFIED"
   | "INVALID_RESET_LINK"
   | "EMAIL_SEND_FAILED"
+  | "DEMO_UNAVAILABLE"
+  | "DEMO_RESTRICTED"
   // settings
   | "PASSWORD_NOT_SET"
   | "INVALID_PASSWORD"

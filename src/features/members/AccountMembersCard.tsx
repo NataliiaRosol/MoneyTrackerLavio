@@ -26,8 +26,8 @@ import { useTranslation } from "react-i18next";
 
 type AccountMembersCardProps = {
   account: Account;
-  // відкрити запрошення; кнопку бачить лише власник
-  onShare: () => void;
+  // відкрити запрошення; без нього кнопки немає
+  onShare?: () => void;
 };
 
 function AccountMembersCard({ account, onShare }: AccountMembersCardProps) {
@@ -55,7 +55,7 @@ function AccountMembersCard({ account, onShare }: AccountMembersCardProps) {
           </Text>
         </div>
 
-        {account.isMine && (
+        {onShare && (
           <Button
             variant="active"
             className="h-11 w-full sm:w-48"

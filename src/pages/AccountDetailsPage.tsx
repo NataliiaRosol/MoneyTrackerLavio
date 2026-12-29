@@ -12,6 +12,7 @@ import {
   InviteMemberModal,
 } from "@/features/invitations";
 import { AccountMembersCard, LeaveAccountModal } from "@/features/members";
+import { useMe } from "@/features/auth";
 import { cn } from "@/lib/utils";
 import { getApiErrorCode } from "@/shared/api";
 import {
@@ -206,20 +207,22 @@ function AccountTransactions({ account }: { account: AccountDetails }) {
 function AccountAccess({ account }: { account: AccountDetails }) {
   const { t } = useTranslation();
   const [inviteOpen, setInviteOpen] = useState(false);
+  const { data: user } = useMe();
+  // запрошеннями керує лише власник, а демо-юзер не запрошує взагалі: бекенд відповідає 403
+  const canInvite = account.isMine && !user?.isDemo;
 
   return (
     <div className="flex flex-col gap-5">
       <AccountMembersCard
         account={account}
-        onShare={() => setInviteOpen(true)}
+        onShare={canInvite ? () => setInviteOpen(true) : undefined}
       />
 
-      {/* запрошеннями керує лише власник: учаснику бекенд відповідає 403 */}
-      {account.isMine && <AccountInvitationsCard account={account} />}
+      {canInvite && <AccountInvitationsCard account={account} />}
 
       <InfoNote>{t("accounts.details.accessNote")}</InfoNote>
 
-      {account.isMine && (
+      {canInvite && (
         <InviteMemberModal
           accountId={account.id}
           open={inviteOpen}
