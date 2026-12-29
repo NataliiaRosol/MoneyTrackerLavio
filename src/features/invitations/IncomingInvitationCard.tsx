@@ -95,19 +95,22 @@ function IncomingInvitationCard({ invitation }: IncomingInvitationCardProps) {
         {t(ACCOUNT_ROLE_LABEL_KEYS[invitation.role])}
       </Badge>
 
-      <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:shrink-0">
-        <Button
-          variant="active"
-          className="h-9 sm:w-28"
-          disabled={busy || account.archived}
-          onClick={onAccept}
-        >
-          {t("invitations.incoming.accept")}
-        </Button>
-        <Button className="h-9 sm:w-28" disabled={busy} onClick={onDecline}>
-          {t("invitations.incoming.decline")}
-        </Button>
-      </div>
+      {/* демо-юзеру бекенд не дає відповідати на запрошення */}
+      {!user?.isDemo && (
+        <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:shrink-0">
+          <Button
+            variant="active"
+            className="h-9 sm:w-28"
+            disabled={busy || account.archived}
+            onClick={onAccept}
+          >
+            {t("invitations.incoming.accept")}
+          </Button>
+          <Button className="h-9 sm:w-28" disabled={busy} onClick={onDecline}>
+            {t("invitations.incoming.decline")}
+          </Button>
+        </div>
+      )}
     </Card>
   );
 }

@@ -136,7 +136,14 @@ function PersonalDataCard({ user }: PersonalDataCardProps) {
             autoComplete="email"
             placeholder="name@example.com"
             aria-invalid={!!errors.email}
-            {...register("email")}
+            {...(user.isDemo
+              ? // без register: значення лишається з defaultValues, тож імʼя можна зберегти
+                {
+                  value: user.email,
+                  disabled: true,
+                  hint: t("auth.demo.emailLocked"),
+                }
+              : register("email"))}
           />
           <FieldError errors={[errors.email]} />
         </Field>

@@ -7,6 +7,7 @@ export type {
   User,
 } from "./auth.api";
 export {
+  useDemoLogin,
   useForgotPassword,
   useLogin,
   useLogout,
@@ -16,5 +17,7 @@ export {
   useResetPassword,
   useVerifyEmail,
 } from "./auth.hooks";
+export { DemoBanner } from "./DemoBanner";
+export { DemoLoginButton } from "./DemoLoginButton";
 export { GuestOnly, RequireAuth, UnverifiedOnly } from "./guards";
 export { VerificationActions } from "./VerificationActions";

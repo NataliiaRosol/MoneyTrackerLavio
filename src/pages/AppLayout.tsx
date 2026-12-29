@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Outlet, useLocation } from "react-router-dom";
+import { DemoBanner } from "@/features/auth";
 import { Header } from "@/widgets/header";
 import { MobileNav, Sidebar } from "@/widgets/sidebar";
 
@@ -22,6 +23,7 @@ function AppLayout() {
 
       <div className="flex min-w-0 flex-1 flex-col max-lg:min-h-0">
         <Header menu={<MobileNav className="lg:hidden" />} />
+        <DemoBanner />
 
         <main
           ref={mainRef}

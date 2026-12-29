@@ -68,6 +68,8 @@
     "EMAIL_ALREADY_VERIFIED": "Your email is already verified.",
     "INVALID_RESET_LINK": "The password reset link is invalid or has expired.",
     "EMAIL_SEND_FAILED": "Couldn't send the email. Please try again later.",
+    "DEMO_UNAVAILABLE": "The demo is unavailable right now. Please try again later.",
+    "DEMO_RESTRICTED": "This isn't available in demo mode.",
     "PASSWORD_NOT_SET": "This account has no password set.",
     "INVALID_PASSWORD": "Incorrect password",
     "PASSWORD_UNCHANGED": "The new password must be different from the current one.",
@@ -93,6 +95,11 @@
     "OWNER_CANNOT_LEAVE": "The owner can't leave the account, only delete it."
   },
   "auth": {
+    "demo": {
+      "submit": "Try the demo",
+      "banner": "You're in demo mode. The account is shared by all visitors, and its data is reset every day.",
+      "emailLocked": "The email can't be changed in demo mode."
+    },
     "forgotPassword": {
       "resendIn_one": "You can resend in {{count}} second.",
       "resendIn_other": "You can resend in {{count}} seconds.",

@@ -69,6 +69,7 @@ export function restoreSession(): Promise<void> {
 const SKIP_REFRESH_URLS = [
   "/auth/login",
   "/auth/register",
+  "/auth/demo",
   "/auth/refresh",
   "/auth/logout",
 ];

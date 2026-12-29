@@ -23,7 +23,8 @@ function SettingsPage() {
         <div className="mx-(--page-gutter) mb-(--page-y) grid items-start gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
           <div className="flex flex-col gap-5">
             <PersonalDataCard user={user} />
-            <PasswordCard />
+            {/* демо-юзеру бекенд не дає змінити пароль */}
+            {!user.isDemo && <PasswordCard />}
           </div>
 
           <PreferencesCard user={user} />
